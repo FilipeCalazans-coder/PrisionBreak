@@ -27,6 +27,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Textos do Menu Inicial")]
     [SerializeField] private TextMeshProUGUI startMenuTotalCoinsText;
+    [Tooltip("Texto do recorde de distancia exibido no menu inicial.")]
+    [SerializeField] private TextMeshProUGUI startMenuHighScoreText;
     [Tooltip("Texto do botao/painel de upgrade de vida.")]
     [SerializeField] private TextMeshProUGUI healthUpgradeButtonText;
     [Tooltip("Texto do botao/painel de upgrade de dano.")]
@@ -182,7 +184,12 @@ public class GameManager : MonoBehaviour
     {
         if (ScoreManager.Instance != null && startMenuTotalCoinsText != null)
         {
-            startMenuTotalCoinsText.text = $"Moedas: {ScoreManager.Instance.TotalSavedCoins}";
+            startMenuTotalCoinsText.text = $"x {ScoreManager.Instance.TotalSavedCoins:000}";
+        }
+
+        if (ScoreManager.Instance != null && startMenuHighScoreText != null)
+        {
+            startMenuHighScoreText.text = $"{ScoreManager.Instance.HighScoreDistance:0000}M";
         }
 
         if (UpgradeManager.Instance != null)
