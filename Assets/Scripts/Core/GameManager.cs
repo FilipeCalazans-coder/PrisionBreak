@@ -269,10 +269,10 @@ public class GameManager : MonoBehaviour
     {
         if (ScoreManager.Instance == null) return;
 
-        if (finalCoinsText != null) finalCoinsText.text = $"Moedas: {ScoreManager.Instance.CurrentCoins}";
-        if (finalDistanceText != null) finalDistanceText.text = $"Distancia: {ScoreManager.Instance.CurrentDistance} m";
-        if (finalHighScoreText != null) finalHighScoreText.text = $"Recorde: {ScoreManager.Instance.HighScoreDistance} m";
-        if (finalEnemiesText != null) finalEnemiesText.text = $"Inimigos Derrotados: {ScoreManager.Instance.DefeatedEnemies}";
+        if (finalCoinsText != null) finalCoinsText.text = $"{ScoreManager.Instance.CurrentCoins}";
+        if (finalDistanceText != null) finalDistanceText.text = $"{ScoreManager.Instance.CurrentDistance} m";
+        if (finalHighScoreText != null) finalHighScoreText.text = $"{ScoreManager.Instance.HighScoreDistance} m";
+        if (finalEnemiesText != null) finalEnemiesText.text = $"{ScoreManager.Instance.DefeatedEnemies}";
     }
 
     public void RestartGame()
