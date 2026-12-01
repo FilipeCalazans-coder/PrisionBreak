@@ -9,7 +9,7 @@ public static class PowerUpArt
     private static readonly Dictionary<PowerUpType, Sprite> icons = new Dictionary<PowerUpType, Sprite>();
     private static Sprite ring;
 
-    // K = contorno, W = branco, R = vermelho, B = azul, C = azul claro, Y = amarelo
+    // K = contorno, W = branco, R = vermelho, B = azul, C = azul claro, Y = amarelo, G = cinza, L = cinza claro, N = azul-marinho
     private static readonly string[] MagnetPixels =
     {
         "............",
@@ -58,25 +58,171 @@ public static class PowerUpArt
         "..KK........"
     };
 
+    private static readonly string[] DisguisePixels =
+    {
+        "............",
+        "............",
+        "..KKKKKKKK..",
+        ".KBBBBBBBBK.",
+        "KBBBBYYBBBBK",
+        "KBBBYYYYBBBK",
+        ".KBBBYYBBBK.",
+        "..KNNNNNNK..",
+        "..KNNNNNNK..",
+        "..KKKKKKKKK.",
+        "...KGGGGGGGK",
+        "....KKKKKKK."
+    };
+
+    private static readonly string[] IronBallPixels =
+    {
+        "KK..........",
+        "KLK.........",
+        ".KLKKKKKK...",
+        "..KKGGGGGK..",
+        "..KGLLGGGGK.",
+        ".KGLWLGGGGGK",
+        ".KGLLGGGGGGK",
+        ".KGGGGGGGGGK",
+        ".KGGGGGGGGNK",
+        "..KGGGGGNNK.",
+        "...KGGNNNK..",
+        "....KKKKK..."
+    };
+
+    private static readonly string[] CartPixels =
+    {
+        "............",
+        "KKK.........",
+        "..KK........",
+        "..KWWWWWWWWK",
+        "..KKKKKKKKKK",
+        "..KLLLLLLLLK",
+        "..KLCLCLCLCK",
+        "..KLLLLLLLLK",
+        "...KLLLLLLK.",
+        "...KKKKKKKK.",
+        "...KGK..KGK.",
+        "...KKK..KKK."
+    };
+
+    // Desenhos vistos em jogo (16 pixels por unidade, como os sprites do projeto)
+    private static readonly string[] CapWorldPixels =
+    {
+        "...KKKKKKKKKK....",
+        "..KBBBBBBBBBBK...",
+        ".KBBBBBBYYBBBBK..",
+        ".KBBBBBBYYBBBBK..",
+        "..KBBBBBBBBBBK...",
+        "..KNNNNNNNNNNK...",
+        "..KKKKKKKKKKKKKK.",
+        "........KGGGGGGGK",
+        ".........KKKKKKK."
+    };
+
+    private static readonly string[] CartWorldPixels =
+    {
+        "KKKK..........................",
+        "KLLK..........................",
+        ".KLK..........................",
+        ".KKWWWWWWWWWWWWWWWWWWWWWWWWKK.",
+        ".KWWLWWWLWWWWWLWWWWLWWWWLWWWK.",
+        ".KKKKKKKKKKKKKKKKKKKKKKKKKKKK.",
+        ".KLLLLLLLLLLLLLLLLLLLLLLLLLLK.",
+        ".KLCCLLCCLLCCLLCCLLCCLLCCLLLK.",
+        ".KLCCLLCCLLCCLLCCLLCCLLCCLLLK.",
+        ".KLLLLLLLLLLLLLLLLLLLLLLLLLLK.",
+        "..KLCCLLCCLLCCLLCCLLCCLLCCLK..",
+        "..KLCCLLCCLLCCLLCCLLCCLLCCLK..",
+        "..KLLLLLLLLLLLLLLLLLLLLLLLLK..",
+        "..KKKKKKKKKKKKKKKKKKKKKKKKKK..",
+        "...KGGGK..............KGGGK...",
+        "...KGLGK..............KGLGK...",
+        "...KKKKK..............KKKKK..."
+    };
+
+    private static Sprite capWorld;
+    private static Sprite ballWorld;
+    private static Sprite cartWorld;
+
+    /// <summary>Quepe, bola ou carrinho mostrados no jogador.</summary>
+    public static Sprite GetWorldSprite(PowerUpType type, PowerUpSettings settings)
+    {
+        switch (type)
+        {
+            case PowerUpType.Disguise:
+                if (settings != null && settings.disguiseWorldSprite != null) return settings.disguiseWorldSprite;
+                if (capWorld == null) capWorld = Build(CapWorldPixels, 16f);
+                return capWorld;
+            case PowerUpType.IronBall:
+                if (settings != null && settings.ironBallWorldSprite != null) return settings.ironBallWorldSprite;
+                if (ballWorld == null) ballWorld = BuildBall(14);
+                return ballWorld;
+            default:
+                if (settings != null && settings.cartWorldSprite != null) return settings.cartWorldSprite;
+                if (cartWorld == null) cartWorld = Build(CartWorldPixels, 16f);
+                return cartWorld;
+        }
+    }
+
+    private static Sprite BuildBall(int size)
+    {
+        Texture2D texture = CreateTexture(size, size);
+        Vector2 center = new Vector2(size / 2f, size / 2f);
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                Vector2 point = new Vector2(x + 0.5f, y + 0.5f);
+                float distance = Vector2.Distance(point, center);
+                float light = Vector2.Distance(point, center + new Vector2(-size * 0.2f, size * 0.2f));
+                char pixel = distance > size * 0.5f ? '.' : distance > size * 0.5f - 1.2f ? 'K' : light < size * 0.12f ? 'W' : light < size * 0.28f ? 'L' : light > size * 0.52f ? 'N' : 'G';
+                texture.SetPixel(x, y, ToColor(pixel));
+            }
+        }
+
+        texture.Apply();
+        return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
+    }
+
     public static Sprite GetIcon(PowerUpType type, PowerUpSettings settings)
     {
         Sprite custom = null;
         if (settings != null)
         {
-            custom = type == PowerUpType.Magnet ? settings.magnetSprite
-                : type == PowerUpType.Shield ? settings.shieldSprite
-                : settings.furySprite;
+            switch (type)
+            {
+                case PowerUpType.Magnet: custom = settings.magnetSprite; break;
+                case PowerUpType.Shield: custom = settings.shieldSprite; break;
+                case PowerUpType.Fury: custom = settings.furySprite; break;
+                case PowerUpType.Disguise: custom = settings.disguiseSprite; break;
+                case PowerUpType.IronBall: custom = settings.ironBallSprite; break;
+                case PowerUpType.Cart: custom = settings.cartSprite; break;
+            }
         }
 
         if (custom != null) return custom;
 
         if (!icons.TryGetValue(type, out Sprite icon) || icon == null)
         {
-            icon = Build(type == PowerUpType.Magnet ? MagnetPixels : type == PowerUpType.Shield ? ShieldPixels : FuryPixels);
+            icon = Build(GetPixels(type), 9f);
             icons[type] = icon;
         }
 
         return icon;
+    }
+
+    private static string[] GetPixels(PowerUpType type)
+    {
+        switch (type)
+        {
+            case PowerUpType.Magnet: return MagnetPixels;
+            case PowerUpType.Shield: return ShieldPixels;
+            case PowerUpType.Disguise: return DisguisePixels;
+            case PowerUpType.IronBall: return IronBallPixels;
+            case PowerUpType.Cart: return CartPixels;
+            default: return FuryPixels;
+        }
     }
 
     public static Color GetColor(PowerUpType type)
@@ -85,6 +231,9 @@ public static class PowerUpArt
         {
             case PowerUpType.Magnet: return new Color(1f, 0.45f, 0.45f);
             case PowerUpType.Shield: return new Color(0.45f, 0.85f, 1f);
+            case PowerUpType.Disguise: return new Color(0.45f, 0.58f, 1f);
+            case PowerUpType.IronBall: return new Color(0.7f, 0.72f, 0.8f);
+            case PowerUpType.Cart: return new Color(0.85f, 0.95f, 1f);
             default: return new Color(1f, 0.8f, 0.25f);
         }
     }
@@ -95,6 +244,9 @@ public static class PowerUpArt
         {
             case PowerUpType.Magnet: return "ÍMÃ!";
             case PowerUpType.Shield: return "ESCUDO!";
+            case PowerUpType.Disguise: return "DISFARCE!";
+            case PowerUpType.IronBall: return "BOLA DE FERRO!";
+            case PowerUpType.Cart: return "CARRINHO!";
             default: return "FÚRIA!";
         }
     }
@@ -124,7 +276,7 @@ public static class PowerUpArt
         }
     }
 
-    private static Sprite Build(string[] rows)
+    private static Sprite Build(string[] rows, float pixelsPerUnit)
     {
         int width = rows[0].Length;
         int height = rows.Length;
@@ -139,7 +291,7 @@ public static class PowerUpArt
         }
 
         texture.Apply();
-        return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 9f);
+        return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), pixelsPerUnit);
     }
 
     private static Texture2D CreateTexture(int width, int height)
@@ -161,6 +313,9 @@ public static class PowerUpArt
             case 'B': return new Color(0.2f, 0.45f, 0.95f);
             case 'C': return new Color(0.5f, 0.85f, 1f);
             case 'Y': return new Color(1f, 0.82f, 0.2f);
+            case 'G': return new Color(0.4f, 0.41f, 0.48f);
+            case 'L': return new Color(0.68f, 0.7f, 0.78f);
+            case 'N': return new Color(0.2f, 0.2f, 0.36f);
             default: return Color.clear;
         }
     }

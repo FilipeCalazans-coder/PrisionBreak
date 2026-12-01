@@ -50,21 +50,56 @@ public class Obstacle : MonoBehaviour
             return;
         }
 
-        // 2. Furia: atravessa e derrota inimigos, e passa ileso pelos demais obstaculos
-        if (PowerUpManager.Instance != null && PowerUpManager.Instance.IsFurious)
+        // 2. Poderes que mudam o contato
+        PowerUpManager powers = PowerUpManager.Instance;
+        if (powers != null)
         {
-            Health enemyHealth = GetComponent<Health>();
-            if (enemyHealth != null)
+            // Bola de ferro: destroi o que tocar
+            if (powers.IsIronBall)
             {
-                enemyHealth.TakeDamage(999, DeathType.Punch, player.CurrentMoveSpeed);
-                GameFeel.Instance.HitStop(0.03f);
-                if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.12f, 0.2f);
+                Crush(player.CurrentMoveSpeed);
+                return;
             }
-            return;
+
+            // Furia e carrinho: derrotam inimigos. Nos demais obstaculos a furia passa ilesa e o carrinho bate
+            if (powers.IsFurious || powers.IsInCart)
+            {
+                if (GetComponent<Health>() != null) Crush(player.CurrentMoveSpeed);
+                else powers.CrashCart();
+                return;
+            }
+
+            // Disfarce: ninguem reconhece o jogador
+            if (powers.IsDisguised)
+            {
+                powers.PassThrough(GetComponent<Collider2D>());
+                return;
+            }
         }
 
         // 3. Qualquer outro contato (incluindo cair em cima com pulo normal) causa dano ao jogador
         player.TakeDamage(damageToPlayer);
+    }
+
+    /// <summary>
+    /// Derrota o inimigo (arremessado a frente) ou quebra o obstaculo, sem ferir o jogador.
+    /// </summary>
+    public void Crush(float attackerSpeed)
+    {
+        Health enemyHealth = GetComponent<Health>();
+        if (enemyHealth != null)
+        {
+            if (enemyHealth.IsDying) return;
+            enemyHealth.TakeDamage(999, DeathType.Punch, attackerSpeed);
+        }
+        else
+        {
+            GameFeel.Instance.Burst(transform.position, 12, 7f, new Color(0.8f, 0.8f, 0.9f), GetComponent<SpriteRenderer>());
+            gameObject.SetActive(false);
+        }
+
+        GameFeel.Instance.HitStop(0.03f);
+        if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.12f, 0.2f);
     }
 
     /// <summary>

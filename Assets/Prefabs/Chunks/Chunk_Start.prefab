@@ -60,6 +60,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
   autoCalculateBounds: 1
   manualWidth: 20
+  difficultyOverride: -1
 --- !u!1 &3187666987441472903
 GameObject:
   m_ObjectHideFlags: 0

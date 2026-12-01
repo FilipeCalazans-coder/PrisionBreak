@@ -167,6 +167,8 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        // Em quedas rapidas sobre a emenda entre blocos, o modo Discrete atravessa o chao
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         capsuleCollider = GetComponent<CapsuleCollider2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -311,6 +313,10 @@ public class PlayerController : MonoBehaviour
                 {
                     TriggerGroundPoundImpact();
                 }
+                else if (powerUpManager.IsIronBall && fallSpeedBeforeLanding >= minLandSpeed)
+                {
+                    PlayIronBallLanding();
+                }
                 else if (fallSpeedBeforeLanding >= minLandSpeed)
                 {
                     PlayLandFeedback();
@@ -422,6 +428,20 @@ public class PlayerController : MonoBehaviour
         PlaySound(landSFX);
         squash.Punch(-landSquash * Mathf.Lerp(0.5f, 1f, strength));
         GameFeel.Instance.Dust(GetFeetPosition(), Mathf.RoundToInt(Mathf.Lerp(4f, 12f, strength)), Mathf.Lerp(2.5f, 4.5f, strength), spriteRenderer);
+    }
+
+    /// <summary>Bola de ferro: cada pouso solta uma onda de choque.</summary>
+    private void PlayIronBallLanding()
+    {
+        PlaySound(groundPoundSFX);
+        squash.Punch(-landSquash);
+        GameFeel.Instance.Dust(GetFeetPosition(), 18, 6f, spriteRenderer);
+        if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.15f, groundPoundShake * 0.8f);
+
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(GetFeetPosition(), powerUpManager.Settings.ironBallRadius))
+        {
+            if (hit.TryGetComponent(out Obstacle obstacle)) obstacle.Crush(CurrentMoveSpeed);
+        }
     }
 
     private void PlaySound(AudioClip clip)
@@ -619,6 +639,7 @@ public class PlayerController : MonoBehaviour
         if (rb.linearVelocity.y < 0f)
         {
             rb.linearVelocity += Vector2.up * Physics2D.gravity.y * (fallMultiplier - 1f) * Time.fixedDeltaTime;
+            rb.linearVelocity += Vector2.down * powerUpManager.ExtraFallGravity * Time.fixedDeltaTime;
         }
     }
 

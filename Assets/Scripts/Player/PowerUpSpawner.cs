@@ -15,6 +15,11 @@ public class PowerUpSpawner : MonoBehaviour
     private readonly List<Coin> candidates = new List<Coin>();
 
     private Camera mainCamera;
+    // Poderes recem-desbloqueados: sao os primeiros a aparecer nas fases
+    private static readonly Queue<PowerUpType> featured = new Queue<PowerUpType>();
+
+    private static readonly List<PowerUpType> options = new List<PowerUpType>();
+
     private float nextSpawnX;
     private float searchTimer;
     private bool started;
@@ -70,10 +75,27 @@ public class PowerUpSpawner : MonoBehaviour
 
     private static PowerUpType ChooseType()
     {
-        // Nao oferece escudo a quem ja tem um
-        int options = PowerUpManager.Instance.HasShield ? 2 : 3;
-        int roll = Random.Range(0, options);
-        return roll == 0 ? PowerUpType.Magnet : roll == 1 ? PowerUpType.Fury : PowerUpType.Shield;
+        while (featured.Count > 0)
+        {
+            PowerUpType first = featured.Dequeue();
+            if (PowerUpManager.IsAvailable(first)) return first;
+        }
+
+        options.Clear();
+        foreach (PowerUpType type in System.Enum.GetValues(typeof(PowerUpType)))
+        {
+            // Nao oferece escudo a quem ja tem um, nem poderes ainda bloqueados
+            if (type == PowerUpType.Shield && PowerUpManager.Instance.HasShield) continue;
+            if (PowerUpManager.IsAvailable(type)) options.Add(type);
+        }
+
+        return options[Random.Range(0, options.Count)];
+    }
+
+    /// <summary>Garante que o poder recem-desbloqueado apareca logo.</summary>
+    public static void Feature(PowerUpType type)
+    {
+        featured.Enqueue(type);
     }
 }
 

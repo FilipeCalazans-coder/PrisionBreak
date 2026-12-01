@@ -44,6 +44,9 @@ public class GameManager : MonoBehaviour
     [Header("Referência do Jogador")]
     [SerializeField] private PlayerController playerController;
 
+    [Header("Sons da Interface")]
+    [SerializeField] private UISoundSettings uiSounds = new UISoundSettings();
+
     private bool isGameStarted = false;
     private bool isGameOver = false;
     private bool isPaused = false;
@@ -72,6 +75,8 @@ public class GameManager : MonoBehaviour
     {
         SetupStartMenu();
         SetupAudioSliders();
+        // Antes da loja: os cartoes dela tem sons proprios (compra e recusa)
+        UISounds.Setup(uiSounds);
         SetupShop();
 
         if (skipMenuOnNextLoad)

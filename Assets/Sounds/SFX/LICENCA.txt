@@ -1,0 +1,27 @@
+Sons do pacote "The Essential Retro Video Game Sound Effects Collection [512 sounds]",
+de Juhani Junkala (SubspaceAudio), licenca CC0.
+https://opengameart.org/content/512-sound-effects-8-bit-style
+Arquivos renomeados e com volume ajustado.
+
+player_jump.wav = sfx_movement_jump4.wav
+player_land.wav = sfx_movement_jump17_landing.wav
+player_groundpound.wav = sfx_exp_shortest_hard6.wav
+player_damage.wav = sfx_sounds_damage3.wav
+powerup_pickup.wav = sfx_sounds_powerup8.wav
+shield_break.wav = sfx_sounds_impact10.wav
+guard_alert.wav = sfx_sound_refereewhistle.wav
+guard_grab.wav = sfx_sounds_impact12.wav
+enemy_hit.wav = sfx_damage_hit10.wav
+zelador_defeat.wav = sfx_deathscream_human13.wav
+guarda_defeat.wav = sfx_deathscream_human11.wav
+milestone.wav = sfx_sounds_fanfare2.wav
+record.wav = sfx_sounds_fanfare1.wav
+shop_purchase.wav = sfx_coin_cluster3.wav
+ui_click.wav = sfx_sounds_button6.wav
+ui_denied.wav = sfx_sounds_error3.wav
+
+guard_alert.wav: dois sopros montados a partir de sfx_sound_refereewhistle.wav.
+siren_loop.wav, wind_loop.wav e magnet_loop.wav: sintetizados para este projeto, nao vieram do pacote.
+arsenal_unlock.wav = sfx_sounds_powerup2.wav
+disguise_reveal.wav = sfx_sounds_error13.wav
+cart_crash.wav = sfx_sounds_impact11.wav

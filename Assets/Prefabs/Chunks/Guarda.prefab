@@ -222,6 +222,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76eb836729597c340b077eb450272e8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  hitSFX: {fileID: 8300000, guid: 1805043d2e6d116498b75ed03995533e, type: 3}
+  deathSFX: {fileID: 8300000, guid: 8629866dc1838b6459868c6b5899d492, type: 3}
   maxHealth: 2
   deathParticlesPrefab: {fileID: 6218377091470541125, guid: 4ab9815a82d51e149bb561e988b59e5a, type: 3}
   deathDuration: 0.12

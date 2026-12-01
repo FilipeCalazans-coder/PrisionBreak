@@ -14,6 +14,10 @@ public class AtmosphereSettings
     [Tooltip("Trocas de cor por segundo da sirene (valores altos incomodam a vista).")]
     [Range(0.2f, 2f)]
     public float sirenFrequency = 1.1f;
+    [Tooltip("Som continuo enquanto a sirene aparece (opcional).")]
+    public AudioClip sirenSFX;
+    [Range(0f, 1f)]
+    public float sirenVolume = 0.3f;
     [Tooltip("Opacidade das linhas de velocidade na furia (0 desliga).")]
     [Range(0f, 1f)]
     public float speedLinesIntensity = 0.5f;
@@ -42,6 +46,7 @@ public class ScreenAtmosphere : MonoBehaviour
     private AtmosphereSettings settings;
     private RectTransform area;
     private Image siren;
+    private LoopingSFX sirenSound;
     private float sirenLevel;
     private float sirenPhase;
     private Line[] lines;
@@ -72,6 +77,7 @@ public class ScreenAtmosphere : MonoBehaviour
         siren.rectTransform.anchorMax = new Vector2(0.4f, 1f);
         siren.rectTransform.offsetMin = siren.rectTransform.offsetMax = Vector2.zero;
         siren.enabled = false;
+        sirenSound = LoopingSFX.Create(gameObject, settings.sirenSFX, settings.sirenVolume);
 
         lines = new Line[LineCount];
         for (int i = 0; i < LineCount; i++)
@@ -107,6 +113,8 @@ public class ScreenAtmosphere : MonoBehaviour
 
         bool visible = sirenLevel > 0.001f && settings.sirenIntensity > 0f;
         if (siren.enabled != visible) siren.enabled = visible;
+        // Mais alta conforme o guarda se aproxima
+        if (sirenSound != null) sirenSound.Level = visible ? Mathf.Lerp(0.35f, 1f, sirenLevel) : 0f;
         if (!visible) return;
 
         // Transicao suave entre vermelho e azul, sem piscar
@@ -119,7 +127,7 @@ public class ScreenAtmosphere : MonoBehaviour
 
     private void UpdateLines()
     {
-        bool furious = PowerUpManager.Instance != null && PowerUpManager.Instance.IsFurious;
+        bool furious = PowerUpManager.Instance != null && (PowerUpManager.Instance.IsFurious || PowerUpManager.Instance.IsInCart);
         linesLevel = Mathf.MoveTowards(linesLevel, furious ? 1f : 0f, Time.deltaTime * 4f);
 
         bool visible = linesLevel > 0.001f && settings.speedLinesIntensity > 0f;

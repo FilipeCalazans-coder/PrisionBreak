@@ -6,7 +6,10 @@ public enum PowerUpType
 {
     Magnet, // Ima: atrai moedas
     Shield, // Escudo: absorve um golpe
-    Fury    // Furia: corre mais rapido e atravessa inimigos
+    Fury,   // Furia: corre mais rapido e atravessa inimigos
+    Disguise, // Disfarce: inimigos ignoram o jogador e o guarda o perde de vista
+    IronBall, // Bola de ferro: destroi o que tocar e solta ondas de choque ao pousar
+    Cart      // Carrinho: corre mais, atropela inimigos e aguenta uma batida
 }
 
 /// <summary>
@@ -32,17 +35,53 @@ public class PowerUpSettings
     public float furyDuration = 5f;
     [Tooltip("Velocidade extra durante a furia.")]
     public float furySpeedBonus = 4f;
-    [Tooltip("Tempo extra sem tomar dano depois que a furia acaba.")]
+    [Tooltip("Tempo extra sem tomar dano depois que a furia (ou outro poder que protege) acaba.")]
     public float furyGraceTime = 0.5f;
+
+    [Header("Disfarce (Arsenal)")]
+    public float disguiseDuration = 8f;
+
+    [Header("Bola de ferro (Arsenal)")]
+    public float ironBallDuration = 7f;
+    [Tooltip("Raio da onda de choque ao pousar.")]
+    public float ironBallRadius = 4f;
+    [Tooltip("Aceleracao extra na queda.")]
+    public float ironBallFallGravity = 45f;
+
+    [Header("Carrinho (Arsenal)")]
+    public float cartDuration = 9f;
+    [Tooltip("Velocidade extra no carrinho.")]
+    public float cartSpeedBonus = 3f;
+    [Tooltip("Tempo sem tomar dano depois de bater o carrinho.")]
+    public float cartCrashGrace = 1.2f;
 
     [Header("Sprites (opcionais; sem eles, usa o desenho padrao)")]
     public Sprite magnetSprite;
     public Sprite shieldSprite;
     public Sprite furySprite;
+    public Sprite disguiseSprite;
+    public Sprite ironBallSprite;
+    public Sprite cartSprite;
+    [Tooltip("Quepe sobre a cabeca, bola presa ao pe e carrinho (vistos em jogo).")]
+    public Sprite disguiseWorldSprite;
+    public Sprite ironBallWorldSprite;
+    public Sprite cartWorldSprite;
 
     [Header("Sons (opcionais)")]
     public AudioClip pickupSFX;
     public AudioClip shieldBreakSFX;
+    [Tooltip("Som continuo enquanto o ima esta ativo.")]
+    public AudioClip magnetLoopSFX;
+    [Range(0f, 1f)]
+    public float magnetLoopVolume = 0.3f;
+    [Tooltip("Som continuo de vento durante a furia.")]
+    public AudioClip furyLoopSFX;
+    [Range(0f, 1f)]
+    public float furyLoopVolume = 0.6f;
+    [Tooltip("Disfarce revelado ao atacar.")]
+    public AudioClip disguiseRevealSFX;
+    [Tooltip("Carrinho quebrando.")]
+    public AudioClip cartCrashSFX;
 }
 
 /// <summary>
@@ -63,14 +102,24 @@ public class PowerUpManager : MonoBehaviour
     private SpriteRenderer magnetRing;
 
     private float magnetTimer;
-    private float furyTimer;
-    private float furyGraceTimer;
+    // Furia, disfarce, bola de ferro e carrinho transformam o jogador: so um por vez
+    private PowerUpType form;
+    private float formTimer;
+    private float graceTimer;
+    private PowerUpFormVisuals formVisuals;
+    private Collider2D playerCollider;
+    private readonly List<Collider2D> ignoredEnemies = new List<Collider2D>();
     private float ghostTimer;
     private int shieldCharges;
     private Color originalColor = Color.white;
+    private LoopingSFX magnetSound;
+    private LoopingSFX furySound;
 
     public PowerUpSettings Settings { get; private set; } = new PowerUpSettings();
-    public bool IsFurious => furyTimer > 0f;
+    public bool IsFurious => IsForm(PowerUpType.Fury);
+    public bool IsDisguised => IsForm(PowerUpType.Disguise);
+    public bool IsIronBall => IsForm(PowerUpType.IronBall);
+    public bool IsInCart => IsForm(PowerUpType.Cart);
     public bool HasShield => shieldCharges > 0;
 
     // Valores ja com os upgrades da loja
@@ -79,8 +128,45 @@ public class PowerUpManager : MonoBehaviour
     /// <summary>Golpes que um escudo novo absorve.</summary>
     public int MaxShieldCharges => 1 + Mathf.RoundToInt(GetBonus(UpgradeType.Shield));
     /// <summary>Em furia, ou logo depois dela.</summary>
-    public bool IgnoresDamage => furyTimer > 0f || furyGraceTimer > 0f;
-    public float SpeedBonus => IsFurious ? Settings.furySpeedBonus : 0f;
+    public bool IgnoresDamage => formTimer > 0f || graceTimer > 0f;
+    public float SpeedBonus => IsFurious ? Settings.furySpeedBonus : IsInCart ? Settings.cartSpeedBonus : 0f;
+    /// <summary>Aceleracao extra na queda (bola de ferro).</summary>
+    public float ExtraFallGravity => IsIronBall ? Settings.ironBallFallGravity : 0f;
+
+    private bool IsForm(PowerUpType type)
+    {
+        return formTimer > 0f && form == type;
+    }
+
+    private static bool IsFormType(PowerUpType type)
+    {
+        return type != PowerUpType.Magnet && type != PowerUpType.Shield;
+    }
+
+    private float GetFormDuration(PowerUpType type)
+    {
+        switch (type)
+        {
+            case PowerUpType.Fury: return FuryDuration;
+            case PowerUpType.Disguise: return Settings.disguiseDuration + GetBonus(UpgradeType.Disguise);
+            case PowerUpType.IronBall: return Settings.ironBallDuration + GetBonus(UpgradeType.IronBall);
+            default: return Settings.cartDuration + GetBonus(UpgradeType.Cart);
+        }
+    }
+
+    /// <summary>Se o poder ja pode aparecer nas fases (os do Arsenal precisam ser desbloqueados).</summary>
+    public static bool IsAvailable(PowerUpType type)
+    {
+        if (UpgradeManager.Instance == null) return !IsFormType(type) || type == PowerUpType.Fury;
+
+        switch (type)
+        {
+            case PowerUpType.Disguise: return UpgradeManager.Instance.IsUnlocked(UpgradeType.Disguise);
+            case PowerUpType.IronBall: return UpgradeManager.Instance.IsUnlocked(UpgradeType.IronBall);
+            case PowerUpType.Cart: return UpgradeManager.Instance.IsUnlocked(UpgradeType.Cart);
+            default: return true;
+        }
+    }
 
     private void Awake()
     {
@@ -98,9 +184,15 @@ public class PowerUpManager : MonoBehaviour
         playerSprite = sprite;
         if (settings != null) Settings = settings;
         if (sprite != null) originalColor = sprite.color;
+        playerCollider = owner.GetComponent<Collider2D>();
+        formVisuals = gameObject.AddComponent<PowerUpFormVisuals>();
+        formVisuals.Setup(this, sprite, Settings);
 
         shieldRing = CreateRing("Escudo", new Color(0.45f, 0.85f, 1f, 0.8f), 1);
         magnetRing = CreateRing("Ima", new Color(1f, 0.45f, 0.45f, 0.5f), -1);
+
+        magnetSound = LoopingSFX.Create(gameObject, Settings.magnetLoopSFX, Settings.magnetLoopVolume);
+        furySound = LoopingSFX.Create(gameObject, Settings.furyLoopSFX, Settings.furyLoopVolume);
 
         gameObject.AddComponent<PowerUpSpawner>();
     }
@@ -111,8 +203,8 @@ public class PowerUpManager : MonoBehaviour
         switch (type)
         {
             case PowerUpType.Magnet: return Mathf.Clamp01(magnetTimer / Mathf.Max(0.01f, MagnetDuration));
-            case PowerUpType.Fury: return Mathf.Clamp01(furyTimer / Mathf.Max(0.01f, FuryDuration));
-            default: return Mathf.Clamp01((float)shieldCharges / Mathf.Max(1, MaxShieldCharges));
+            case PowerUpType.Shield: return Mathf.Clamp01((float)shieldCharges / Mathf.Max(1, MaxShieldCharges));
+            default: return IsForm(type) ? Mathf.Clamp01(formTimer / Mathf.Max(0.01f, GetFormDuration(type))) : 0f;
         }
     }
 
@@ -128,11 +220,15 @@ public class PowerUpManager : MonoBehaviour
             case PowerUpType.Shield:
                 shieldCharges = MaxShieldCharges;
                 break;
-            case PowerUpType.Fury:
-                furyTimer = FuryDuration;
-                furyGraceTimer = Settings.furyGraceTime;
+            default:
+                EndForm(0f);
+                form = type;
+                formTimer = GetFormDuration(type);
                 break;
         }
+
+        // Disfarcado, o perseguidor perde o jogador de vista
+        if (type == PowerUpType.Disguise && PursuerGuard.Instance != null) PursuerGuard.Instance.StopPursuit();
 
         PlaySound(Settings.pickupSFX);
         GameFeel.Instance.HitStop(0.04f);
@@ -158,12 +254,60 @@ public class PowerUpManager : MonoBehaviour
         return true;
     }
 
+    private void EndForm(float grace)
+    {
+        formTimer = 0f;
+        graceTimer = Mathf.Max(graceTimer, grace);
+
+        // Inimigos que o disfarce fez o jogador atravessar voltam a colidir
+        foreach (Collider2D enemy in ignoredEnemies)
+        {
+            if (enemy != null && playerCollider != null) Physics2D.IgnoreCollision(playerCollider, enemy, false);
+        }
+        ignoredEnemies.Clear();
+    }
+
+    /// <summary>Disfarce: o jogador passa pelo inimigo sem ser barrado.</summary>
+    public void PassThrough(Collider2D enemy)
+    {
+        if (enemy == null || playerCollider == null || ignoredEnemies.Contains(enemy)) return;
+
+        Physics2D.IgnoreCollision(playerCollider, enemy, true);
+        ignoredEnemies.Add(enemy);
+    }
+
+    /// <summary>Atacar entrega o disfarce.</summary>
+    public void RegisterAttackHit()
+    {
+        if (!IsDisguised) return;
+
+        EndForm(Settings.furyGraceTime);
+        PlaySound(Settings.disguiseRevealSFX);
+        GameFeel.Instance.Burst(transform.position, 14, 6f, PowerUpArt.GetColor(PowerUpType.Disguise), playerSprite);
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.ShowWorldText(transform.position, "REVELADO!", PowerUpArt.GetColor(PowerUpType.Disguise));
+        }
+    }
+
+    /// <summary>Bateu o carrinho: ele absorve o golpe e quebra.</summary>
+    public void CrashCart()
+    {
+        if (!IsInCart) return;
+
+        EndForm(Settings.cartCrashGrace);
+        PlaySound(Settings.cartCrashSFX);
+        GameFeel.Instance.HitStop(0.06f);
+        GameFeel.Instance.Burst(transform.position, 24, 10f, PowerUpArt.GetColor(PowerUpType.Cart), playerSprite);
+        if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.25f, 0.3f);
+    }
+
     /// <summary>Encerra todos os poderes (captura).</summary>
     public void EndAll()
     {
         magnetTimer = 0f;
-        furyTimer = 0f;
-        furyGraceTimer = 0f;
+        EndForm(0f);
+        graceTimer = 0f;
         shieldCharges = 0;
         attractedCoins.Clear();
         UpdateVisuals();
@@ -175,8 +319,15 @@ public class PowerUpManager : MonoBehaviour
 
         magnetTimer = Mathf.Max(0f, magnetTimer - Time.deltaTime);
 
-        if (furyTimer > 0f) furyTimer = Mathf.Max(0f, furyTimer - Time.deltaTime);
-        else furyGraceTimer = Mathf.Max(0f, furyGraceTimer - Time.deltaTime);
+        if (formTimer > 0f)
+        {
+            formTimer -= Time.deltaTime;
+            if (formTimer <= 0f) EndForm(Settings.furyGraceTime);
+        }
+        else
+        {
+            graceTimer = Mathf.Max(0f, graceTimer - Time.deltaTime);
+        }
 
         UpdateMagnet();
         UpdateGhosts();
@@ -211,17 +362,20 @@ public class PowerUpManager : MonoBehaviour
 
     private void UpdateGhosts()
     {
-        if (!IsFurious || playerSprite == null) return;
+        if ((!IsFurious && !IsInCart) || playerSprite == null) return;
 
         ghostTimer -= Time.deltaTime;
         if (ghostTimer > 0f) return;
 
         ghostTimer = GhostInterval;
-        FadingGhost.Spawn(playerSprite, new Color(1f, 0.55f, 0.15f, 0.55f), 0.25f);
+        FadingGhost.Spawn(playerSprite, IsFurious ? new Color(1f, 0.55f, 0.15f, 0.55f) : new Color(1f, 1f, 1f, 0.3f), 0.25f);
     }
 
     private void UpdateVisuals()
     {
+        if (magnetSound != null) magnetSound.Level = magnetTimer > 0f ? 1f : 0f;
+        if (furySound != null) furySound.Level = IsFurious ? 1f : IsInCart ? 0.6f : 0f;
+
         if (shieldRing != null)
         {
             shieldRing.enabled = HasShield;
@@ -243,10 +397,21 @@ public class PowerUpManager : MonoBehaviour
 
         if (playerSprite != null)
         {
-            bool tinted = IsFurious && (furyTimer > 1.2f || Mathf.Repeat(Time.time, 0.2f) < 0.1f);
-            playerSprite.color = tinted
-                ? Color.Lerp(new Color(1f, 0.75f, 0.3f), new Color(1f, 0.4f, 0.25f), Mathf.PingPong(Time.time * 8f, 1f))
-                : originalColor;
+            playerSprite.color = FormVisible ? GetFormTint() : originalColor;
+        }
+    }
+
+    /// <summary>Pisca quando o poder esta acabando.</summary>
+    public bool FormVisible => formTimer > 0f && (formTimer > 1.2f || Mathf.Repeat(Time.time, 0.2f) < 0.1f);
+
+    private Color GetFormTint()
+    {
+        switch (form)
+        {
+            case PowerUpType.Fury: return Color.Lerp(new Color(1f, 0.75f, 0.3f), new Color(1f, 0.4f, 0.25f), Mathf.PingPong(Time.time * 8f, 1f));
+            case PowerUpType.Disguise: return new Color(0.45f, 0.58f, 1f);
+            case PowerUpType.IronBall: return new Color(0.62f, 0.64f, 0.72f);
+            default: return originalColor;
         }
     }
 

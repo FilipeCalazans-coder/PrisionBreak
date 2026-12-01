@@ -8,7 +8,10 @@ public enum UpgradeType
     Magnet, // duracao do ima
     Shield, // golpes absorvidos
     Fury,   // duracao da furia
-    Combo   // tempo do combo
+    Combo,  // tempo do combo
+    Disguise, // Arsenal: duracao do disfarce
+    IronBall, // Arsenal: duracao da bola de ferro
+    Cart      // Arsenal: duracao do carrinho
 }
 
 /// <summary>
@@ -17,6 +20,8 @@ public enum UpgradeType
 [Serializable]
 public class UpgradeDefinition
 {
+    [Tooltip("Preco para desbloquear (0 = ja vem liberado).")]
+    public int unlockCost = 0;
     [Tooltip("Nivel maximo (o nivel 1 e o inicial).")]
     public int maxLevel = 5;
     [Tooltip("Preco do primeiro nivel comprado.")]
@@ -42,6 +47,9 @@ public class UpgradeManager : MonoBehaviour
     private const string SHIELD_LEVEL_KEY = "PlayerShieldLevel";
     private const string FURY_LEVEL_KEY = "PlayerFuryLevel";
     private const string COMBO_LEVEL_KEY = "PlayerComboLevel";
+    private const string DISGUISE_LEVEL_KEY = "PlayerDisguiseLevel";
+    private const string IRON_BALL_LEVEL_KEY = "PlayerIronBallLevel";
+    private const string CART_LEVEL_KEY = "PlayerCartLevel";
 
     [Header("Configuracao de Vida")]
     [Tooltip("Vida base no nivel 1.")]
@@ -69,11 +77,17 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private UpgradeDefinition fury = new UpgradeDefinition { valuePerLevel = 0.75f };
     [SerializeField] private UpgradeDefinition combo = new UpgradeDefinition { valuePerLevel = 0.5f };
 
+    [Header("Arsenal (poderes desbloqueaveis)")]
+    [SerializeField] private UpgradeDefinition disguise = new UpgradeDefinition { unlockCost = 800, maxLevel = 4, baseCost = 300, valuePerLevel = 1f };
+    [SerializeField] private UpgradeDefinition ironBall = new UpgradeDefinition { unlockCost = 1500, maxLevel = 4, baseCost = 450, valuePerLevel = 1f };
+    [SerializeField] private UpgradeDefinition cart = new UpgradeDefinition { unlockCost = 2500, maxLevel = 4, baseCost = 600, valuePerLevel = 1.5f };
+
     [Header("Som (opcional)")]
     [SerializeField] private AudioClip purchaseSFX;
+    [SerializeField] private AudioClip unlockSFX;
 
-    // Niveis atuais (um por UpgradeType)
-    private readonly int[] levels = { 1, 1, 1, 1, 1, 1 };
+    // Niveis atuais (um por UpgradeType). No Arsenal, 0 = bloqueado
+    private readonly int[] levels = new int[Enum.GetValues(typeof(UpgradeType)).Length];
 
     public int CurrentHealth => baseHealth + (CurrentHealthLevel - 1);
     public int CurrentDamage => baseDamage + (CurrentDamageLevel - 1);
@@ -99,7 +113,9 @@ public class UpgradeManager : MonoBehaviour
     {
         for (int i = 0; i < levels.Length; i++)
         {
-            levels[i] = Mathf.Max(1, PlayerPrefs.GetInt(GetKey((UpgradeType)i), 1));
+            UpgradeType type = (UpgradeType)i;
+            int initial = GetUnlockCost(type) > 0 ? 0 : 1;
+            levels[i] = Mathf.Max(initial, PlayerPrefs.GetInt(GetKey(type), initial));
         }
     }
 
@@ -112,6 +128,9 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.Magnet: return MAGNET_LEVEL_KEY;
             case UpgradeType.Shield: return SHIELD_LEVEL_KEY;
             case UpgradeType.Fury: return FURY_LEVEL_KEY;
+            case UpgradeType.Disguise: return DISGUISE_LEVEL_KEY;
+            case UpgradeType.IronBall: return IRON_BALL_LEVEL_KEY;
+            case UpgradeType.Cart: return CART_LEVEL_KEY;
             default: return COMBO_LEVEL_KEY;
         }
     }
@@ -124,6 +143,9 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.Shield: return shield;
             case UpgradeType.Fury: return fury;
             case UpgradeType.Combo: return combo;
+            case UpgradeType.Disguise: return disguise;
+            case UpgradeType.IronBall: return ironBall;
+            case UpgradeType.Cart: return cart;
             default: return null; // vida e dano tem campos proprios
         }
     }
@@ -131,6 +153,18 @@ public class UpgradeManager : MonoBehaviour
     public int GetLevel(UpgradeType type)
     {
         return levels[(int)type];
+    }
+
+    /// <summary>Preco para desbloquear (0 se ja vem liberado).</summary>
+    public int GetUnlockCost(UpgradeType type)
+    {
+        UpgradeDefinition definition = GetDefinition(type);
+        return definition != null ? definition.unlockCost : 0;
+    }
+
+    public bool IsUnlocked(UpgradeType type)
+    {
+        return GetLevel(type) > 0;
     }
 
     public int GetMaxLevel(UpgradeType type)
@@ -159,6 +193,7 @@ public class UpgradeManager : MonoBehaviour
     private float GetBonus(UpgradeType type, int level)
     {
         UpgradeDefinition definition = GetDefinition(type);
+        level = Mathf.Max(1, level);
         return definition != null ? definition.valuePerLevel * (level - 1) : level - 1;
     }
 
@@ -176,6 +211,9 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.Magnet: baseValue = powers != null ? powers.magnetDuration : 0f; break;
             case UpgradeType.Fury: baseValue = powers != null ? powers.furyDuration : 0f; break;
             case UpgradeType.Shield: baseValue = 1f; break;
+            case UpgradeType.Disguise: baseValue = powers != null ? powers.disguiseDuration : 0f; break;
+            case UpgradeType.IronBall: baseValue = powers != null ? powers.ironBallDuration : 0f; break;
+            case UpgradeType.Cart: baseValue = powers != null ? powers.cartDuration : 0f; break;
             case UpgradeType.Combo: baseValue = ComboManager.Instance != null ? ComboManager.Instance.BaseWindow : 0f; break;
         }
 
@@ -187,6 +225,8 @@ public class UpgradeManager : MonoBehaviour
     /// </summary>
     public int GetCost(UpgradeType type)
     {
+        if (!IsUnlocked(type)) return GetUnlockCost(type);
+
         int cost = baseHealthCost;
         float multiplier = healthCostMultiplier;
 
@@ -215,12 +255,14 @@ public class UpgradeManager : MonoBehaviour
         int cost = GetCost(type);
         if (ScoreManager.Instance.TotalSavedCoins < cost) return false;
 
+        bool unlocking = !IsUnlocked(type);
         ScoreManager.Instance.SpendSavedCoins(cost);
         levels[(int)type]++;
         PlayerPrefs.SetInt(GetKey(type), GetLevel(type));
         PlayerPrefs.Save();
 
-        if (AudioManager.Instance != null && purchaseSFX != null) AudioManager.Instance.PlaySFX(purchaseSFX);
+        AudioClip sound = unlocking && unlockSFX != null ? unlockSFX : purchaseSFX;
+        if (AudioManager.Instance != null && sound != null) AudioManager.Instance.PlaySFX(sound);
         return true;
     }
 

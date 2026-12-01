@@ -62,6 +62,7 @@ public class PursuerGuard : MonoBehaviour
     [Header("Sons do Guarda (opcionais)")]
     [Tooltip("Som ao entrar em cena.")]
     [SerializeField] private AudioClip alertSFX;
+    private const float AlertDelay = 0.25f;
     [Tooltip("Som ao agarrar o jogador.")]
     [SerializeField] private AudioClip grabSFX;
 
@@ -240,7 +241,9 @@ public class PursuerGuard : MonoBehaviour
                 isPlayerStuckOnWall = true;
 
                 // Se o guarda ainda nao estava em perseguicao, ele so entra em acao na ultima vida
-                if (!isPursuing && stuckTimer >= stuckSummonTime && PlayerIsOnLastLife())
+                // (e nao reconhece o jogador disfarcado)
+                bool disguised = PowerUpManager.Instance != null && PowerUpManager.Instance.IsDisguised;
+                if (!isPursuing && !disguised && stuckTimer >= stuckSummonTime && PlayerIsOnLastLife())
                 {
                     BeginPursuit(followDistanceX);
                 }
@@ -408,6 +411,11 @@ public class PursuerGuard : MonoBehaviour
         }
     }
 
+    private void PlayAlert()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(alertSFX);
+    }
+
     /// <summary>
     /// Inicia a perseguicao (entrando pela borda da tela) ou apenas aproxima o guarda.
     /// </summary>
@@ -422,7 +430,8 @@ public class PursuerGuard : MonoBehaviour
             return;
         }
 
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(alertSFX);
+        // Espera o som do dano, que acontece no mesmo instante e encobriria o apito
+        Invoke(nameof(PlayAlert), AlertDelay);
 
         isPursuing = true;
         targetDistanceX = distance;
@@ -543,6 +552,7 @@ public class PursuerGuard : MonoBehaviour
         if (!rb.simulated)
         {
             currentDistanceX = GetEntryDistance();
+            Invoke(nameof(PlayAlert), AlertDelay);
         }
 
         if (playerController != null) playerController.BeginCaptured();

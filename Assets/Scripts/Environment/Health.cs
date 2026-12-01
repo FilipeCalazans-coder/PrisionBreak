@@ -121,6 +121,8 @@ public class Health : MonoBehaviour
     {
         if (isDying) return;
 
+        if (PowerUpManager.Instance != null) PowerUpManager.Instance.RegisterAttackHit();
+
         attackerSpeed = attackerRunSpeed;
 
         currentHealth -= damageAmount;

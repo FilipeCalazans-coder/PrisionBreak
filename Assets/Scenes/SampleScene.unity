@@ -2473,6 +2473,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06f9bca4912e6144e9a1fc824021e8de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
+  purchaseSFX: {fileID: 8300000, guid: 83d9787b5bbb51147b33b83d39dae18a, type: 3}
+  unlockSFX: {fileID: 8300000, guid: 7156968d66b388c42b970edc2a6ef6d4, type: 3}
   baseHealth: 1
   baseHealthCost: 10
   healthCostMultiplier: 1.5
@@ -6227,6 +6229,10 @@ MonoBehaviour:
     - Chunk3
     - Chunk4
     - Chunk5
+    - Chunk6
+    - Chunk7
+    - Chunk8
+    - Chunk9
     upperHeightY: 14
     upperChunkTags:
     - Chunk2
@@ -7783,6 +7789,18 @@ MonoBehaviour:
     size: 10
   - tag: Chunk5
     prefab: {fileID: 4705891875895207695, guid: 6cfb59840f1753b499256d0c14604216, type: 3}
+    size: 10
+  - tag: Chunk6
+    prefab: {fileID: 2694100112963570436, guid: 4c1052980de7c8f4682573f1aaea1e71, type: 3}
+    size: 10
+  - tag: Chunk7
+    prefab: {fileID: 4846664983647332757, guid: 317884293a623784d80c0dc8a78ae0c8, type: 3}
+    size: 10
+  - tag: Chunk8
+    prefab: {fileID: 3590040968235851659, guid: 2001c1ec817654a41b9e5e034ce4c863, type: 3}
+    size: 10
+  - tag: Chunk9
+    prefab: {fileID: 4264641196025382817, guid: 1948a2b733a7b1348a21f174afac9555, type: 3}
     size: 10
 --- !u!4 &1026794181
 Transform:
@@ -9846,6 +9864,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b2a502234e829c48bc7a2e877061cb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  uiSounds:
+    clickSFX: {fileID: 8300000, guid: 72f03aacb8d360d4ebee95b8d61a7e2d, type: 3}
+    deniedSFX: {fileID: 8300000, guid: 4ea0d3d0c94b6dd49af6b54ed55c93cc, type: 3}
   startMenuPanel: {fileID: 476099882}
   gameOverPanel: {fileID: 1503740931}
   inGameHUD: {fileID: 1189854216}
@@ -11578,6 +11599,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c787e8e87f4882546b7e727ac41c9229, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  atmosphere:
+    sirenSFX: {fileID: 8300000, guid: 9357d85b09e6a0247a7083abc2a4c673, type: 3}
+  milestoneSFX: {fileID: 8300000, guid: d0430be541a37dc48bfd987bd04fa81f, type: 3}
+  recordSFX: {fileID: 8300000, guid: 426069bd6d0f62d4face226add6792d3, type: 3}
   coinsText: {fileID: 453664879}
   distanceText: {fileID: 393614397}
   playerTransform: {fileID: 1955529636}
@@ -13197,6 +13222,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a5883b6935513d499c69baea0ab3749, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  jumpSFX: {fileID: 8300000, guid: 45e375d04f613d143bc80c364403bbc4, type: 3}
+  landSFX: {fileID: 8300000, guid: 320328cae7950be48a5424e063d88d96, type: 3}
+  groundPoundSFX: {fileID: 8300000, guid: 76b74a371386984438c35c2d8eb60cd3, type: 3}
+  damageSFX: {fileID: 8300000, guid: 5890cc18aa7c33849a174b4487ccc500, type: 3}
+  powerUps:
+    pickupSFX: {fileID: 8300000, guid: e7f05063c93651142945dedbf388870e, type: 3}
+    shieldBreakSFX: {fileID: 8300000, guid: 0b3e36c62f3b0a14d99f204818a6cb6a, type: 3}
+    magnetLoopSFX: {fileID: 8300000, guid: f715f757900487940b5e9a7ed402bbdc, type: 3}
+    furyLoopSFX: {fileID: 8300000, guid: 0c49d473b1d0913498ab77a95a2d3411, type: 3}
+    disguiseRevealSFX: {fileID: 8300000, guid: 6bb8d14c8dbc1c943843f5f60d1712bd, type: 3}
+    cartCrashSFX: {fileID: 8300000, guid: 01687f519205f2e4a84e9d0c87a935b4, type: 3}
   initialRunSpeed: 10
   maxRunSpeed: 100
   speedIncreaseRate: 0.05

@@ -43,6 +43,8 @@ public class AudioManager : MonoBehaviour
 
     public float MusicVolume => currentMusicVolume;
     public float SFXVolume => currentSFXVolume;
+    /// <summary>Volume final dos efeitos: a escolha do jogador com o limite calibrado.</summary>
+    public float SFXOutputVolume => currentSFXVolume * maxSFXVolumeCap;
 
     private void Awake()
     {

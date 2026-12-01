@@ -195,6 +195,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f699958dbd2f1f448276fab213a3c45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PursuerGuard
+  alertSFX: {fileID: 8300000, guid: 60e7b7670b5dce541804a60771302634, type: 3}
+  grabSFX: {fileID: 8300000, guid: e35e70d44d1da2247a81aaea9528b577, type: 3}
   playerTransform: {fileID: 0}
   animator: {fileID: 1314342804091981462}
   spriteRenderer: {fileID: 1221571332835685571}
