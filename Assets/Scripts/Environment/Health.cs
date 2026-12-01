@@ -206,6 +206,8 @@ public class Health : MonoBehaviour
             col2D.enabled = false;
         }
 
+        Vfx.Play("death-poof", transform.position, 1.1f);
+
         // 2. Dispara a explosão de partículas brancas
         SpawnDeathParticles();
 

@@ -28,6 +28,9 @@ public class Coin : MonoBehaviour
         if (sprite != null)
         {
             sprite.enabled = true;
+
+            Material glow = PrisonLighting.GlowMaterial;
+            if (glow != null) sprite.sharedMaterial = glow;
         }
     }
 
@@ -53,6 +56,7 @@ public class Coin : MonoBehaviour
             AudioManager.Instance.PlaySFX(coinCollectSFX, GameFeel.Instance.NextCoinPitch());
         }
 
+        Vfx.Play("coin-pickup", transform.position, 0.7f);
         GameFeel.Instance.Burst(transform.position, 6, 4f, sparkleColor, GetComponent<SpriteRenderer>());
 
         // 3. Desativa o objeto para reaproveitamento no pool

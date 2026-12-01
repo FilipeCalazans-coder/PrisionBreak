@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: aefb1699fe9ef6d438f490e0438222a8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5879759640247944088
+    second: respawn-shimmer_0
+  - first:
+      213: 8160018291201294001
+    second: respawn-shimmer_1
+  - first:
+      213: -6699921540036559660
+    second: respawn-shimmer_2
+  - first:
+      213: -952462920316884914
+    second: respawn-shimmer_3
+  - first:
+      213: 6957949714413237850
+    second: respawn-shimmer_4
+  - first:
+      213: 2802053257320186140
+    second: respawn-shimmer_5
+  - first:
+      213: -3547929543574757092
+    second: respawn-shimmer_6
+  - first:
+      213: -6446225281384301972
+    second: respawn-shimmer_7
+  - first:
+      213: -3601531403992689729
+    second: respawn-shimmer_8
+  - first:
+      213: -6809380110054261058
+    second: respawn-shimmer_9
+  - first:
+      213: -4643636411372524345
+    second: respawn-shimmer_10
+  - first:
+      213: -4296775453346176790
+    second: respawn-shimmer_11
+  - first:
+      213: 5205503795925309026
+    second: respawn-shimmer_12
+  - first:
+      213: -3597294609351101792
+    second: respawn-shimmer_13
+  - first:
+      213: -7619898305132673227
+    second: respawn-shimmer_14
+  - first:
+      213: 7821870403690148461
+    second: respawn-shimmer_15
+  - first:
+      213: -3192308731147770291
+    second: respawn-shimmer_16
+  - first:
+      213: -6867614873853928823
+    second: respawn-shimmer_17
+  - first:
+      213: 669868601820030929
+    second: respawn-shimmer_18
+  - first:
+      213: -8125817713030249971
+    second: respawn-shimmer_19
+  - first:
+      213: 7556412849222198554
+    second: respawn-shimmer_20
+  - first:
+      213: -7327957377006024444
+    second: respawn-shimmer_21
+  - first:
+      213: -233697579630561864
+    second: respawn-shimmer_22
+  - first:
+      213: -9118100999257632555
+    second: respawn-shimmer_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: respawn-shimmer_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 68
+        width: 38
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86cb75e62c5e66ea0800000000000000
+      internalID: -5879759640247944088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 103
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be3eb7f6653e3170800000000000000
+      internalID: 8160018291201294001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_2
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 105
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcf1276bd81503a0800000000000000
+      internalID: -6699921540036559660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 107
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48e7c4350c28c2f0800000000000000
+      internalID: -952462920316884914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_4
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 99
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56b1a4866a9f8060800000000000000
+      internalID: 6957949714413237850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 100
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11cb447794e2e620800000000000000
+      internalID: 2802053257320186140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_6
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 92
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11ec1bb0e833cec0800000000000000
+      internalID: -3547929543574757092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_7
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 84
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a32f892486a86a0800000000000000
+      internalID: -6446225281384301972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_8
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 30
+        width: 32
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb31a91154ac40ec0800000000000000
+      internalID: -3601531403992689729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_9
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 64
+        width: 36
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebefa971ed83081a0800000000000000
+      internalID: -6809380110054261058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_10
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 68
+        width: 36
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc2212794d7e8fb0800000000000000
+      internalID: -4643636411372524345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_11
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 68
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0eeaf8d79ce54c0800000000000000
+      internalID: -4296775453346176790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_12
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 3
+        width: 49
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26653195f1aad3840800000000000000
+      internalID: 5205503795925309026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_13
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 2
+        width: 54
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a23331bc97d31ec0800000000000000
+      internalID: -3597294609351101792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_14
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 2
+        width: 55
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53747f90ddea04690800000000000000
+      internalID: -7619898305132673227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_15
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 72
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62b71ba0bddc8c60800000000000000
+      internalID: 7821870403690148461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_16
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 72
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d462f826f14a2b3d0800000000000000
+      internalID: -3192308731147770291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_17
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 34
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a5fbd88a451b0a0800000000000000
+      internalID: -6867614873853928823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_18
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 25
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7aba9b1f9db4900800000000000000
+      internalID: 669868601820030929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_19
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 34
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d024149a7db4b3f80800000000000000
+      internalID: -8125817713030249971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_20
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1526166375cdd860800000000000000
+      internalID: 7556412849222198554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_21
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 3
+        width: 44
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4094a5e379ddd4a90800000000000000
+      internalID: -7327957377006024444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_22
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 3
+        width: 46
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5704d1a4db1ccf0800000000000000
+      internalID: -233697579630561864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: respawn-shimmer_23
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 14
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d05d11737ff57180800000000000000
+      internalID: -9118100999257632555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      respawn-shimmer_0: -5879759640247944088
+      respawn-shimmer_1: 8160018291201294001
+      respawn-shimmer_10: -4643636411372524345
+      respawn-shimmer_11: -4296775453346176790
+      respawn-shimmer_12: 5205503795925309026
+      respawn-shimmer_13: -3597294609351101792
+      respawn-shimmer_14: -7619898305132673227
+      respawn-shimmer_15: 7821870403690148461
+      respawn-shimmer_16: -3192308731147770291
+      respawn-shimmer_17: -6867614873853928823
+      respawn-shimmer_18: 669868601820030929
+      respawn-shimmer_19: -8125817713030249971
+      respawn-shimmer_2: -6699921540036559660
+      respawn-shimmer_20: 7556412849222198554
+      respawn-shimmer_21: -7327957377006024444
+      respawn-shimmer_22: -233697579630561864
+      respawn-shimmer_23: -9118100999257632555
+      respawn-shimmer_3: -952462920316884914
+      respawn-shimmer_4: 6957949714413237850
+      respawn-shimmer_5: 2802053257320186140
+      respawn-shimmer_6: -3547929543574757092
+      respawn-shimmer_7: -6446225281384301972
+      respawn-shimmer_8: -3601531403992689729
+      respawn-shimmer_9: -6809380110054261058
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

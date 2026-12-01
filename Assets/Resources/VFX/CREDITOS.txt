@@ -1,0 +1,36 @@
+Efeitos de PVFX Foundry 1.3.0, de nerijs (Pixel VFX Studio), licenca CC0 1.0.
+https://nerijs.itch.io/pvfx-foundry
+VFX from PVFX Foundry by Pixel VFX Studio.
+
+movement/footstep-puff
+movement/ground-slide-trail
+movement/wall-jump-kick
+movement/wall-slide-sparks
+smoke/landing-dust
+smoke/dust-puff
+smoke/smoke-screen
+impacts/punch-hit
+impacts/crit-hit
+impacts/hit-spark
+impacts/death-poof
+impacts/ground-slam
+impacts/shockwave-ring
+impacts/rock-shatter
+explosions/small-explosion
+telegraphs/boss-roar-wave
+telegraphs/danger-exclamation
+ui/guard-break
+ui/respawn-shimmer
+ui/star-burst-pickup
+ui/coin-pickup
+ui/loot-beam
+ui/quest-complete
+ui/level-up
+status/burning-aura
+status/stun-stars
+emotes/alert-exclaim
+emotes/question-mark
+arcane/time-stop
+wind/sonic-boom
+ambient/broken-wire-sparks
+ambient/dust-motes

@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: af410f8e5ee95a74388d2ad50fd73cec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3235584700589743702
+    second: star-burst-pickup_0
+  - first:
+      213: -1115562446275905009
+    second: star-burst-pickup_1
+  - first:
+      213: 8896566984736408926
+    second: star-burst-pickup_2
+  - first:
+      213: -327362230776459015
+    second: star-burst-pickup_3
+  - first:
+      213: -4628638982818855550
+    second: star-burst-pickup_4
+  - first:
+      213: 450663944686200469
+    second: star-burst-pickup_5
+  - first:
+      213: -8960969834036323369
+    second: star-burst-pickup_6
+  - first:
+      213: 929762131643436904
+    second: star-burst-pickup_7
+  - first:
+      213: 6765135358063245116
+    second: star-burst-pickup_8
+  - first:
+      213: 2699000427058266105
+    second: star-burst-pickup_9
+  - first:
+      213: -7873512230428557986
+    second: star-burst-pickup_10
+  - first:
+      213: -3153547320598660205
+    second: star-burst-pickup_11
+  - first:
+      213: -5157102125196295974
+    second: star-burst-pickup_12
+  - first:
+      213: 1362102183409038684
+    second: star-burst-pickup_13
+  - first:
+      213: -5170673561806631252
+    second: star-burst-pickup_14
+  - first:
+      213: -196495067429133300
+    second: star-burst-pickup_15
+  - first:
+      213: 7269527405179492744
+    second: star-burst-pickup_16
+  - first:
+      213: -145747007603989
+    second: star-burst-pickup_17
+  - first:
+      213: -2841715214580751324
+    second: star-burst-pickup_18
+  - first:
+      213: -668869222700320373
+    second: star-burst-pickup_19
+  - first:
+      213: -2899227891145423923
+    second: star-burst-pickup_20
+  - first:
+      213: 679847470131010454
+    second: star-burst-pickup_21
+  - first:
+      213: -2397793881797518227
+    second: star-burst-pickup_22
+  - first:
+      213: 4381441729385592531
+    second: star-burst-pickup_23
+  - first:
+      213: -4041842033667305475
+    second: star-burst-pickup_24
+  - first:
+      213: 8959562895394932656
+    second: star-burst-pickup_25
+  - first:
+      213: -7726222980012753936
+    second: star-burst-pickup_26
+  - first:
+      213: 159141284542989880
+    second: star-burst-pickup_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: star-burst-pickup_0
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 51
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1e8a09bd4e813d0800000000000000
+      internalID: -3235584700589743702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 46
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a75f89dd9b480f0800000000000000
+      internalID: -1115562446275905009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_2
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 47
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e558ead5984f67b70800000000000000
+      internalID: 8896566984736408926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_3
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 68
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f090b919c9f47bf0800000000000000
+      internalID: -327362230776459015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_4
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 63
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2858e836e55c3cfb0800000000000000
+      internalID: -4628638982818855550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_5
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 63
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596e8105874114600800000000000000
+      internalID: 450663944686200469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 64
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db1647c96d34a380800000000000000
+      internalID: -8960969834036323369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_7
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 65
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f873e8bbd27ec00800000000000000
+      internalID: 929762131643436904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_8
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 62
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c377bc2d3c692ed50800000000000000
+      internalID: 6765135358063245116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_9
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 69
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff7f67a696c47520800000000000000
+      internalID: 2699000427058266105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_10
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 44
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5dbc92975aabb290800000000000000
+      internalID: -7873512230428557986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_11
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 63
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39bf45d8b695c34d0800000000000000
+      internalID: -3153547320598660205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_12
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 45
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0434dc0fa4e68b0800000000000000
+      internalID: -5157102125196295974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_13
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 43
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5531e518b827e210800000000000000
+      internalID: 1362102183409038684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 1
+        width: 75
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae030b7ac31e38b0800000000000000
+      internalID: -5170673561806631252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_15
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 51
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0425c9f6c8e54df0800000000000000
+      internalID: -196495067429133300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_16
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 49
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889d0bec8ac82e460800000000000000
+      internalID: 7269527405179492744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_17
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 59
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea7261a17b7ffff0800000000000000
+      internalID: -145747007603989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_18
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 57
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424671281133098d0800000000000000
+      internalID: -2841715214580751324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_19
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 52
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8971cb5cf2b7b6f0800000000000000
+      internalID: -668869222700320373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_20
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 45
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc34f51089fd3c7d0800000000000000
+      internalID: -2899227891145423923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_21
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 46
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b5b9e0cad4f6900800000000000000
+      internalID: 679847470131010454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_22
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 43
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c9ad62b2359bed0800000000000000
+      internalID: -2397793881797518227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6f91cf9020ecc30800000000000000
+      internalID: 4381441729385592531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_24
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 20
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff8401c51e78e7c0800000000000000
+      internalID: -4041842033667305475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_25
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 7
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b709cacbf2c65c70800000000000000
+      internalID: 8959562895394932656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_26
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 10
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb31ec8221f6c490800000000000000
+      internalID: -7726222980012753936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star-burst-pickup_27
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 11
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836c846b722653200800000000000000
+      internalID: 159141284542989880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      star-burst-pickup_0: -3235584700589743702
+      star-burst-pickup_1: -1115562446275905009
+      star-burst-pickup_10: -7873512230428557986
+      star-burst-pickup_11: -3153547320598660205
+      star-burst-pickup_12: -5157102125196295974
+      star-burst-pickup_13: 1362102183409038684
+      star-burst-pickup_14: -5170673561806631252
+      star-burst-pickup_15: -196495067429133300
+      star-burst-pickup_16: 7269527405179492744
+      star-burst-pickup_17: -145747007603989
+      star-burst-pickup_18: -2841715214580751324
+      star-burst-pickup_19: -668869222700320373
+      star-burst-pickup_2: 8896566984736408926
+      star-burst-pickup_20: -2899227891145423923
+      star-burst-pickup_21: 679847470131010454
+      star-burst-pickup_22: -2397793881797518227
+      star-burst-pickup_23: 4381441729385592531
+      star-burst-pickup_24: -4041842033667305475
+      star-burst-pickup_25: 8959562895394932656
+      star-burst-pickup_26: -7726222980012753936
+      star-burst-pickup_27: 159141284542989880
+      star-burst-pickup_3: -327362230776459015
+      star-burst-pickup_4: -4628638982818855550
+      star-burst-pickup_5: 450663944686200469
+      star-burst-pickup_6: -8960969834036323369
+      star-burst-pickup_7: 929762131643436904
+      star-burst-pickup_8: 6765135358063245116
+      star-burst-pickup_9: 2699000427058266105
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

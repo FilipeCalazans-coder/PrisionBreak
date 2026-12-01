@@ -305,10 +305,29 @@ public class PowerUpManager : MonoBehaviour
         PlaySound(Settings.pickupSFX);
         GameFeel.Instance.HitStop(0.04f);
         GameFeel.Instance.Burst(transform.position, 14, 7f, PowerUpArt.GetColor(type), playerSprite);
+        Vfx.Attach("star-burst-pickup", transform, Vector3.zero, 1.3f, false, 6);
+        PlayStartEffect(type);
 
         if (ScoreManager.Instance != null)
         {
             ScoreManager.Instance.ShowWorldText(transform.position, PowerUpArt.GetName(type), PowerUpArt.GetColor(type));
+        }
+    }
+
+    private void PlayStartEffect(PowerUpType type)
+    {
+        switch (type)
+        {
+            case PowerUpType.Fury:
+            case PowerUpType.Cart:
+                Vfx.Play("sonic-boom", transform.position, 0.8f, false, -1);
+                break;
+            case PowerUpType.Disguise:
+                Vfx.Attach("death-poof", transform, Vector3.zero, 1.3f, false, 6);
+                break;
+            case PowerUpType.Clock:
+                Vfx.Attach("time-stop", transform, new Vector3(1f, 0.8f, 0f), 1f, false, -2);
+                break;
         }
     }
 
@@ -337,6 +356,7 @@ public class PowerUpManager : MonoBehaviour
 
         shieldCharges--;
         PlaySound(Settings.shieldBreakSFX);
+        Vfx.Attach("guard-break", transform, Vector3.zero, 1f, false, 6);
         GameFeel.Instance.HitStop(0.06f);
         GameFeel.Instance.Burst(transform.position, 20, 9f, PowerUpArt.GetColor(PowerUpType.Shield), playerSprite);
         if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.2f, 0.25f);
@@ -377,6 +397,7 @@ public class PowerUpManager : MonoBehaviour
 
         EndForm(Settings.furyGraceTime);
         PlaySound(Settings.disguiseRevealSFX);
+        Vfx.Attach("alert-exclaim", transform, new Vector3(0.4f, 1.4f, 0f), 1f, false, 8);
         GameFeel.Instance.Burst(transform.position, 14, 6f, PowerUpArt.GetColor(PowerUpType.Disguise), playerSprite);
         if (ScoreManager.Instance != null)
         {
@@ -391,6 +412,7 @@ public class PowerUpManager : MonoBehaviour
 
         EndForm(Settings.cartCrashGrace);
         PlaySound(Settings.cartCrashSFX);
+        Vfx.Play("small-explosion", transform.position + new Vector3(0.3f, -0.9f, 0f), 1.1f, false, 6);
         GameFeel.Instance.HitStop(0.06f);
         GameFeel.Instance.Burst(transform.position, 24, 10f, PowerUpArt.GetColor(PowerUpType.Cart), playerSprite);
         if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.25f, 0.3f);
@@ -407,7 +429,8 @@ public class PowerUpManager : MonoBehaviour
         if (PursuerGuard.Instance != null) PursuerGuard.Instance.StopPursuit();
 
         PlaySound(Settings.smokeSFX);
-        SmokePuff.SpawnCloud(transform.position, playerSprite, 16);
+        Vfx.Play("smoke-screen", transform.position + new Vector3(0f, -0.95f, 0f), 0.9f, false, 5);
+        SmokePuff.SpawnCloud(transform.position, playerSprite, 6);
         GameFeel.Instance.HitStop(0.04f);
         if (ScoreManager.Instance != null)
         {

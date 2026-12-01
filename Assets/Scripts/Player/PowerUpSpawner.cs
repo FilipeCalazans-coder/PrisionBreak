@@ -126,6 +126,10 @@ public class PowerUpPickup : MonoBehaviour
         haloColor.a = 0.6f;
         pickup.halo = AddSprite(go.transform, "Halo", PowerUpArt.Ring, haloColor, style, 1);
         AddSprite(go.transform, "Icone", PowerUpArt.GetIcon(type, PowerUpManager.Instance.Settings), Color.white, style, 2);
+
+        // Coluna de luz na cor do poder, para ser visto de longe
+        VfxInstance beam = Vfx.Attach("loot-beam", go.transform, new Vector3(0f, -0.7f, 0f), 0.6f, false, -1);
+        if (beam != null) beam.Color = Color.Lerp(Color.white, PowerUpArt.GetColor(type), 0.6f);
         return pickup;
     }
 
@@ -140,7 +144,8 @@ public class PowerUpPickup : MonoBehaviour
 
         if (style != null)
         {
-            spriteRenderer.sharedMaterial = style.sharedMaterial;
+            Material glow = PrisonLighting.GlowMaterial;
+            spriteRenderer.sharedMaterial = glow != null ? glow : style.sharedMaterial;
             spriteRenderer.sortingLayerID = style.sortingLayerID;
             spriteRenderer.sortingOrder = style.sortingOrder + order;
         }

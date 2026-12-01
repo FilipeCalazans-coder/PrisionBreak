@@ -1,0 +1,1326 @@
+fileFormatVersion: 2
+guid: c2a6d76807b3cc742b94d71e96561c8f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9200285705444154772
+    second: sonic-boom_0
+  - first:
+      213: 3313533492931305830
+    second: sonic-boom_1
+  - first:
+      213: -4807050360806539919
+    second: sonic-boom_2
+  - first:
+      213: -2834203213528138792
+    second: sonic-boom_3
+  - first:
+      213: 4890190149826601216
+    second: sonic-boom_4
+  - first:
+      213: -838645759171771771
+    second: sonic-boom_5
+  - first:
+      213: -24652949218491717
+    second: sonic-boom_6
+  - first:
+      213: 1086971046810585952
+    second: sonic-boom_7
+  - first:
+      213: -1589574723153171091
+    second: sonic-boom_8
+  - first:
+      213: -6552783742974437933
+    second: sonic-boom_9
+  - first:
+      213: -7305930256763675154
+    second: sonic-boom_10
+  - first:
+      213: 329888648617806921
+    second: sonic-boom_11
+  - first:
+      213: -2328353264530989511
+    second: sonic-boom_12
+  - first:
+      213: 878585207085116197
+    second: sonic-boom_13
+  - first:
+      213: -4329183444635487019
+    second: sonic-boom_14
+  - first:
+      213: -3271307835480505757
+    second: sonic-boom_15
+  - first:
+      213: -9123066812393893352
+    second: sonic-boom_16
+  - first:
+      213: 3089632192267549275
+    second: sonic-boom_17
+  - first:
+      213: 6419604344369803394
+    second: sonic-boom_18
+  - first:
+      213: -8763027090641519766
+    second: sonic-boom_19
+  - first:
+      213: -6529787485566712166
+    second: sonic-boom_20
+  - first:
+      213: -4736018807172672615
+    second: sonic-boom_21
+  - first:
+      213: 520422533418601692
+    second: sonic-boom_22
+  - first:
+      213: 2041968969003006525
+    second: sonic-boom_23
+  - first:
+      213: 4571279403295138503
+    second: sonic-boom_24
+  - first:
+      213: 4552916027121617342
+    second: sonic-boom_25
+  - first:
+      213: 1589918850655739866
+    second: sonic-boom_26
+  - first:
+      213: -1793397846473173688
+    second: sonic-boom_27
+  - first:
+      213: 6205432165371443101
+    second: sonic-boom_28
+  - first:
+      213: -3864775534208689946
+    second: sonic-boom_29
+  - first:
+      213: 8399544289466095817
+    second: sonic-boom_30
+  - first:
+      213: 1275577907044769654
+    second: sonic-boom_31
+  - first:
+      213: -1698162627013009364
+    second: sonic-boom_32
+  - first:
+      213: -2606401446544757904
+    second: sonic-boom_33
+  - first:
+      213: -7555190575995330573
+    second: sonic-boom_34
+  - first:
+      213: 1614792867766264568
+    second: sonic-boom_35
+  - first:
+      213: -5640399033313538673
+    second: sonic-boom_36
+  - first:
+      213: -5001319548284607024
+    second: sonic-boom_37
+  - first:
+      213: 2606001956215954289
+    second: sonic-boom_38
+  - first:
+      213: -6158854393443661377
+    second: sonic-boom_39
+  - first:
+      213: 3994683426595883455
+    second: sonic-boom_40
+  - first:
+      213: -6154963022319237825
+    second: sonic-boom_41
+  - first:
+      213: -2178165434721065502
+    second: sonic-boom_42
+  - first:
+      213: 7870150605597140991
+    second: sonic-boom_43
+  - first:
+      213: -172937956495808215
+    second: sonic-boom_44
+  - first:
+      213: -2210613236307018612
+    second: sonic-boom_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sonic-boom_0
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 43
+        width: 55
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62a5e665e4025080800000000000000
+      internalID: -9200285705444154772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_1
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 48
+        width: 48
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661a78de7290cfd20800000000000000
+      internalID: 3313533492931305830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_2
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 168
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d76ba6a2de94db0800000000000000
+      internalID: -4807050360806539919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_3
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 171
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db726c8133eaa8d0800000000000000
+      internalID: -2834203213528138792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_4
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 160
+        width: 31
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001678c28027dd340800000000000000
+      internalID: 4890190149826601216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_5
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 163
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582cd2810288c54f0800000000000000
+      internalID: -838645759171771771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_6
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 130
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb28a27f54a68aff0800000000000000
+      internalID: -24652949218491717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_7
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 130
+        width: 33
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b87467862b51f00800000000000000
+      internalID: 1086971046810585952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_8
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 160
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6de3821632b0f9e0800000000000000
+      internalID: -1589574723153171091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_9
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 163
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5dd0667e5df05a0800000000000000
+      internalID: -6552783742974437933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_10
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 129
+        width: 32
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed92d3d32f1c9a90800000000000000
+      internalID: -7305930256763675154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_11
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 162
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c4c446afff39400800000000000000
+      internalID: 329888648617806921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_12
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 153
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e5204ca0700bfd0800000000000000
+      internalID: -2328353264530989511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_13
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 154
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ba835479c513c00800000000000000
+      internalID: 878585207085116197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_14
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 131
+        width: 38
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4fff61896abe3c0800000000000000
+      internalID: -4329183444635487019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_15
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 25
+        width: 83
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3628b331bdaf992d0800000000000000
+      internalID: -3271307835480505757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_16
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 137
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8125b19f11b546180800000000000000
+      internalID: -9123066812393893352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_17
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 138
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5af7bafb1490ea20800000000000000
+      internalID: 3089632192267549275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_18
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 117
+        width: 36
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28077b08324071950800000000000000
+      internalID: 6419604344369803394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_19
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 150
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6bff212a49736680800000000000000
+      internalID: -8763027090641519766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_20
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 139
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a964100d0e88165a0800000000000000
+      internalID: -6529787485566712166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_21
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 121
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99357e4ccf7464eb0800000000000000
+      internalID: -4736018807172672615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_22
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 121
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc468d6989e83700800000000000000
+      internalID: 520422533418601692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_23
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 130
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a7bcf55f7865c10800000000000000
+      internalID: 2041968969003006525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_24
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 122
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2677ac562707f30800000000000000
+      internalID: 4571279403295138503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_25
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 130
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb944c811053f2f30800000000000000
+      internalID: 4552916027121617342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_26
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 129
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf580b55c6801610800000000000000
+      internalID: 1589918850655739866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_27
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 49
+        width: 14
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845140419229c17e0800000000000000
+      internalID: -1793397846473173688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_28
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 119
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d977fb63daf1e1650800000000000000
+      internalID: 6205432165371443101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_29
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 119
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8dedac02f8d5ac0800000000000000
+      internalID: -3864775534208689946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_30
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 116
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c899c0570d219470800000000000000
+      internalID: 8399544289466095817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_31
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 122
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f5db02953c3b110800000000000000
+      internalID: 1275577907044769654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_32
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 17
+        width: 41
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20ab06861aee68e0800000000000000
+      internalID: -1698162627013009364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_33
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 42
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ba2a491b334dbd0800000000000000
+      internalID: -2606401446544757904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_34
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 69
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff5b634332962790800000000000000
+      internalID: -7555190575995330573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_35
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 60
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2ea05ce85e86610800000000000000
+      internalID: 1614792867766264568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_36
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 44
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8dc3eb96f649b1b0800000000000000
+      internalID: -5640399033313538673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_37
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 18
+        width: 57
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d567447e5eb79ab0800000000000000
+      internalID: -5001319548284607024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_38
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 41
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b9934d8f06a2420800000000000000
+      internalID: 2606001956215954289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_39
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 45
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9cf676f8a578aa0800000000000000
+      internalID: -6158854393443661377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_40
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 49
+        width: 17
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb943686967ff6730800000000000000
+      internalID: 3994683426595883455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_41
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 112
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f354ff8ddbd259aa0800000000000000
+      internalID: -6154963022319237825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_42
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 34
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5aa69d31a95c1e0800000000000000
+      internalID: -2178165434721065502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_43
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 34
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff761772744683d60800000000000000
+      internalID: 7870150605597140991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_44
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929a2e648d9999df0800000000000000
+      internalID: -172937956495808215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-boom_45
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8cb42259f25251e0800000000000000
+      internalID: -2210613236307018612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sonic-boom_0: -9200285705444154772
+      sonic-boom_1: 3313533492931305830
+      sonic-boom_10: -7305930256763675154
+      sonic-boom_11: 329888648617806921
+      sonic-boom_12: -2328353264530989511
+      sonic-boom_13: 878585207085116197
+      sonic-boom_14: -4329183444635487019
+      sonic-boom_15: -3271307835480505757
+      sonic-boom_16: -9123066812393893352
+      sonic-boom_17: 3089632192267549275
+      sonic-boom_18: 6419604344369803394
+      sonic-boom_19: -8763027090641519766
+      sonic-boom_2: -4807050360806539919
+      sonic-boom_20: -6529787485566712166
+      sonic-boom_21: -4736018807172672615
+      sonic-boom_22: 520422533418601692
+      sonic-boom_23: 2041968969003006525
+      sonic-boom_24: 4571279403295138503
+      sonic-boom_25: 4552916027121617342
+      sonic-boom_26: 1589918850655739866
+      sonic-boom_27: -1793397846473173688
+      sonic-boom_28: 6205432165371443101
+      sonic-boom_29: -3864775534208689946
+      sonic-boom_3: -2834203213528138792
+      sonic-boom_30: 8399544289466095817
+      sonic-boom_31: 1275577907044769654
+      sonic-boom_32: -1698162627013009364
+      sonic-boom_33: -2606401446544757904
+      sonic-boom_34: -7555190575995330573
+      sonic-boom_35: 1614792867766264568
+      sonic-boom_36: -5640399033313538673
+      sonic-boom_37: -5001319548284607024
+      sonic-boom_38: 2606001956215954289
+      sonic-boom_39: -6158854393443661377
+      sonic-boom_4: 4890190149826601216
+      sonic-boom_40: 3994683426595883455
+      sonic-boom_41: -6154963022319237825
+      sonic-boom_42: -2178165434721065502
+      sonic-boom_43: 7870150605597140991
+      sonic-boom_44: -172937956495808215
+      sonic-boom_45: -2210613236307018612
+      sonic-boom_5: -838645759171771771
+      sonic-boom_6: -24652949218491717
+      sonic-boom_7: 1086971046810585952
+      sonic-boom_8: -1589574723153171091
+      sonic-boom_9: -6552783742974437933
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

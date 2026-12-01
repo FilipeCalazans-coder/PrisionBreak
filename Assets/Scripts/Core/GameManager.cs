@@ -44,6 +44,9 @@ public class GameManager : MonoBehaviour
     [Header("Referência do Jogador")]
     [SerializeField] private PlayerController playerController;
 
+    [Header("Ambientacao da Prisao")]
+    [SerializeField] private AmbienceSettings ambience = new AmbienceSettings();
+
     [Header("Sons da Interface")]
     [SerializeField] private UISoundSettings uiSounds = new UISoundSettings();
 
@@ -76,6 +79,9 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        gameObject.AddComponent<PrisonLighting>().Setup(ambience);
+        gameObject.AddComponent<PrisonPostFX>().Setup(ambience);
+
         SetupStartMenu();
         SetupAudioSliders();
         // Antes da loja: os cartoes dela tem sons proprios (compra e recusa)

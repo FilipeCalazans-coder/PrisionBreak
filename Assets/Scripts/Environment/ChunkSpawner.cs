@@ -276,6 +276,7 @@ public class ChunkSpawner : MonoBehaviour
         if (newChunk == null) return null;
 
         activeChunks.Enqueue(newChunk);
+        PrisonLighting.PrepareChunk(newChunk);
 
         Chunk chunkComponent = newChunk.GetComponent<Chunk>();
         float minX = -fallbackChunkWidth / 2f;

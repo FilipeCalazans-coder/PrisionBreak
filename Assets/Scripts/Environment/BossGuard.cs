@@ -33,6 +33,7 @@ public class BossGuard : MonoBehaviour
     private int lastHealth;
     private bool lowNext;
     private float tintTime;
+    private VfxInstance stars;
 
     public bool IsDefeated => health != null && health.IsDying;
     public bool IsGone { get; private set; }
@@ -133,14 +134,19 @@ public class BossGuard : MonoBehaviour
     {
         state = next;
         timer = 0f;
+        if (stars != null && stars.IsAttachedTo(transform)) stars.Stop();
+        stars = null;
 
         switch (next)
         {
             case State.Throwing:
                 throwsLeft = settings.bossThrows;
+                Vfx.Attach("boss-roar-wave", transform, Vector3.zero, 1f, false, 7);
+                Vfx.Attach("danger-exclamation", transform, new Vector3(-0.6f, 2.6f, 0f), 1f, false, 8);
                 timer = -0.3f;
                 break;
             case State.Tired:
+                stars = Vfx.Attach("stun-stars", transform, new Vector3(-0.7f, 2.3f, 0f), 1.1f, false, 8);
                 ScoreManager.Instance.ShowWorldText(transform.position, "CANSOU! SOCO!", new Color(1f, 0.85f, 0.3f));
                 break;
         }

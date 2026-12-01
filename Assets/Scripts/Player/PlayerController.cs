@@ -157,6 +157,8 @@ public class PlayerController : MonoBehaviour
     public bool IsCaptured => isCaptured;
     public bool IsWallJumping => isWallJumping;
     public bool IsSliding => isSliding;
+    public bool IsGrounded => isGrounded;
+    public bool IsWallSliding => isWallSliding;
 
     private Vector2 originalColliderSize;
     private Vector2 originalColliderOffset;
@@ -189,6 +191,8 @@ public class PlayerController : MonoBehaviour
         squash.Setup(originalColliderOffset.y - originalColliderSize.y * 0.5f);
 
         gameObject.AddComponent<PlayerCosmetics>().Setup(this, spriteRenderer, squash, originalColliderOffset.y - originalColliderSize.y * 0.5f);
+
+        gameObject.AddComponent<PlayerVfx>().Setup(this, originalColliderOffset.y - originalColliderSize.y * 0.5f);
 
         powerUpManager = gameObject.AddComponent<PowerUpManager>();
         powerUpManager.Setup(this, spriteRenderer, powerUps);
@@ -411,6 +415,7 @@ public class PlayerController : MonoBehaviour
             ScreenDamageFX.Instance.TriggerRedFlash();
         }
 
+        PrisonPostFX.Hit(1f);
         PlaySound(damageSFX);
         squash.Punch(-landSquash);
         GameFeel.Instance.HitStop(damageHitStop);
@@ -422,6 +427,10 @@ public class PlayerController : MonoBehaviour
         PlaySound(jumpSFX);
         squash.Punch(jumpStretch);
         GameFeel.Instance.Dust(GetFeetPosition(), 6, 2.5f, spriteRenderer);
+
+        // No wall jump o chute na parede tem efeito proprio
+        if (isWallJumping) Vfx.Play("wall-jump-kick", transform.position + new Vector3(0.6f, -0.3f, 0f), 1f, true);
+        else Vfx.Play("dust-puff", GetGroundPosition(), 0.6f, false, -1);
     }
 
     private void PlayLandFeedback()
@@ -432,12 +441,16 @@ public class PlayerController : MonoBehaviour
         PlaySound(landSFX);
         squash.Punch(-landSquash * Mathf.Lerp(0.5f, 1f, strength));
         GameFeel.Instance.Dust(GetFeetPosition(), Mathf.RoundToInt(Mathf.Lerp(4f, 12f, strength)), Mathf.Lerp(2.5f, 4.5f, strength), spriteRenderer);
+        Vfx.Play("landing-dust", GetGroundPosition(), Mathf.Lerp(0.55f, 0.95f, strength), false, -1);
     }
 
     /// <summary>Bola de ferro: cada pouso solta uma onda de choque.</summary>
     private void PlayIronBallLanding()
     {
         PlaySound(groundPoundSFX);
+        PrisonPostFX.Impact(0.6f);
+        Vfx.Play("shockwave-ring", GetGroundPosition());
+        Vfx.Play("landing-dust", GetGroundPosition(), 1f, false, -1);
         squash.Punch(-landSquash);
         GameFeel.Instance.Dust(GetFeetPosition(), 18, 6f, spriteRenderer);
         if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.15f, groundPoundShake * 0.8f);
@@ -451,6 +464,20 @@ public class PlayerController : MonoBehaviour
     private void PlaySound(AudioClip clip)
     {
         if (AudioManager.Instance != null && clip != null) AudioManager.Instance.PlaySFX(clip);
+    }
+
+    /// <summary>
+    /// Ponto do piso sob os pes: o pouso e detectado um pouco antes do contato, e o efeito pareceria flutuar.
+    /// </summary>
+    private Vector3 GetGroundPosition()
+    {
+        const float sink = 0.1f; // a base do desenho entra um pouco no piso
+
+        Vector3 feet = GetFeetPosition();
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(feet.x, transform.position.y), Vector2.down, 3f, groundLayer);
+        if (hit.collider != null) feet.y = hit.point.y;
+        feet.y -= sink;
+        return feet;
     }
 
     private Vector3 GetFeetPosition()
@@ -513,6 +540,7 @@ public class PlayerController : MonoBehaviour
         currentHealth = Mathf.Clamp(health, 1, maxHealth);
         if (HealthBarUI.Instance != null) HealthBarUI.Instance.UpdateHealth(currentHealth, maxHealth);
         MissionManager.ReportDamage();
+        Vfx.Play("respawn-shimmer", GetFeetPosition(), 1.2f);
 
         StartCoroutine(InvulnerabilityRoutine(invulnerability));
     }
@@ -667,6 +695,8 @@ public class PlayerController : MonoBehaviour
         }
 
         PlaySound(groundPoundSFX);
+        PrisonPostFX.Impact(1f);
+        Vfx.Play("ground-slam", GetGroundPosition());
         squash.Punch(-0.4f);
         GameFeel.Instance.Dust(GetFeetPosition(), 18, 6f, spriteRenderer);
         GameFeel.Instance.HitStop(groundPoundHitStop);

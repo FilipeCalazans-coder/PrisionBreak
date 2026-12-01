@@ -1,0 +1,1300 @@
+fileFormatVersion: 2
+guid: e07a714e74db29b44a689b1a82873ba1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1273101138160356709
+    second: smoke-screen_0
+  - first:
+      213: 8762418423946871829
+    second: smoke-screen_1
+  - first:
+      213: -7685459062784996866
+    second: smoke-screen_2
+  - first:
+      213: 1113636292792942050
+    second: smoke-screen_3
+  - first:
+      213: 5237365977068294129
+    second: smoke-screen_4
+  - first:
+      213: 4898649877970366437
+    second: smoke-screen_5
+  - first:
+      213: 1873561024115750035
+    second: smoke-screen_6
+  - first:
+      213: 4960274166997834739
+    second: smoke-screen_7
+  - first:
+      213: -3328575565242516106
+    second: smoke-screen_8
+  - first:
+      213: -8804140178839845008
+    second: smoke-screen_9
+  - first:
+      213: 2989298663144594364
+    second: smoke-screen_10
+  - first:
+      213: 7785244218662141846
+    second: smoke-screen_11
+  - first:
+      213: -4268873816947150316
+    second: smoke-screen_12
+  - first:
+      213: -2091959465449399556
+    second: smoke-screen_13
+  - first:
+      213: -4983420031258683326
+    second: smoke-screen_14
+  - first:
+      213: -5697405657266245632
+    second: smoke-screen_15
+  - first:
+      213: 5616787839891316763
+    second: smoke-screen_16
+  - first:
+      213: 2430291655683459493
+    second: smoke-screen_17
+  - first:
+      213: 4813729228251562342
+    second: smoke-screen_18
+  - first:
+      213: -1135921765886130520
+    second: smoke-screen_19
+  - first:
+      213: -583828072233295604
+    second: smoke-screen_20
+  - first:
+      213: -7300233276304322028
+    second: smoke-screen_21
+  - first:
+      213: -6411665298992117506
+    second: smoke-screen_22
+  - first:
+      213: -2375875745974723849
+    second: smoke-screen_23
+  - first:
+      213: 1830701177894422501
+    second: smoke-screen_24
+  - first:
+      213: -6342556102652351544
+    second: smoke-screen_25
+  - first:
+      213: 1726991959260464095
+    second: smoke-screen_26
+  - first:
+      213: 8544700432952592945
+    second: smoke-screen_27
+  - first:
+      213: 7264642652645137496
+    second: smoke-screen_28
+  - first:
+      213: -1940433324569926801
+    second: smoke-screen_29
+  - first:
+      213: -7435028015466771936
+    second: smoke-screen_30
+  - first:
+      213: 5976445583900824665
+    second: smoke-screen_31
+  - first:
+      213: -1575151153532097890
+    second: smoke-screen_32
+  - first:
+      213: -4797705801530709768
+    second: smoke-screen_33
+  - first:
+      213: -3777304978323144156
+    second: smoke-screen_34
+  - first:
+      213: -5262230643861320793
+    second: smoke-screen_35
+  - first:
+      213: 7484791109843882511
+    second: smoke-screen_36
+  - first:
+      213: 7620211198687591304
+    second: smoke-screen_37
+  - first:
+      213: -1219379366682121793
+    second: smoke-screen_38
+  - first:
+      213: -8322884323319786783
+    second: smoke-screen_39
+  - first:
+      213: -646360845833801371
+    second: smoke-screen_40
+  - first:
+      213: -2694457616173246999
+    second: smoke-screen_41
+  - first:
+      213: -7345535211247907704
+    second: smoke-screen_42
+  - first:
+      213: -6194795632154026319
+    second: smoke-screen_43
+  - first:
+      213: -1555917913501741765
+    second: smoke-screen_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: smoke-screen_0
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 171
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d813f6db6faa110800000000000000
+      internalID: 1273101138160356709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_1
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 169
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51401bc912d5a9970800000000000000
+      internalID: 8762418423946871829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_2
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 170
+        width: 53
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9c4e2a3b3c75590800000000000000
+      internalID: -7685459062784996866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_3
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 167
+        width: 108
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2edf7e8de4e647f00800000000000000
+      internalID: 1113636292792942050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_4
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 167
+        width: 110
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff4fdd7b9cdea840800000000000000
+      internalID: 5237365977068294129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_5
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 167
+        width: 120
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef2f6f1c108bf340800000000000000
+      internalID: 4898649877970366437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_6
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 167
+        width: 130
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394bf6b23d9300a10800000000000000
+      internalID: 1873561024115750035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_7
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 167
+        width: 135
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbd370031f66d440800000000000000
+      internalID: 4960274166997834739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_8
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 83
+        width: 140
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67dbca1b8268ec1d0800000000000000
+      internalID: -3328575565242516106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_9
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 83
+        width: 140
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077c187572961d580800000000000000
+      internalID: -8804140178839845008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_10
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 83
+        width: 139
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb9840db4f1c7920800000000000000
+      internalID: 2989298663144594364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_11
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 83
+        width: 143
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f350f6e5eba0c60800000000000000
+      internalID: 7785244218662141846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_12
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 83
+        width: 148
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41236e581e9e1c4c0800000000000000
+      internalID: -4268873816947150316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_13
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 87
+        width: 155
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa5f5923fdd7f2e0800000000000000
+      internalID: -2091959465449399556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_14
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 87
+        width: 97
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248924682e557dab0800000000000000
+      internalID: -4983420031258683326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_15
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 87
+        width: 79
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0003859adbfbee0b0800000000000000
+      internalID: -5697405657266245632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_16
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 87
+        width: 87
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10a47708c6d2fd40800000000000000
+      internalID: 5616787839891316763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_17
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 122
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9cb9572612ab120800000000000000
+      internalID: 2430291655683459493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_18
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 96
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66189d69a3dcdc240800000000000000
+      internalID: 4813729228251562342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_19
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 104
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a609bb1c256c30f0800000000000000
+      internalID: -1135921765886130520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_20
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 87
+        width: 70
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0122a82673d5e7f0800000000000000
+      internalID: -583828072233295604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_21
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 3
+        width: 84
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4121564738c50ba90800000000000000
+      internalID: -7300233276304322028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_22
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 39
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef840ea81603507a0800000000000000
+      internalID: -6411665298992117506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_23
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 17
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fad5b2d891370fd0800000000000000
+      internalID: -2375875745974723849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_24
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 3
+        width: 121
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e749469505f76910800000000000000
+      internalID: 1830701177894422501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 41
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cbab6534d6baf7a0800000000000000
+      internalID: -6342556102652351544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_26
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 19
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd30da5790287f710800000000000000
+      internalID: 1726991959260464095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_27
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 27
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a0442a5cfd49670800000000000000
+      internalID: 8544700432952592945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_28
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 23
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c901bb00231d460800000000000000
+      internalID: 7264642652645137496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_29
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 3
+        width: 67
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f63eda21c223215e0800000000000000
+      internalID: -1940433324569926801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_30
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 3
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a8603996971d890800000000000000
+      internalID: -7435028015466771936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_31
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 17
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9545cdf089990f250800000000000000
+      internalID: 5976445583900824665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_32
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 28
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a2c221f50f32ae0800000000000000
+      internalID: -1575151153532097890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_33
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 24
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f86eea2eff1b6db0800000000000000
+      internalID: -4797705801530709768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_34
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 24
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4220cbe9221549bc0800000000000000
+      internalID: -3777304978323144156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_35
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 3
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab88722c1dc8f6b0800000000000000
+      internalID: -5262230643861320793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_36
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 21
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f021f38bbd15fd760800000000000000
+      internalID: 7484791109843882511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_37
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 3
+        width: 103
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b3a3b26bd60c960800000000000000
+      internalID: 7620211198687591304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_38
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 3
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9a8723de4e31fe0800000000000000
+      internalID: -1219379366682121793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_39
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 3
+        width: 104
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e25bd1fdcc2f7c80800000000000000
+      internalID: -8322884323319786783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_40
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 10
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 561fa5b3c3aa707f0800000000000000
+      internalID: -646360845833801371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_41
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 3
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5d5ade21d5b9ad0800000000000000
+      internalID: -2694457616173246999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_42
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 3
+        width: 115
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88cc178c4aa6f0a90800000000000000
+      internalID: -7345535211247907704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_43
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 14
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be5159a13aa70aa0800000000000000
+      internalID: -6194795632154026319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen_44
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 3
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3dcf0ab6e4486ae0800000000000000
+      internalID: -1555917913501741765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      smoke-screen_0: 1273101138160356709
+      smoke-screen_1: 8762418423946871829
+      smoke-screen_10: 2989298663144594364
+      smoke-screen_11: 7785244218662141846
+      smoke-screen_12: -4268873816947150316
+      smoke-screen_13: -2091959465449399556
+      smoke-screen_14: -4983420031258683326
+      smoke-screen_15: -5697405657266245632
+      smoke-screen_16: 5616787839891316763
+      smoke-screen_17: 2430291655683459493
+      smoke-screen_18: 4813729228251562342
+      smoke-screen_19: -1135921765886130520
+      smoke-screen_2: -7685459062784996866
+      smoke-screen_20: -583828072233295604
+      smoke-screen_21: -7300233276304322028
+      smoke-screen_22: -6411665298992117506
+      smoke-screen_23: -2375875745974723849
+      smoke-screen_24: 1830701177894422501
+      smoke-screen_25: -6342556102652351544
+      smoke-screen_26: 1726991959260464095
+      smoke-screen_27: 8544700432952592945
+      smoke-screen_28: 7264642652645137496
+      smoke-screen_29: -1940433324569926801
+      smoke-screen_3: 1113636292792942050
+      smoke-screen_30: -7435028015466771936
+      smoke-screen_31: 5976445583900824665
+      smoke-screen_32: -1575151153532097890
+      smoke-screen_33: -4797705801530709768
+      smoke-screen_34: -3777304978323144156
+      smoke-screen_35: -5262230643861320793
+      smoke-screen_36: 7484791109843882511
+      smoke-screen_37: 7620211198687591304
+      smoke-screen_38: -1219379366682121793
+      smoke-screen_39: -8322884323319786783
+      smoke-screen_4: 5237365977068294129
+      smoke-screen_40: -646360845833801371
+      smoke-screen_41: -2694457616173246999
+      smoke-screen_42: -7345535211247907704
+      smoke-screen_43: -6194795632154026319
+      smoke-screen_44: -1555917913501741765
+      smoke-screen_5: 4898649877970366437
+      smoke-screen_6: 1873561024115750035
+      smoke-screen_7: 4960274166997834739
+      smoke-screen_8: -3328575565242516106
+      smoke-screen_9: -8804140178839845008
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

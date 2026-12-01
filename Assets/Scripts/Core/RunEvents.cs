@@ -192,6 +192,7 @@ public class RunEvents : MonoBehaviour
         spawned.Clear();
 
         if (globalLight != null) globalLight.intensity = originalIntensity;
+        SetPower(1f);
         if (ScoreManager.Instance != null) ScoreManager.Instance.EventCoinFactor = 1;
     }
 
@@ -208,6 +209,12 @@ public class RunEvents : MonoBehaviour
     private static void PlaySound(AudioClip clip)
     {
         if (AudioManager.Instance != null && clip != null) AudioManager.Instance.PlaySFX(clip);
+    }
+
+    // Luminarias e celas apagam junto
+    private static void SetPower(float power)
+    {
+        if (PrisonLighting.Instance != null) PrisonLighting.Instance.Power = power;
     }
 
     private void Reward(int coins, string text)
@@ -240,9 +247,11 @@ public class RunEvents : MonoBehaviour
         foreach (float level in flicker)
         {
             globalLight.intensity = originalIntensity * level;
+            SetPower(level);
             yield return new WaitForSeconds(0.14f);
         }
 
+        SetPower(0f);
         PlaySound(settings.blackoutSFX);
         ScoreManager.Instance.EventCoinFactor = 2;
 
@@ -263,6 +272,7 @@ public class RunEvents : MonoBehaviour
 
             float fade = Mathf.Clamp01(elapsed / 0.3f) * Mathf.Clamp01((settings.blackoutDuration - elapsed) / 0.6f);
             globalLight.intensity = Mathf.Lerp(originalIntensity, originalIntensity * settings.blackoutLight, fade);
+            SetPower(1f - fade);
             point.intensity = fade * (0.95f + Mathf.PerlinNoise(Time.time * 6f, 0f) * 0.1f);
 
             // Ilumina mais a frente, para dar tempo de reagir
@@ -329,6 +339,7 @@ public class RunEvents : MonoBehaviour
     private void Spot()
     {
         PlaySound(settings.spottedSFX);
+        Vfx.Attach("alert-exclaim", player.transform, new Vector3(0.4f, 1.4f, 0f), 1f, false, 8);
         ScoreManager.Instance.ShowWorldText(player.transform.position, "VISTO!", new Color(1f, 0.35f, 0.3f));
         if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.15f, 0.15f);
 

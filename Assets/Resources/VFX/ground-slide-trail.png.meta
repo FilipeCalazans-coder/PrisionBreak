@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 8cc934604bbbfac40a9426de604c2373
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6642967343279481501
+    second: ground-slide-trail_0
+  - first:
+      213: -3574018726462212951
+    second: ground-slide-trail_1
+  - first:
+      213: -1135428524306511604
+    second: ground-slide-trail_2
+  - first:
+      213: -3659711828390792629
+    second: ground-slide-trail_3
+  - first:
+      213: 4975338709998144519
+    second: ground-slide-trail_4
+  - first:
+      213: -5062611563467311721
+    second: ground-slide-trail_5
+  - first:
+      213: -7854952107851072425
+    second: ground-slide-trail_6
+  - first:
+      213: -1579891697864599463
+    second: ground-slide-trail_7
+  - first:
+      213: -8045659550789125013
+    second: ground-slide-trail_8
+  - first:
+      213: 6272295118419241942
+    second: ground-slide-trail_9
+  - first:
+      213: -2753523951465099793
+    second: ground-slide-trail_10
+  - first:
+      213: 7324093938311285701
+    second: ground-slide-trail_11
+  - first:
+      213: -5158523579029787464
+    second: ground-slide-trail_12
+  - first:
+      213: 6034088805613132452
+    second: ground-slide-trail_13
+  - first:
+      213: 6078034776292668872
+    second: ground-slide-trail_14
+  - first:
+      213: 1926289288759859043
+    second: ground-slide-trail_15
+  - first:
+      213: -4817410798796700231
+    second: ground-slide-trail_16
+  - first:
+      213: -2459366008549566327
+    second: ground-slide-trail_17
+  - first:
+      213: 457563537711610132
+    second: ground-slide-trail_18
+  - first:
+      213: -9217640518566847717
+    second: ground-slide-trail_19
+  - first:
+      213: -158972712779138918
+    second: ground-slide-trail_20
+  - first:
+      213: 4151954958601443143
+    second: ground-slide-trail_21
+  - first:
+      213: -3393342289665380561
+    second: ground-slide-trail_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ground-slide-trail_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 50
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92a1be4a9f803c50800000000000000
+      internalID: 6642967343279481501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 43
+        width: 53
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a430ac77e8866ec0800000000000000
+      internalID: -3574018726462212951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_2
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 52
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c094ddcd5c52e30f0800000000000000
+      internalID: -1135428524306511604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_3
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 42
+        width: 55
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42b8786b77163dc0800000000000000
+      internalID: -3659711828390792629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_4
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 42
+        width: 55
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c80be3234fb0540800000000000000
+      internalID: 4975338709998144519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_5
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 42
+        width: 56
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795febb1b9dfdb9b0800000000000000
+      internalID: -5062611563467311721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_6
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 43
+        width: 57
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75cb4dbdcaa9df290800000000000000
+      internalID: -7854952107851072425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_7
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 43
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95811351fd8131ae0800000000000000
+      internalID: -1579891697864599463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_8
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 43
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c3c7b2443185090800000000000000
+      internalID: -8045659550789125013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_9
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 43
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbabcb9d2bab0750800000000000000
+      internalID: 6272295118419241942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_10
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1
+        width: 56
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed84601e8489c9d0800000000000000
+      internalID: -2753523951465099793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_11
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 1
+        width: 54
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbc2a6d1a864a560800000000000000
+      internalID: 7324093938311285701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_12
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 0
+        width: 54
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bce37ac22e3968b0800000000000000
+      internalID: -5158523579029787464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_13
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 1
+        width: 52
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa5bb97cc36db350800000000000000
+      internalID: 6034088805613132452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_14
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 1
+        width: 56
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5356d1d64895450800000000000000
+      internalID: 6078034776292668872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_15
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1
+        width: 45
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367db27f6ed8bba10800000000000000
+      internalID: 1926289288759859043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_16
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 15
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b58798f66e152db0800000000000000
+      internalID: -4817410798796700231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_17
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 1
+        width: 43
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9889bbf35a39eddd0800000000000000
+      internalID: -2459366008549566327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_18
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1
+        width: 41
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419b87ffc97995600800000000000000
+      internalID: 457563537711610132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_19
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 22
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b539719cc541080800000000000000
+      internalID: -9217640518566847717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_20
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 4
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98b1d5f8273bcdf0800000000000000
+      internalID: -158972712779138918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_21
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 4
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7475cde6905be9930800000000000000
+      internalID: 4151954958601443143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground-slide-trail_22
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 4
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f2f2f8a2d68e0d0800000000000000
+      internalID: -3393342289665380561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ground-slide-trail_0: 6642967343279481501
+      ground-slide-trail_1: -3574018726462212951
+      ground-slide-trail_10: -2753523951465099793
+      ground-slide-trail_11: 7324093938311285701
+      ground-slide-trail_12: -5158523579029787464
+      ground-slide-trail_13: 6034088805613132452
+      ground-slide-trail_14: 6078034776292668872
+      ground-slide-trail_15: 1926289288759859043
+      ground-slide-trail_16: -4817410798796700231
+      ground-slide-trail_17: -2459366008549566327
+      ground-slide-trail_18: 457563537711610132
+      ground-slide-trail_19: -9217640518566847717
+      ground-slide-trail_2: -1135428524306511604
+      ground-slide-trail_20: -158972712779138918
+      ground-slide-trail_21: 4151954958601443143
+      ground-slide-trail_22: -3393342289665380561
+      ground-slide-trail_3: -3659711828390792629
+      ground-slide-trail_4: 4975338709998144519
+      ground-slide-trail_5: -5062611563467311721
+      ground-slide-trail_6: -7854952107851072425
+      ground-slide-trail_7: -1579891697864599463
+      ground-slide-trail_8: -8045659550789125013
+      ground-slide-trail_9: 6272295118419241942
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

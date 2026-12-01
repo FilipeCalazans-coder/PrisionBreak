@@ -141,6 +141,7 @@ public class Obstacle : MonoBehaviour
         else
         {
             GameFeel.Instance.Burst(transform.position, 12, 7f, new Color(0.8f, 0.8f, 0.9f), GetComponent<SpriteRenderer>());
+            Vfx.Play("rock-shatter", transform.position);
             gameObject.SetActive(false);
         }
 

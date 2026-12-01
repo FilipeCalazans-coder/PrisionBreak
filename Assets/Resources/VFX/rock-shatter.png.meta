@@ -1,0 +1,1144 @@
+fileFormatVersion: 2
+guid: 6aac5f09cdbc7e8428046b2af3bc03ea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7577432798110318565
+    second: rock-shatter_0
+  - first:
+      213: -1186775210635643664
+    second: rock-shatter_1
+  - first:
+      213: 8357135440740835855
+    second: rock-shatter_2
+  - first:
+      213: 2323865816562499979
+    second: rock-shatter_3
+  - first:
+      213: 9151182552060086472
+    second: rock-shatter_4
+  - first:
+      213: 1640556106894696154
+    second: rock-shatter_5
+  - first:
+      213: 3228140687392981254
+    second: rock-shatter_6
+  - first:
+      213: 9042237314253472416
+    second: rock-shatter_7
+  - first:
+      213: -1921435524178768786
+    second: rock-shatter_8
+  - first:
+      213: 3499954011479821346
+    second: rock-shatter_9
+  - first:
+      213: -20493396343162966
+    second: rock-shatter_10
+  - first:
+      213: -2974821534880414399
+    second: rock-shatter_11
+  - first:
+      213: 920970680951801795
+    second: rock-shatter_12
+  - first:
+      213: -4982296042676016737
+    second: rock-shatter_13
+  - first:
+      213: -7032384515382765845
+    second: rock-shatter_14
+  - first:
+      213: 2258540869883583091
+    second: rock-shatter_15
+  - first:
+      213: 1352351769931555471
+    second: rock-shatter_16
+  - first:
+      213: -5817319059116660109
+    second: rock-shatter_17
+  - first:
+      213: -7721810060327210247
+    second: rock-shatter_18
+  - first:
+      213: 6046685888910569854
+    second: rock-shatter_19
+  - first:
+      213: 8113235101903200371
+    second: rock-shatter_20
+  - first:
+      213: -6913673137063189289
+    second: rock-shatter_21
+  - first:
+      213: -6655005278171271021
+    second: rock-shatter_22
+  - first:
+      213: 2575516962567316003
+    second: rock-shatter_23
+  - first:
+      213: -5388215334062809239
+    second: rock-shatter_24
+  - first:
+      213: 3702204801921822884
+    second: rock-shatter_25
+  - first:
+      213: 1405837048314301606
+    second: rock-shatter_26
+  - first:
+      213: 1421954732482549262
+    second: rock-shatter_27
+  - first:
+      213: -1924954228830653437
+    second: rock-shatter_28
+  - first:
+      213: -3435932832517571104
+    second: rock-shatter_29
+  - first:
+      213: -3600892372170352265
+    second: rock-shatter_30
+  - first:
+      213: -660895935769611113
+    second: rock-shatter_31
+  - first:
+      213: 8983278098215857894
+    second: rock-shatter_32
+  - first:
+      213: -2589829349849744709
+    second: rock-shatter_33
+  - first:
+      213: 6786654692136797090
+    second: rock-shatter_34
+  - first:
+      213: -6606410299697778509
+    second: rock-shatter_35
+  - first:
+      213: 1096311541170761265
+    second: rock-shatter_36
+  - first:
+      213: -8813804638877251880
+    second: rock-shatter_37
+  - first:
+      213: 8107533471442760151
+    second: rock-shatter_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rock-shatter_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 123
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b108d3f540d87d690800000000000000
+      internalID: -7577432798110318565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_1
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 113
+        width: 53
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4b2d5db3ab78fe0800000000000000
+      internalID: -1186775210635643664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_2
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 114
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f026f25c7628af370800000000000000
+      internalID: 8357135440740835855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_3
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 141
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8181e5d5a7004020800000000000000
+      internalID: 2323865816562499979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_4
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 136
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c84b4acb088ffe70800000000000000
+      internalID: 9151182552060086472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_5
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 142
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade5e81561d64c610800000000000000
+      internalID: 1640556106894696154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_6
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 139
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6014b0d0ad8accc20800000000000000
+      internalID: 3228140687392981254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_7
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 119
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a24cd2fdea7c7d70800000000000000
+      internalID: 9042237314253472416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_8
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 146
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6c028a2290b555e0800000000000000
+      internalID: -1921435524178768786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_9
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 140
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c457041a5529030800000000000000
+      internalID: 3499954011479821346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_10
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 144
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa779b65d5137bff0800000000000000
+      internalID: -20493396343162966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_11
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 138
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1454547439f47b6d0800000000000000
+      internalID: -2974821534880414399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 123
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c78eae64f1f7cc00800000000000000
+      internalID: 920970680951801795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_13
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 115
+        width: 50
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f99267285245bdab0800000000000000
+      internalID: -4982296042676016737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_14
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 118
+        width: 52
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be617acda83f76e90800000000000000
+      internalID: -7032384515382765845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_15
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 120
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37adc1474f2f75f10800000000000000
+      internalID: 2258540869883583091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_16
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 135
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82242a05c484c210800000000000000
+      internalID: 1352351769931555471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_17
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 119
+        width: 31
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37aed30232bb44fa0800000000000000
+      internalID: -5817319059116660109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_18
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 120
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2b82b79ae96d490800000000000000
+      internalID: -7721810060327210247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_19
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 84
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71b1ec77c42ae350800000000000000
+      internalID: 6046685888910569854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_20
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 63
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 370ab24e650089070800000000000000
+      internalID: 8113235101903200371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_21
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 79
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4203c79e2bd00a0800000000000000
+      internalID: -6913673137063189289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_22
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 63
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 390704095fba4a3a0800000000000000
+      internalID: -6655005278171271021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 37
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32261d228031eb320800000000000000
+      internalID: 2575516962567316003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_24
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 62
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f9fdf93b63935b0800000000000000
+      internalID: -5388215334062809239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_25
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 62
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0bb48f6afd06330800000000000000
+      internalID: 3702204801921822884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_26
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 71
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac8bd4d859828310800000000000000
+      internalID: 1405837048314301606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_27
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 63
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06de4c9b4ccbb310800000000000000
+      internalID: 1421954732482549262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_28
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 66
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304b9a5e3503945e0800000000000000
+      internalID: -1924954228830653437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_29
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 62
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed30bd0b4d1150d0800000000000000
+      internalID: -3435932832517571104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_30
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 61
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7795f52477f070ec0800000000000000
+      internalID: -3600892372170352265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_31
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 62
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794f3f2e5a604d6f0800000000000000
+      internalID: -660895935769611113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_32
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 61
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eee3bab5d30bac70800000000000000
+      internalID: 8983278098215857894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_33
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 62
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba33558de31f0cd0800000000000000
+      internalID: -2589829349849744709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_34
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 61
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a34d0a3c7a0f2e50800000000000000
+      internalID: 6786654692136797090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_35
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 61
+        width: 45
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0380ea5d05154a0800000000000000
+      internalID: -6606410299697778509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_36
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 62
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ee4a6c981e63f00800000000000000
+      internalID: 1096311541170761265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_37
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 62
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d60804e0631fa580800000000000000
+      internalID: -8813804638877251880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock-shatter_38
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 61
+        width: 45
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d17fe99cbeb38070800000000000000
+      internalID: 8107533471442760151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rock-shatter_0: -7577432798110318565
+      rock-shatter_1: -1186775210635643664
+      rock-shatter_10: -20493396343162966
+      rock-shatter_11: -2974821534880414399
+      rock-shatter_12: 920970680951801795
+      rock-shatter_13: -4982296042676016737
+      rock-shatter_14: -7032384515382765845
+      rock-shatter_15: 2258540869883583091
+      rock-shatter_16: 1352351769931555471
+      rock-shatter_17: -5817319059116660109
+      rock-shatter_18: -7721810060327210247
+      rock-shatter_19: 6046685888910569854
+      rock-shatter_2: 8357135440740835855
+      rock-shatter_20: 8113235101903200371
+      rock-shatter_21: -6913673137063189289
+      rock-shatter_22: -6655005278171271021
+      rock-shatter_23: 2575516962567316003
+      rock-shatter_24: -5388215334062809239
+      rock-shatter_25: 3702204801921822884
+      rock-shatter_26: 1405837048314301606
+      rock-shatter_27: 1421954732482549262
+      rock-shatter_28: -1924954228830653437
+      rock-shatter_29: -3435932832517571104
+      rock-shatter_3: 2323865816562499979
+      rock-shatter_30: -3600892372170352265
+      rock-shatter_31: -660895935769611113
+      rock-shatter_32: 8983278098215857894
+      rock-shatter_33: -2589829349849744709
+      rock-shatter_34: 6786654692136797090
+      rock-shatter_35: -6606410299697778509
+      rock-shatter_36: 1096311541170761265
+      rock-shatter_37: -8813804638877251880
+      rock-shatter_38: 8107533471442760151
+      rock-shatter_4: 9151182552060086472
+      rock-shatter_5: 1640556106894696154
+      rock-shatter_6: 3228140687392981254
+      rock-shatter_7: 9042237314253472416
+      rock-shatter_8: -1921435524178768786
+      rock-shatter_9: 3499954011479821346
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -171,11 +171,13 @@ public class ScoreManager : MonoBehaviour
 
     private void OnMissionCompleted(Mission mission)
     {
+        Vfx.Attach("quest-complete", playerTransform, new Vector3(0f, 0.4f, 0f), 0.8f, false, -1);
         if (missionBanner != null) missionBanner.Enqueue($"MISSÃO CUMPRIDA! +{mission.reward}", new Color(0.45f, 0.95f, 0.5f), 1f);
     }
 
     private void OnRankReached(string rankName, int bonus)
     {
+        Vfx.Attach("level-up", playerTransform, new Vector3(0f, -0.9f, 0f), 1f, false, 6);
         if (missionBanner != null) missionBanner.Enqueue($"NOVA PATENTE: {rankName}! +{bonus}", new Color(1f, 0.82f, 0.3f), 1.1f);
     }
 

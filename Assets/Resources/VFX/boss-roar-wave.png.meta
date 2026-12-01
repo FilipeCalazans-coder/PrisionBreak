@@ -1,0 +1,1378 @@
+fileFormatVersion: 2
+guid: 308e659548a50f94eaba666000bebd6f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3945208305142368168
+    second: boss-roar-wave_0
+  - first:
+      213: 515562255159099163
+    second: boss-roar-wave_1
+  - first:
+      213: -8297658532347030346
+    second: boss-roar-wave_2
+  - first:
+      213: 8176406651663682569
+    second: boss-roar-wave_3
+  - first:
+      213: 6692170278719666945
+    second: boss-roar-wave_4
+  - first:
+      213: -3466164392971365997
+    second: boss-roar-wave_5
+  - first:
+      213: -3492576270621438667
+    second: boss-roar-wave_6
+  - first:
+      213: -5371709625901889085
+    second: boss-roar-wave_7
+  - first:
+      213: -4940100539448519317
+    second: boss-roar-wave_8
+  - first:
+      213: -6917015507555574686
+    second: boss-roar-wave_9
+  - first:
+      213: -7880036225878056496
+    second: boss-roar-wave_10
+  - first:
+      213: -272524842196708586
+    second: boss-roar-wave_11
+  - first:
+      213: 5673458684158674549
+    second: boss-roar-wave_12
+  - first:
+      213: -6814788326332193300
+    second: boss-roar-wave_13
+  - first:
+      213: -7264547313507932596
+    second: boss-roar-wave_14
+  - first:
+      213: 4868576048308005999
+    second: boss-roar-wave_15
+  - first:
+      213: 4844914639753419652
+    second: boss-roar-wave_16
+  - first:
+      213: 5082945859944193868
+    second: boss-roar-wave_17
+  - first:
+      213: 419706064325240207
+    second: boss-roar-wave_18
+  - first:
+      213: -8490031900415371463
+    second: boss-roar-wave_19
+  - first:
+      213: 9068243118074424874
+    second: boss-roar-wave_20
+  - first:
+      213: -1269485078019618780
+    second: boss-roar-wave_21
+  - first:
+      213: -8746673584244068342
+    second: boss-roar-wave_22
+  - first:
+      213: -5434781820428693241
+    second: boss-roar-wave_23
+  - first:
+      213: -8667143765097072485
+    second: boss-roar-wave_24
+  - first:
+      213: 6727998136182746753
+    second: boss-roar-wave_25
+  - first:
+      213: 8165086625822310069
+    second: boss-roar-wave_26
+  - first:
+      213: -7600334427870232708
+    second: boss-roar-wave_27
+  - first:
+      213: 3174947048330717132
+    second: boss-roar-wave_28
+  - first:
+      213: -7025572027677450516
+    second: boss-roar-wave_29
+  - first:
+      213: -5379397734894604159
+    second: boss-roar-wave_30
+  - first:
+      213: -296149263728023037
+    second: boss-roar-wave_31
+  - first:
+      213: 6265025931292025717
+    second: boss-roar-wave_32
+  - first:
+      213: 854945334643447261
+    second: boss-roar-wave_33
+  - first:
+      213: -8046694476711294912
+    second: boss-roar-wave_34
+  - first:
+      213: 6482640070001125600
+    second: boss-roar-wave_35
+  - first:
+      213: 5178944909085106161
+    second: boss-roar-wave_36
+  - first:
+      213: -1611907456807482183
+    second: boss-roar-wave_37
+  - first:
+      213: 6842374227477308788
+    second: boss-roar-wave_38
+  - first:
+      213: -5380125456036971540
+    second: boss-roar-wave_39
+  - first:
+      213: 3955897690499668241
+    second: boss-roar-wave_40
+  - first:
+      213: 1825172849676890201
+    second: boss-roar-wave_41
+  - first:
+      213: 9146525682189721422
+    second: boss-roar-wave_42
+  - first:
+      213: -1989294480977784120
+    second: boss-roar-wave_43
+  - first:
+      213: -769067328533392286
+    second: boss-roar-wave_44
+  - first:
+      213: -5582804990953912860
+    second: boss-roar-wave_45
+  - first:
+      213: 3344338492064722835
+    second: boss-roar-wave_46
+  - first:
+      213: -9106827381958506107
+    second: boss-roar-wave_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: boss-roar-wave_0
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 129
+        width: 58
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a78ee80d0230c630800000000000000
+      internalID: 3945208305142368168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_1
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 135
+        width: 52
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f7b56b325a72700800000000000000
+      internalID: 515562255159099163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_2
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 78
+        width: 67
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b457f7178bc8dc80800000000000000
+      internalID: -8297658532347030346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_3
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 29
+        width: 100
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c0e8b778e687170800000000000000
+      internalID: 8176406651663682569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_4
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 32
+        width: 95
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b338f696d5fdc50800000000000000
+      internalID: 6692170278719666945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_5
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 142
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39195df59d5b5efc0800000000000000
+      internalID: -3466164392971365997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_6
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 120
+        width: 96
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d86a6e260e78fc0800000000000000
+      internalID: -3492576270621438667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_7
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 144
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c942974e8ad375b0800000000000000
+      internalID: -5371709625901889085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_8
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 120
+        width: 73
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65947fabbc317bb0800000000000000
+      internalID: -4940100539448519317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_9
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 180
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c18463b03d100a0800000000000000
+      internalID: -6917015507555574686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_10
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 125
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d124538dcc74a290800000000000000
+      internalID: -7880036225878056496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_11
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 148
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6135564991cc73cf0800000000000000
+      internalID: -272524842196708586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_12
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 124
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576022d2d9c2cbe40800000000000000
+      internalID: 5673458684158674549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_13
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 148
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5ad7d9f120d61a0800000000000000
+      internalID: -6814788326332193300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_14
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 143
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46675425b42f2b90800000000000000
+      internalID: -7264547313507932596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_15
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 120
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6caf510f18a09340800000000000000
+      internalID: 4868576048308005999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_16
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 124
+        width: 35
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b979502389c3340800000000000000
+      internalID: 4844914639753419652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_17
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 78
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f148a34504a8640800000000000000
+      internalID: 5082945859944193868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_18
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 14
+        width: 74
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85ee2a117813d500800000000000000
+      internalID: 419706064325240207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_19
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 63
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937d10cf7f85d2a80800000000000000
+      internalID: -8490031900415371463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_20
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 79
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ee4bdf11fd8dd70800000000000000
+      internalID: 9068243118074424874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_21
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 71
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4284bfc2c02e16ee0800000000000000
+      internalID: -1269485078019618780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_22
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 73
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00f6dc87b29d9680800000000000000
+      internalID: -8746673584244068342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_23
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 74
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701d891aab6c394b0800000000000000
+      internalID: -5434781820428693241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_24
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 66
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98b5288aae18b780800000000000000
+      internalID: -8667143765097072485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_25
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 45
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ea9ac88a6ae5d50800000000000000
+      internalID: 6727998136182746753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_26
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 73
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be7e649607305170800000000000000
+      internalID: 8165086625822310069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_27
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 77
+        width: 37
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f7f9c2b10368690800000000000000
+      internalID: -7600334427870232708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_28
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 27
+        width: 33
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc76d64d48daf0c20800000000000000
+      internalID: 3174947048330717132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_29
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 43
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee5d52c677208e90800000000000000
+      internalID: -7025572027677450516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_30
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 45
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180f01ae24a8855b0800000000000000
+      internalID: -5379397734894604159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_31
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 57
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30a6ffe40ddd3ebf0800000000000000
+      internalID: -296149263728023037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_32
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 54
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573a54714e7d1f650800000000000000
+      internalID: 6265025931292025717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_33
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 44
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5dccd80406ddb00800000000000000
+      internalID: 854945334643447261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_34
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 59
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0488683b106645090800000000000000
+      internalID: -8046694476711294912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_35
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 21
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e861231cc6f6f950800000000000000
+      internalID: 6482640070001125600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_36
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 25
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ffd551a4fe4fd740800000000000000
+      internalID: 5178944909085106161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_37
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 22
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bccf2255ba51a9e0800000000000000
+      internalID: -1611907456807482183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_38
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 21
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475a2118b1ff4fe50800000000000000
+      internalID: 6842374227477308788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_39
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 28
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb31e12764f555b0800000000000000
+      internalID: -5380125456036971540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_40
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 13
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11955028dfb26e630800000000000000
+      internalID: 3955897690499668241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_41
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 23
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 950bdae5901545910800000000000000
+      internalID: 1825172849676890201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_42
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 27
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fd7e7c5acfeee70800000000000000
+      internalID: 9146525682189721422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_43
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 21
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c29ca3953b9464e0800000000000000
+      internalID: -1989294480977784120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_44
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 13
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2649862e659b355f0800000000000000
+      internalID: -769067328533392286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_45
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 19
+        width: 61
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e50aef8074e582b0800000000000000
+      internalID: -5582804990953912860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_46
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 19
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fee24b32a796e20800000000000000
+      internalID: 3344338492064722835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss-roar-wave_47
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 28
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58900930fbc0e9180800000000000000
+      internalID: -9106827381958506107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      boss-roar-wave_0: 3945208305142368168
+      boss-roar-wave_1: 515562255159099163
+      boss-roar-wave_10: -7880036225878056496
+      boss-roar-wave_11: -272524842196708586
+      boss-roar-wave_12: 5673458684158674549
+      boss-roar-wave_13: -6814788326332193300
+      boss-roar-wave_14: -7264547313507932596
+      boss-roar-wave_15: 4868576048308005999
+      boss-roar-wave_16: 4844914639753419652
+      boss-roar-wave_17: 5082945859944193868
+      boss-roar-wave_18: 419706064325240207
+      boss-roar-wave_19: -8490031900415371463
+      boss-roar-wave_2: -8297658532347030346
+      boss-roar-wave_20: 9068243118074424874
+      boss-roar-wave_21: -1269485078019618780
+      boss-roar-wave_22: -8746673584244068342
+      boss-roar-wave_23: -5434781820428693241
+      boss-roar-wave_24: -8667143765097072485
+      boss-roar-wave_25: 6727998136182746753
+      boss-roar-wave_26: 8165086625822310069
+      boss-roar-wave_27: -7600334427870232708
+      boss-roar-wave_28: 3174947048330717132
+      boss-roar-wave_29: -7025572027677450516
+      boss-roar-wave_3: 8176406651663682569
+      boss-roar-wave_30: -5379397734894604159
+      boss-roar-wave_31: -296149263728023037
+      boss-roar-wave_32: 6265025931292025717
+      boss-roar-wave_33: 854945334643447261
+      boss-roar-wave_34: -8046694476711294912
+      boss-roar-wave_35: 6482640070001125600
+      boss-roar-wave_36: 5178944909085106161
+      boss-roar-wave_37: -1611907456807482183
+      boss-roar-wave_38: 6842374227477308788
+      boss-roar-wave_39: -5380125456036971540
+      boss-roar-wave_4: 6692170278719666945
+      boss-roar-wave_40: 3955897690499668241
+      boss-roar-wave_41: 1825172849676890201
+      boss-roar-wave_42: 9146525682189721422
+      boss-roar-wave_43: -1989294480977784120
+      boss-roar-wave_44: -769067328533392286
+      boss-roar-wave_45: -5582804990953912860
+      boss-roar-wave_46: 3344338492064722835
+      boss-roar-wave_47: -9106827381958506107
+      boss-roar-wave_5: -3466164392971365997
+      boss-roar-wave_6: -3492576270621438667
+      boss-roar-wave_7: -5371709625901889085
+      boss-roar-wave_8: -4940100539448519317
+      boss-roar-wave_9: -6917015507555574686
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

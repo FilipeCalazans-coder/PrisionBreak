@@ -39,6 +39,10 @@ public class AttackHitbox : MonoBehaviour
             // Passa o dano informando que a origem e um Soco (DeathType.Punch)
             enemyHealth.TakeDamage(finalDamage, DeathType.Punch, runSpeed);
 
+            Vector3 contact = Vector3.Lerp(transform.position, other.bounds.center, 0.35f);
+            if (other.GetComponent<BossGuard>() != null) Vfx.Play("crit-hit", contact, 0.8f, false, 6);
+            else Vfx.Play(enemyHealth.IsDying ? "punch-hit" : "hit-spark", contact, enemyHealth.IsDying ? 1.2f : 0.7f, false, 6);
+
             if (enemyHealth.IsDying) MissionManager.Report(MissionType.PunchKills);
 
             // Quem sobreviveu e empurrado para frente, mais rapido que o jogador

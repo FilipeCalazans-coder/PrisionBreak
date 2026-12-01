@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: c979ded384b0d404dad85399130c9f04
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 408331480663934121
+    second: dust-motes_0
+  - first:
+      213: -137724497503038411
+    second: dust-motes_1
+  - first:
+      213: 3328648869035794656
+    second: dust-motes_2
+  - first:
+      213: -3664911464054091200
+    second: dust-motes_3
+  - first:
+      213: -7575057707404180993
+    second: dust-motes_4
+  - first:
+      213: 6419322911030738996
+    second: dust-motes_5
+  - first:
+      213: -4695743269212483757
+    second: dust-motes_6
+  - first:
+      213: -6175859600009226324
+    second: dust-motes_7
+  - first:
+      213: -94981938510202641
+    second: dust-motes_8
+  - first:
+      213: 6538445094690402471
+    second: dust-motes_9
+  - first:
+      213: 5101852800728959819
+    second: dust-motes_10
+  - first:
+      213: -7870989880024194096
+    second: dust-motes_11
+  - first:
+      213: -8021929890316623992
+    second: dust-motes_12
+  - first:
+      213: 5973897639273596890
+    second: dust-motes_13
+  - first:
+      213: -1515603711745222621
+    second: dust-motes_14
+  - first:
+      213: 2677245515794722007
+    second: dust-motes_15
+  - first:
+      213: -7854890688650747605
+    second: dust-motes_16
+  - first:
+      213: 748975306549863392
+    second: dust-motes_17
+  - first:
+      213: -8746716238777787862
+    second: dust-motes_18
+  - first:
+      213: 5695835271852520354
+    second: dust-motes_19
+  - first:
+      213: 1212874267848163025
+    second: dust-motes_20
+  - first:
+      213: 2693680787306736233
+    second: dust-motes_21
+  - first:
+      213: -7836602765248761238
+    second: dust-motes_22
+  - first:
+      213: -2819673407452532821
+    second: dust-motes_23
+  - first:
+      213: 6393205489181735628
+    second: dust-motes_24
+  - first:
+      213: -9010300152303340671
+    second: dust-motes_25
+  - first:
+      213: 5704083383346540359
+    second: dust-motes_26
+  - first:
+      213: -5975185291913547129
+    second: dust-motes_27
+  - first:
+      213: -1950885348324205931
+    second: dust-motes_28
+  - first:
+      213: 5029569889086739751
+    second: dust-motes_29
+  - first:
+      213: -1080857177621191111
+    second: dust-motes_30
+  - first:
+      213: -742341194535401796
+    second: dust-motes_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dust-motes_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 287
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a44597715faaa500800000000000000
+      internalID: 408331480663934121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 191
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53456799c44b61ef0800000000000000
+      internalID: -137724497503038411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_2
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 287
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e062eca28cb13e20800000000000000
+      internalID: 3328648869035794656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_3
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 191
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0429cc3e07e932dc0800000000000000
+      internalID: -3664911464054091200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_4
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 287
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1c615462dffd690800000000000000
+      internalID: -7575057707404180993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_5
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 191
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43083823d24061950800000000000000
+      internalID: 6419322911030738996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_6
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 287
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f8822306e55deb0800000000000000
+      internalID: -4695743269212483757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_7
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 191
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca793c63a60fa4aa0800000000000000
+      internalID: -6175859600009226324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_8
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 287
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8750f1e6e8eaef0800000000000000
+      internalID: -94981938510202641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_9
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 191
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0ba64eb293dba50800000000000000
+      internalID: 6538445094690402471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_10
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 287
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b08cb671c6dc640800000000000000
+      internalID: 5101852800728959819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_11
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 191
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3a67a0860a4c290800000000000000
+      internalID: -7870989880024194096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_12
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 287
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88fd69a44416ca090800000000000000
+      internalID: -8021929890316623992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_13
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 191
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad78279704c87e250800000000000000
+      internalID: 5973897639273596890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_14
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 287
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3289925447e77fae0800000000000000
+      internalID: -1515603711745222621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_15
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 191
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dca379ac9c772520800000000000000
+      internalID: 2677245515794722007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_16
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21e2712982ddf290800000000000000
+      internalID: -7854890688650747605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_17
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e3a174b215e46a00800000000000000
+      internalID: 748975306549863392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_18
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a52844ceb6d9680800000000000000
+      internalID: -8746716238777787862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_19
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 0
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3f8ed700cab0f40800000000000000
+      internalID: 5695835271852520354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_20
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de3d4478bef4d010800000000000000
+      internalID: 1212874267848163025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_21
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 0
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a66b18760e16520800000000000000
+      internalID: 2693680787306736233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_22
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62f08b1e4bce3390800000000000000
+      internalID: -7836602765248761238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_23
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 0
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf2d26a9f18ed8d0800000000000000
+      internalID: -2819673407452532821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_24
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca31ce058a39b850800000000000000
+      internalID: 6393205489181735628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_25
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 0
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183bf4600cbf4f280800000000000000
+      internalID: -9010300152303340671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_26
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f24999d99f82f40800000000000000
+      internalID: 5704083383346540359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_27
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 0
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782ba5882a0e31da0800000000000000
+      internalID: -5975185291913547129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_28
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 95
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a1f97ac101de4e0800000000000000
+      internalID: -1950885348324205931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_29
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 0
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72514049a2f9cc540800000000000000
+      internalID: 5029569889086739751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_30
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 95
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93625f2af160001f0800000000000000
+      internalID: -1080857177621191111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust-motes_31
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 0
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6049ddd9ca2b5f0800000000000000
+      internalID: -742341194535401796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dust-motes_0: 408331480663934121
+      dust-motes_1: -137724497503038411
+      dust-motes_10: 5101852800728959819
+      dust-motes_11: -7870989880024194096
+      dust-motes_12: -8021929890316623992
+      dust-motes_13: 5973897639273596890
+      dust-motes_14: -1515603711745222621
+      dust-motes_15: 2677245515794722007
+      dust-motes_16: -7854890688650747605
+      dust-motes_17: 748975306549863392
+      dust-motes_18: -8746716238777787862
+      dust-motes_19: 5695835271852520354
+      dust-motes_2: 3328648869035794656
+      dust-motes_20: 1212874267848163025
+      dust-motes_21: 2693680787306736233
+      dust-motes_22: -7836602765248761238
+      dust-motes_23: -2819673407452532821
+      dust-motes_24: 6393205489181735628
+      dust-motes_25: -9010300152303340671
+      dust-motes_26: 5704083383346540359
+      dust-motes_27: -5975185291913547129
+      dust-motes_28: -1950885348324205931
+      dust-motes_29: 5029569889086739751
+      dust-motes_3: -3664911464054091200
+      dust-motes_30: -1080857177621191111
+      dust-motes_31: -742341194535401796
+      dust-motes_4: -7575057707404180993
+      dust-motes_5: 6419322911030738996
+      dust-motes_6: -4695743269212483757
+      dust-motes_7: -6175859600009226324
+      dust-motes_8: -94981938510202641
+      dust-motes_9: 6538445094690402471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

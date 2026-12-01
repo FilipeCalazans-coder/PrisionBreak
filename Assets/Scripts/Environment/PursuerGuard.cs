@@ -440,6 +440,7 @@ public class PursuerGuard : MonoBehaviour
     private void PlayAlert()
     {
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(alertSFX);
+        Vfx.Attach("alert-exclaim", transform, new Vector3(0.6f, 1.5f, 0f), 1.1f, false, 8);
     }
 
     /// <summary>
@@ -555,7 +556,11 @@ public class PursuerGuard : MonoBehaviour
     /// </summary>
     public void StopPursuit()
     {
-        if (isPursuing) MissionManager.Report(MissionType.Escapes);
+        if (isPursuing)
+        {
+            MissionManager.Report(MissionType.Escapes);
+            Vfx.Attach("question-mark", transform, new Vector3(0.6f, 1.5f, 0f), 1.1f, false, 8);
+        }
         isPursuing = false;
     }
 

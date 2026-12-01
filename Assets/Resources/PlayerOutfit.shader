@@ -1,5 +1,5 @@
 // Troca a cor do uniforme (pixels cinzas e brancos) e preserva pele, mascara e contorno.
-// Versao para o personagem em jogo, no mesmo formato do Sprite-Unlit do URP (compativel com o SRP Batcher).
+// Versao para o personagem em jogo, no mesmo formato do Sprite-Lit do URP, para receber as luzes da prisao (compativel com o SRP Batcher).
 Shader "PrisonBreak/PlayerOutfit"
 {
     Properties
@@ -21,8 +21,12 @@ Shader "PrisonBreak/PlayerOutfit"
 
         Pass
         {
+            Tags { "LightMode" = "Universal2D" }
+
             HLSLPROGRAM
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
 
             #pragma vertex OutfitVertex
             #pragma fragment OutfitFragment
@@ -36,11 +40,11 @@ Shader "PrisonBreak/PlayerOutfit"
 
             struct Varyings
             {
-                COMMON_2D_OUTPUTS
+                COMMON_2D_LIT_OUTPUTS
                 half4 color : COLOR;
             };
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Lit2DCommon.hlsl"
             #include "PlayerOutfitCommon.hlsl"
 
             #pragma multi_compile_instancing
@@ -59,7 +63,7 @@ Shader "PrisonBreak/PlayerOutfit"
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
 
-                Varyings o = CommonUnlitVertex(input);
+                Varyings o = CommonLitVertex(input);
                 o.color = input.color * _Color * unity_SpriteColor;
                 return o;
             }
@@ -68,7 +72,13 @@ Shader "PrisonBreak/PlayerOutfit"
             {
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 c.rgb = DyeOutfit(c.rgb, input.uv, _ColorA.rgb, _ColorB.rgb, _Mode, _Time.y);
-                return c * input.color;
+                c *= input.color;
+
+                SurfaceData2D surfaceData;
+                InputData2D inputData;
+                InitializeSurfaceData(c.rgb, c.a, half4(1, 1, 1, 1), half3(0, 0, 1), surfaceData);
+                InitializeInputData(input.uv, input.lightingUV, inputData);
+                return CombinedShapeLightShared(surfaceData, inputData);
             }
             ENDHLSL
         }
