@@ -1,0 +1,149 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Coloca os poderes na fase: de tempos em tempos, troca uma moeda que ainda vai entrar na tela por um item.
+/// Usar o lugar de uma moeda garante que o item fique sempre num ponto alcancavel.
+/// </summary>
+public class PowerUpSpawner : MonoBehaviour
+{
+    private const float SearchInterval = 0.25f;
+    private const float SearchDepth = 18f;
+    private const float SearchHalfHeight = 8f;
+
+    private readonly List<Collider2D> hits = new List<Collider2D>();
+    private readonly List<Coin> candidates = new List<Coin>();
+
+    private Camera mainCamera;
+    private float nextSpawnX;
+    private float searchTimer;
+    private bool started;
+
+    private void Update()
+    {
+        if (GameManager.Instance != null && (!GameManager.Instance.IsGameStarted || GameManager.Instance.IsGameOver)) return;
+        if (PowerUpManager.Instance == null) return;
+
+        if (!started)
+        {
+            started = true;
+            nextSpawnX = transform.position.x + PowerUpManager.Instance.Settings.firstSpawnDistance;
+        }
+
+        searchTimer -= Time.deltaTime;
+        if (transform.position.x < nextSpawnX || searchTimer > 0f) return;
+
+        searchTimer = SearchInterval;
+        if (!TrySpawn()) return;
+
+        Vector2 interval = PowerUpManager.Instance.Settings.spawnInterval;
+        nextSpawnX = transform.position.x + Random.Range(interval.x, interval.y);
+    }
+
+    private bool TrySpawn()
+    {
+        if (mainCamera == null) mainCamera = Camera.main;
+        if (mainCamera == null) return false;
+
+        // Faixa logo depois da borda direita, na altura visivel
+        Vector3 camera = mainCamera.transform.position;
+        float left = camera.x + mainCamera.orthographicSize * mainCamera.aspect + 1f;
+
+        Physics2D.OverlapArea(new Vector2(left, camera.y - SearchHalfHeight), new Vector2(left + SearchDepth, camera.y + SearchHalfHeight),
+            ContactFilter2D.noFilter, hits);
+
+        candidates.Clear();
+        foreach (Collider2D hit in hits)
+        {
+            if (hit.TryGetComponent(out Coin coin)) candidates.Add(coin);
+        }
+
+        if (candidates.Count == 0) return false;
+
+        Coin chosen = candidates[Random.Range(0, candidates.Count)];
+        Vector3 position = chosen.transform.position;
+        chosen.gameObject.SetActive(false);
+
+        PowerUpPickup.Spawn(ChooseType(), position, GetComponent<SpriteRenderer>());
+        return true;
+    }
+
+    private static PowerUpType ChooseType()
+    {
+        // Nao oferece escudo a quem ja tem um
+        int options = PowerUpManager.Instance.HasShield ? 2 : 3;
+        int roll = Random.Range(0, options);
+        return roll == 0 ? PowerUpType.Magnet : roll == 1 ? PowerUpType.Fury : PowerUpType.Shield;
+    }
+}
+
+/// <summary>
+/// Item de poder flutuando na fase.
+/// </summary>
+public class PowerUpPickup : MonoBehaviour
+{
+    private PowerUpType type;
+    private Transform halo;
+    private Vector3 basePosition;
+
+    public static PowerUpPickup Spawn(PowerUpType type, Vector3 position, SpriteRenderer style)
+    {
+        GameObject go = new GameObject("Poder_" + type);
+        go.transform.position = position;
+
+        CircleCollider2D trigger = go.AddComponent<CircleCollider2D>();
+        trigger.isTrigger = true;
+        trigger.radius = 0.8f;
+
+        PowerUpPickup pickup = go.AddComponent<PowerUpPickup>();
+        pickup.type = type;
+        pickup.basePosition = position;
+
+        Color haloColor = PowerUpArt.GetColor(type);
+        haloColor.a = 0.6f;
+        pickup.halo = AddSprite(go.transform, "Halo", PowerUpArt.Ring, haloColor, style, 1);
+        AddSprite(go.transform, "Icone", PowerUpArt.GetIcon(type, PowerUpManager.Instance.Settings), Color.white, style, 2);
+        return pickup;
+    }
+
+    private static Transform AddSprite(Transform parent, string spriteName, Sprite sprite, Color color, SpriteRenderer style, int order)
+    {
+        GameObject go = new GameObject(spriteName);
+        go.transform.SetParent(parent, false);
+
+        SpriteRenderer spriteRenderer = go.AddComponent<SpriteRenderer>();
+        spriteRenderer.sprite = sprite;
+        spriteRenderer.color = color;
+
+        if (style != null)
+        {
+            spriteRenderer.sharedMaterial = style.sharedMaterial;
+            spriteRenderer.sortingLayerID = style.sortingLayerID;
+            spriteRenderer.sortingOrder = style.sortingOrder + order;
+        }
+
+        return go.transform;
+    }
+
+    private void Update()
+    {
+        transform.position = basePosition + new Vector3(0f, Mathf.Sin(Time.time * 4f) * 0.15f, 0f);
+
+        float pulse = 0.85f + Mathf.Sin(Time.time * 6f) * 0.08f;
+        halo.localScale = new Vector3(pulse, pulse, 1f);
+
+        // Ficou para tras
+        if (PowerUpManager.Instance == null || transform.position.x < PowerUpManager.Instance.transform.position.x - 25f)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player") || PowerUpManager.Instance == null) return;
+
+        PowerUpManager.Instance.Activate(type);
+        Destroy(gameObject);
+    }
+}

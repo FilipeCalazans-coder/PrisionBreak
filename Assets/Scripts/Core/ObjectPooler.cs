@@ -77,6 +77,15 @@ public class ObjectPooler : MonoBehaviour
     }
 
     /// <summary>
+    /// Retorna o prefab cadastrado para uma tag (null se nao existir).
+    /// </summary>
+    public GameObject GetPrefab(string tag)
+    {
+        Pool pool = pools.Find(p => p.tag == tag);
+        return pool != null ? pool.prefab : null;
+    }
+
+    /// <summary>
     /// Retorna um objeto inativo da piscina e o posiciona na cena de forma segura.
     /// </summary>
     public GameObject SpawnFromPool(string tag, Vector3 position, Quaternion rotation)

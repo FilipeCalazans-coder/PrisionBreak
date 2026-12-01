@@ -1,7 +1,34 @@
+using System;
 using UnityEngine;
 
+public enum UpgradeType
+{
+    Health,
+    Damage,
+    Magnet, // duracao do ima
+    Shield, // golpes absorvidos
+    Fury,   // duracao da furia
+    Combo   // tempo do combo
+}
+
 /// <summary>
-/// Gerencia os niveis de atributos (Vida e Dano), custos de evolucao
+/// Preco, limite e ganho por nivel de um upgrade.
+/// </summary>
+[Serializable]
+public class UpgradeDefinition
+{
+    [Tooltip("Nivel maximo (o nivel 1 e o inicial).")]
+    public int maxLevel = 5;
+    [Tooltip("Preco do primeiro nivel comprado.")]
+    public int baseCost = 150;
+    [Tooltip("Aumento do preco a cada nivel.")]
+    public float costMultiplier = 1.6f;
+    [Tooltip("Quanto cada nivel acrescenta ao valor base.")]
+    public float valuePerLevel = 1f;
+}
+
+/// <summary>
+/// Gerencia os niveis dos upgrades (vida, dano, poderes e combo), custos de evolucao
 /// e persistencia dos upgrades usando PlayerPrefs.
 /// </summary>
 public class UpgradeManager : MonoBehaviour
@@ -11,6 +38,10 @@ public class UpgradeManager : MonoBehaviour
     // Chaves para salvar no PlayerPrefs
     private const string HEALTH_LEVEL_KEY = "PlayerHealthLevel";
     private const string DAMAGE_LEVEL_KEY = "PlayerDamageLevel";
+    private const string MAGNET_LEVEL_KEY = "PlayerMagnetLevel";
+    private const string SHIELD_LEVEL_KEY = "PlayerShieldLevel";
+    private const string FURY_LEVEL_KEY = "PlayerFuryLevel";
+    private const string COMBO_LEVEL_KEY = "PlayerComboLevel";
 
     [Header("Configuracao de Vida")]
     [Tooltip("Vida base no nivel 1.")]
@@ -19,6 +50,8 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private int baseHealthCost = 10;
     [Tooltip("Aumento de custo a cada nivel comprado.")]
     [SerializeField] private float healthCostMultiplier = 1.5f;
+    [Tooltip("Nivel maximo de vida.")]
+    [SerializeField] private int maxHealthLevel = 10;
 
     [Header("Configuracao de Dano")]
     [Tooltip("Dano base no nivel 1.")]
@@ -27,15 +60,25 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private int baseDamageCost = 15;
     [Tooltip("Aumento de custo a cada nivel comprado.")]
     [SerializeField] private float damageCostMultiplier = 1.5f;
+    [Tooltip("Nivel maximo de dano (hoje nenhum inimigo tem mais de 2 de vida).")]
+    [SerializeField] private int maxDamageLevel = 2;
 
-    // Niveis atuais
-    private int currentHealthLevel = 1;
-    private int currentDamageLevel = 1;
+    [Header("Poderes e Combo")]
+    [SerializeField] private UpgradeDefinition magnet = new UpgradeDefinition { valuePerLevel = 1.5f };
+    [SerializeField] private UpgradeDefinition shield = new UpgradeDefinition { maxLevel = 3, baseCost = 400, costMultiplier = 2.5f, valuePerLevel = 1f };
+    [SerializeField] private UpgradeDefinition fury = new UpgradeDefinition { valuePerLevel = 0.75f };
+    [SerializeField] private UpgradeDefinition combo = new UpgradeDefinition { valuePerLevel = 0.5f };
 
-    public int CurrentHealth => baseHealth + (currentHealthLevel - 1);
-    public int CurrentDamage => baseDamage + (currentDamageLevel - 1);
-    public int CurrentHealthLevel => currentHealthLevel;
-    public int CurrentDamageLevel => currentDamageLevel;
+    [Header("Som (opcional)")]
+    [SerializeField] private AudioClip purchaseSFX;
+
+    // Niveis atuais (um por UpgradeType)
+    private readonly int[] levels = { 1, 1, 1, 1, 1, 1 };
+
+    public int CurrentHealth => baseHealth + (CurrentHealthLevel - 1);
+    public int CurrentDamage => baseDamage + (CurrentDamageLevel - 1);
+    public int CurrentHealthLevel => GetLevel(UpgradeType.Health);
+    public int CurrentDamageLevel => GetLevel(UpgradeType.Damage);
 
     private void Awake()
     {
@@ -54,57 +97,136 @@ public class UpgradeManager : MonoBehaviour
 
     private void LoadUpgrades()
     {
-        currentHealthLevel = PlayerPrefs.GetInt(HEALTH_LEVEL_KEY, 1);
-        currentDamageLevel = PlayerPrefs.GetInt(DAMAGE_LEVEL_KEY, 1);
-    }
-
-    /// <summary>
-    /// Calcula o preco do proximo nivel de vida.
-    /// </summary>
-    public int GetHealthUpgradeCost()
-    {
-        return Mathf.RoundToInt(baseHealthCost * Mathf.Pow(healthCostMultiplier, currentHealthLevel - 1));
-    }
-
-    /// <summary>
-    /// Calcula o preco do proximo nivel de dano.
-    /// </summary>
-    public int GetDamageUpgradeCost()
-    {
-        return Mathf.RoundToInt(baseDamageCost * Mathf.Pow(damageCostMultiplier, currentDamageLevel - 1));
-    }
-
-    /// <summary>
-    /// Tenta comprar o upgrade de vida se o jogador tiver moedas suficientes.
-    /// </summary>
-    public bool TryUpgradeHealth()
-    {
-        int cost = GetHealthUpgradeCost();
-        if (ScoreManager.Instance != null && ScoreManager.Instance.TotalSavedCoins >= cost)
+        for (int i = 0; i < levels.Length; i++)
         {
-            ScoreManager.Instance.SpendSavedCoins(cost);
-            currentHealthLevel++;
-            PlayerPrefs.SetInt(HEALTH_LEVEL_KEY, currentHealthLevel);
-            PlayerPrefs.Save();
-            return true;
+            levels[i] = Mathf.Max(1, PlayerPrefs.GetInt(GetKey((UpgradeType)i), 1));
         }
-        return false;
+    }
+
+    private static string GetKey(UpgradeType type)
+    {
+        switch (type)
+        {
+            case UpgradeType.Health: return HEALTH_LEVEL_KEY;
+            case UpgradeType.Damage: return DAMAGE_LEVEL_KEY;
+            case UpgradeType.Magnet: return MAGNET_LEVEL_KEY;
+            case UpgradeType.Shield: return SHIELD_LEVEL_KEY;
+            case UpgradeType.Fury: return FURY_LEVEL_KEY;
+            default: return COMBO_LEVEL_KEY;
+        }
+    }
+
+    private UpgradeDefinition GetDefinition(UpgradeType type)
+    {
+        switch (type)
+        {
+            case UpgradeType.Magnet: return magnet;
+            case UpgradeType.Shield: return shield;
+            case UpgradeType.Fury: return fury;
+            case UpgradeType.Combo: return combo;
+            default: return null; // vida e dano tem campos proprios
+        }
+    }
+
+    public int GetLevel(UpgradeType type)
+    {
+        return levels[(int)type];
+    }
+
+    public int GetMaxLevel(UpgradeType type)
+    {
+        switch (type)
+        {
+            case UpgradeType.Health: return maxHealthLevel;
+            case UpgradeType.Damage: return maxDamageLevel;
+            default: return GetDefinition(type).maxLevel;
+        }
+    }
+
+    public bool IsMaxed(UpgradeType type)
+    {
+        return GetLevel(type) >= GetMaxLevel(type);
     }
 
     /// <summary>
-    /// Tenta comprar o upgrade de dano se o jogador tiver moedas suficientes.
+    /// Quanto o nivel atual acrescenta ao valor base do poder ou do combo.
     /// </summary>
-    public bool TryUpgradeDamage()
+    public float GetBonus(UpgradeType type)
     {
-        int cost = GetDamageUpgradeCost();
-        if (ScoreManager.Instance != null && ScoreManager.Instance.TotalSavedCoins >= cost)
-        {
-            ScoreManager.Instance.SpendSavedCoins(cost);
-            currentDamageLevel++;
-            PlayerPrefs.SetInt(DAMAGE_LEVEL_KEY, currentDamageLevel);
-            PlayerPrefs.Save();
-            return true;
-        }
-        return false;
+        return GetBonus(type, GetLevel(type));
     }
+
+    private float GetBonus(UpgradeType type, int level)
+    {
+        UpgradeDefinition definition = GetDefinition(type);
+        return definition != null ? definition.valuePerLevel * (level - 1) : level - 1;
+    }
+
+    /// <summary>
+    /// Valor final do upgrade em um nivel (base + bonus), para exibir na loja.
+    /// </summary>
+    public float GetValue(UpgradeType type, int level)
+    {
+        PowerUpSettings powers = PowerUpManager.Instance != null ? PowerUpManager.Instance.Settings : null;
+        float baseValue = 0f;
+        switch (type)
+        {
+            case UpgradeType.Health: baseValue = baseHealth; break;
+            case UpgradeType.Damage: baseValue = baseDamage; break;
+            case UpgradeType.Magnet: baseValue = powers != null ? powers.magnetDuration : 0f; break;
+            case UpgradeType.Fury: baseValue = powers != null ? powers.furyDuration : 0f; break;
+            case UpgradeType.Shield: baseValue = 1f; break;
+            case UpgradeType.Combo: baseValue = ComboManager.Instance != null ? ComboManager.Instance.BaseWindow : 0f; break;
+        }
+
+        return baseValue + GetBonus(type, level);
+    }
+
+    /// <summary>
+    /// Calcula o preco do proximo nivel.
+    /// </summary>
+    public int GetCost(UpgradeType type)
+    {
+        int cost = baseHealthCost;
+        float multiplier = healthCostMultiplier;
+
+        if (type == UpgradeType.Damage)
+        {
+            cost = baseDamageCost;
+            multiplier = damageCostMultiplier;
+        }
+        else if (type != UpgradeType.Health)
+        {
+            UpgradeDefinition definition = GetDefinition(type);
+            cost = definition.baseCost;
+            multiplier = definition.costMultiplier;
+        }
+
+        return Mathf.RoundToInt(cost * Mathf.Pow(multiplier, GetLevel(type) - 1));
+    }
+
+    /// <summary>
+    /// Tenta comprar o proximo nivel se houver moedas e o limite nao tiver sido atingido.
+    /// </summary>
+    public bool TryBuy(UpgradeType type)
+    {
+        if (IsMaxed(type) || ScoreManager.Instance == null) return false;
+
+        int cost = GetCost(type);
+        if (ScoreManager.Instance.TotalSavedCoins < cost) return false;
+
+        ScoreManager.Instance.SpendSavedCoins(cost);
+        levels[(int)type]++;
+        PlayerPrefs.SetInt(GetKey(type), GetLevel(type));
+        PlayerPrefs.Save();
+
+        if (AudioManager.Instance != null && purchaseSFX != null) AudioManager.Instance.PlaySFX(purchaseSFX);
+        return true;
+    }
+
+    // Mantidos para os botoes e textos ja ligados na cena
+    public int GetHealthUpgradeCost() => GetCost(UpgradeType.Health);
+    public int GetDamageUpgradeCost() => GetCost(UpgradeType.Damage);
+    public bool TryUpgradeHealth() => TryBuy(UpgradeType.Health);
+    public bool TryUpgradeDamage() => TryBuy(UpgradeType.Damage);
 }

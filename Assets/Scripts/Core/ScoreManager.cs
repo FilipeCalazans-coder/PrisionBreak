@@ -22,6 +22,25 @@ public class ScoreManager : MonoBehaviour
     [Header("Configuracoes de Distancia")]
     [SerializeField] private float distanceMultiplier = 1f;
 
+    [Header("Combo (multiplicador de moedas)")]
+    [SerializeField] private ComboSettings combo = new ComboSettings();
+
+    [Header("Marcos de Distancia")]
+    [Tooltip("Aviso a cada tantos metros (0 desliga).")]
+    [SerializeField] private int milestoneInterval = 100;
+    [Tooltip("Som dos marcos (opcional).")]
+    [SerializeField] private AudioClip milestoneSFX;
+    [Tooltip("Som ao bater o recorde (opcional).")]
+    [SerializeField] private AudioClip recordSFX;
+
+    [Header("Clima da Tela")]
+    [SerializeField] private AtmosphereSettings atmosphere = new AtmosphereSettings();
+
+    private BannerUI banner;
+    private bool recordAnnounced;
+    private ComboManager comboManager;
+    private ComboUI comboUI;
+
     private int currentCoins = 0;
     private int currentDistance = 0;
     private int defeatedEnemies = 0;
@@ -50,6 +69,9 @@ public class ScoreManager : MonoBehaviour
         }
 
         LoadSavedData();
+
+        comboManager = gameObject.AddComponent<ComboManager>();
+        comboManager.Setup(combo);
     }
 
     private void Start()
@@ -61,6 +83,23 @@ public class ScoreManager : MonoBehaviour
 
         UpdateCoinsUI();
         UpdateDistanceUI();
+        CreateComboUI();
+    }
+
+    // O visual do combo fica na HUD: o texto de moedas esta em HUD > caixa > texto
+    private void CreateComboUI()
+    {
+        if (coinsText == null || coinsText.transform.parent == null) return;
+
+        RectTransform hud = coinsText.transform.parent.parent as RectTransform;
+        if (hud == null) return;
+
+        comboUI = ComboUI.Create(hud, coinsText);
+        comboManager.MultiplierChanged += comboUI.OnMultiplierChanged;
+
+        PowerUpUI.Create(hud);
+        banner = BannerUI.Create(hud, coinsText);
+        ScreenAtmosphere.Create(hud, atmosphere);
     }
 
     private void Update()
@@ -72,9 +111,41 @@ public class ScoreManager : MonoBehaviour
 
         if (calculatedScore > currentDistance)
         {
+            int previousDistance = currentDistance;
             currentDistance = calculatedScore;
             UpdateDistanceUI();
+            CheckMilestones(previousDistance);
         }
+    }
+
+    /// <summary>
+    /// Anuncia o recorde (uma vez por partida) e os marcos de distancia.
+    /// </summary>
+    private void CheckMilestones(int previousDistance)
+    {
+        // Na primeira partida nao ha recorde a bater
+        if (!recordAnnounced && highScoreDistance > 0 && currentDistance > highScoreDistance)
+        {
+            recordAnnounced = true;
+            Announce("NOVO RECORDE!", new Color(1f, 0.82f, 0.2f), 1.15f, recordSFX);
+            return;
+        }
+
+        if (milestoneInterval <= 0) return;
+
+        int milestone = currentDistance / milestoneInterval;
+        if (milestone <= previousDistance / milestoneInterval) return;
+
+        // A cada cinco marcos, o aviso e maior
+        bool isBig = milestone % 5 == 0;
+        Announce($"{milestone * milestoneInterval} m", isBig ? new Color(1f, 0.6f, 0.2f) : Color.white, isBig ? 1.15f : 0.85f, milestoneSFX);
+    }
+
+    private void Announce(string text, Color color, float scale, AudioClip sound)
+    {
+        if (banner != null) banner.Show(text, color, scale);
+        if (distanceText != null) GameFeel.Instance.Pulse(distanceText.transform, 0.35f, 0.35f);
+        if (AudioManager.Instance != null && sound != null) AudioManager.Instance.PlaySFX(sound);
     }
 
     private void LoadSavedData()
@@ -112,13 +183,31 @@ public class ScoreManager : MonoBehaviour
     {
         currentCoins += amount;
         UpdateCoinsUI();
+        if (coinsText != null) GameFeel.Instance.Pulse(coinsText.transform, 0.3f, 0.2f);
+    }
+
+    /// <summary>
+    /// Moeda coletada na fase: conta para o combo e rende o multiplicador atual.
+    /// </summary>
+    public void CollectCoin(int coinValue)
+    {
+        comboManager.RegisterCoin();
+        AddCoins(coinValue * comboManager.Multiplier);
+    }
+
+    /// <summary>
+    /// Mostra um texto que sobe e some a partir de um ponto da fase.
+    /// </summary>
+    public void ShowWorldText(Vector3 position, string text, Color color)
+    {
+        if (comboUI != null) comboUI.ShowText(position, text, color);
     }
 
     private void UpdateCoinsUI()
     {
         if (coinsText != null)
         {
-            coinsText.text = "Moedas: " + currentCoins.ToString();
+            coinsText.text = $"x {currentCoins:000}";
         }
     }
     #endregion
@@ -128,7 +217,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (distanceText != null)
         {
-            distanceText.text = $"{currentDistance} m";
+            distanceText.text = $"{currentDistance:0000} m";
         }
     }
 
@@ -139,9 +228,16 @@ public class ScoreManager : MonoBehaviour
     #endregion
 
     #region METODOS DE INIMIGOS
-    public void AddDefeatedEnemy(int amount = 1)
+    public void AddDefeatedEnemy(Vector3 position)
     {
-        defeatedEnemies += amount;
+        defeatedEnemies++;
+
+        // Inimigos tambem contam para o combo e rendem moedas multiplicadas
+        int gain = comboManager.RegisterEnemy();
+        if (gain <= 0) return;
+
+        AddCoins(gain);
+        if (comboUI != null) comboUI.ShowGain(position, gain, comboManager.Multiplier);
     }
     #endregion
 }

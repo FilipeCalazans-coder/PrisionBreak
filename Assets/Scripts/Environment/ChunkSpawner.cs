@@ -25,6 +25,17 @@ public class ChunkSpawner : MonoBehaviour
     [Tooltip("Distancia a frente do jogador para acionar a criacao do proximo bloco.")]
     [SerializeField] private float spawnDistanceThreshold = 30f;
 
+    [Header("Dificuldade Progressiva")]
+    [Tooltip("Distancia em que os blocos dificeis atingem a frequencia maxima.")]
+    [SerializeField] private float fullDifficultyDistance = 800f;
+    [Tooltip("Chance relativa do bloco menos favorecido (os dificeis no comeco, os faceis no fim). 1 = todos iguais.")]
+    [Range(0.02f, 1f)]
+    [SerializeField] private float minChunkWeight = 0.15f;
+
+    private string lastChunkTag;
+    private readonly Dictionary<string, int> difficultyCache = new Dictionary<string, int>();
+    private readonly List<string> candidateTags = new List<string>();
+
     // Coordenada horizontal onde o ultimo bloco gerado terminou (por rota)
     private float currentGroundEndX = 0f;
     private float currentRoofEndX = 0f;
@@ -117,7 +128,14 @@ public class ChunkSpawner : MonoBehaviour
         float currentEndX = (currentRoute == RouteLayer.UpperRoof) ? currentRoofEndX : currentGroundEndX;
 
         // Gera novos blocos na rota ativa conforme o jogador se aproxima do final do chao
-        if (currentEndX - playerTransform.position.x < spawnDistanceThreshold)
+        // (ou da tela, que segue sozinha quando o jogador fica travado)
+        float referenceX = playerTransform.position.x;
+        if (CameraFollowTarget.Instance != null)
+        {
+            referenceX = Mathf.Max(referenceX, CameraFollowTarget.Instance.transform.position.x);
+        }
+
+        if (currentEndX - referenceX < spawnDistanceThreshold)
         {
             SpawnNextChunkInActiveRoute();
             RecycleOldestChunk();
@@ -179,10 +197,72 @@ public class ChunkSpawner : MonoBehaviour
 
         if (currentTags == null || currentTags.Count == 0) return;
 
-        int randomIndex = Random.Range(0, currentTags.Count);
-        string selectedTag = currentTags[randomIndex];
+        string selectedTag = ChooseChunkTag(currentTags, endXReference);
 
         SpawnSpecificChunk(selectedTag, targetY, ref endXReference);
+    }
+
+    /// <summary>
+    /// Sorteia o proximo bloco: nunca repete o anterior e favorece os dificeis conforme a distancia.
+    /// </summary>
+    private string ChooseChunkTag(List<string> tags, float distance)
+    {
+        candidateTags.Clear();
+        int easiest = int.MaxValue;
+        int hardest = int.MinValue;
+
+        foreach (string tag in tags)
+        {
+            if (tag == lastChunkTag) continue;
+
+            int difficulty = GetDifficulty(tag);
+            easiest = Mathf.Min(easiest, difficulty);
+            hardest = Mathf.Max(hardest, difficulty);
+            candidateTags.Add(tag);
+        }
+
+        // So existe um tipo de bloco: nao ha como evitar a repeticao
+        if (candidateTags.Count == 0) return tags[0];
+
+        float progress = Mathf.Clamp01(distance / Mathf.Max(1f, fullDifficultyDistance));
+        float total = 0f;
+        foreach (string tag in candidateTags) total += GetWeight(tag, easiest, hardest, progress);
+
+        float roll = Random.value * total;
+        string chosen = candidateTags[candidateTags.Count - 1];
+        foreach (string tag in candidateTags)
+        {
+            roll -= GetWeight(tag, easiest, hardest, progress);
+            if (roll <= 0f)
+            {
+                chosen = tag;
+                break;
+            }
+        }
+
+        lastChunkTag = chosen;
+        return chosen;
+    }
+
+    private float GetWeight(string tag, int easiest, int hardest, float progress)
+    {
+        if (hardest <= easiest) return 1f;
+
+        float difficulty = (GetDifficulty(tag) - easiest) / (float)(hardest - easiest);
+        float startWeight = Mathf.Lerp(1f, minChunkWeight, difficulty);
+        float endWeight = Mathf.Lerp(minChunkWeight, 1f, difficulty);
+        return Mathf.Lerp(startWeight, endWeight, progress);
+    }
+
+    private int GetDifficulty(string tag)
+    {
+        if (difficultyCache.TryGetValue(tag, out int cached)) return cached;
+
+        GameObject prefab = ObjectPooler.Instance != null ? ObjectPooler.Instance.GetPrefab(tag) : null;
+        Chunk chunk = prefab != null ? prefab.GetComponent<Chunk>() : null;
+        int difficulty = chunk != null ? chunk.GetDifficulty() : 0;
+        difficultyCache[tag] = difficulty;
+        return difficulty;
     }
 
     /// <summary>

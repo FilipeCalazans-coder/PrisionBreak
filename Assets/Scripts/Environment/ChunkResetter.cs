@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -6,8 +7,51 @@ using UnityEngine;
 /// </summary>
 public class ChunkResetter : MonoBehaviour
 {
+    private struct InitialPose
+    {
+        public Transform target;
+        public Vector3 localPosition;
+        public Quaternion localRotation;
+    }
+
+    // Pose original dos filhos, para quem se move (inimigos) voltar ao lugar quando o bloco e reaproveitado
+    private readonly List<InitialPose> initialPoses = new List<InitialPose>();
+
+    private void Awake()
+    {
+        RecordChildren(transform);
+    }
+
+    private void RecordChildren(Transform parent)
+    {
+        foreach (Transform child in parent)
+        {
+            initialPoses.Add(new InitialPose
+            {
+                target = child,
+                localPosition = child.localPosition,
+                localRotation = child.localRotation
+            });
+            RecordChildren(child);
+        }
+    }
+
     private void OnEnable()
     {
+        foreach (InitialPose pose in initialPoses)
+        {
+            if (pose.target == null) continue;
+
+            // Quem nao se moveu (tilemaps, moedas) fica intocado
+            if (pose.target.localPosition == pose.localPosition && pose.target.localRotation == pose.localRotation) continue;
+
+            pose.target.localPosition = pose.localPosition;
+            pose.target.localRotation = pose.localRotation;
+
+            Rigidbody2D body = pose.target.GetComponent<Rigidbody2D>();
+            if (body != null && body.bodyType != RigidbodyType2D.Static) body.linearVelocity = Vector2.zero;
+        }
+
         // Reativa todos os objetos filhos e subfilhos contidos neste Chunk
         ResetAllChildren(transform);
     }

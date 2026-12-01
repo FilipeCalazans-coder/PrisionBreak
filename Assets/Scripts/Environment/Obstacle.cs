@@ -50,7 +50,20 @@ public class Obstacle : MonoBehaviour
             return;
         }
 
-        // 2. Qualquer outro contato (incluindo cair em cima com pulo normal) causa dano ao jogador
+        // 2. Furia: atravessa e derrota inimigos, e passa ileso pelos demais obstaculos
+        if (PowerUpManager.Instance != null && PowerUpManager.Instance.IsFurious)
+        {
+            Health enemyHealth = GetComponent<Health>();
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(999, DeathType.Punch, player.CurrentMoveSpeed);
+                GameFeel.Instance.HitStop(0.03f);
+                if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.12f, 0.2f);
+            }
+            return;
+        }
+
+        // 3. Qualquer outro contato (incluindo cair em cima com pulo normal) causa dano ao jogador
         player.TakeDamage(damageToPlayer);
     }
 

@@ -32,6 +32,11 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Musica tema principal tocada no inicio.")]
     [SerializeField] private AudioClip mainThemeMusic;
 
+    // Fontes extras para sons com tom variavel (o tom vale para a fonte inteira, entao ha um rodizio)
+    private const int PITCHED_SOURCE_COUNT = 4;
+    private AudioSource[] pitchedSources;
+    private int nextPitchedSource = 0;
+
     // Variaveis de controle que guardam a porcentagem escolhida pelo jogador (0f a 1f)
     private float currentMusicVolume = 0.75f;
     private float currentSFXVolume = 0.75f;
@@ -65,6 +70,14 @@ public class AudioManager : MonoBehaviour
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.loop = false;
             sfxSource.playOnAwake = false;
+        }
+
+        pitchedSources = new AudioSource[PITCHED_SOURCE_COUNT];
+        for (int i = 0; i < pitchedSources.Length; i++)
+        {
+            pitchedSources[i] = gameObject.AddComponent<AudioSource>();
+            pitchedSources[i].loop = false;
+            pitchedSources[i].playOnAwake = false;
         }
 
         CarregarVolumes();
@@ -158,8 +171,22 @@ public class AudioManager : MonoBehaviour
     {
         if (clip == null || sfxSource == null) return;
 
-        // Multiplica o volume escolhido pelo limite maximo de SFX
-        float finalSFXVolume = currentSFXVolume * maxSFXVolumeCap;
-        sfxSource.PlayOneShot(clip, finalSFXVolume);
+        // O volume calibrado ja esta no sfxSource: passa-lo aqui de novo o aplicaria duas vezes
+        sfxSource.PlayOneShot(clip);
+    }
+
+    /// <summary>
+    /// Dispara um efeito sonoro com tom alterado (1 = normal).
+    /// </summary>
+    public void PlaySFX(AudioClip clip, float pitch)
+    {
+        if (clip == null || pitchedSources == null) return;
+
+        AudioSource source = pitchedSources[nextPitchedSource];
+        nextPitchedSource = (nextPitchedSource + 1) % pitchedSources.Length;
+
+        source.pitch = pitch;
+        source.volume = currentSFXVolume * maxSFXVolumeCap;
+        source.PlayOneShot(clip);
     }
 }

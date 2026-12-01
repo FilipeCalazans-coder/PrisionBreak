@@ -12,17 +12,37 @@ public class AttackHitbox : MonoBehaviour
     [Tooltip("Tag obrigatoria do alvo para receber o dano.")]
     [SerializeField] private string enemyTag = "Enemy";
 
+    [Header("Impacto (Game Feel)")]
+    [Tooltip("Congelamento do jogo ao acertar (segundos).")]
+    [SerializeField] private float hitStopDuration = 0.05f;
+    [Tooltip("Velocidade extra do empurrao (alem da corrida do jogador) em quem sobrevive ao golpe.")]
+    [SerializeField] private float knockbackSpeed = 6f;
+
+    private PlayerController player;
+
+    private void Awake()
+    {
+        player = GetComponentInParent<PlayerController>();
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag(enemyTag)) return;
 
         Health enemyHealth = other.GetComponent<Health>();
-        if (enemyHealth != null)
+        if (enemyHealth != null && !enemyHealth.IsDying)
         {
             int finalDamage = (UpgradeManager.Instance != null) ? UpgradeManager.Instance.CurrentDamage : fallbackDamage;
 
+            float runSpeed = (player != null) ? player.CurrentMoveSpeed : 0f;
+
             // Passa o dano informando que a origem e um Soco (DeathType.Punch)
-            enemyHealth.TakeDamage(finalDamage, DeathType.Punch);
+            enemyHealth.TakeDamage(finalDamage, DeathType.Punch, runSpeed);
+
+            // Quem sobreviveu e empurrado para frente, mais rapido que o jogador
+            if (!enemyHealth.IsDying) enemyHealth.Knockback(runSpeed + knockbackSpeed);
+
+            GameFeel.Instance.HitStop(hitStopDuration);
 
             // Dispara tremor na tela
             if (ScreenDamageFX.Instance != null)

@@ -14,6 +14,18 @@ public class Chunk : MonoBehaviour
     [Tooltip("Largura padrao caso o calculo automatico falhe ou esteja desativado.")]
     [SerializeField] private float manualWidth = 20f;
 
+    [Header("Dificuldade")]
+    [Tooltip("Peso de dificuldade usado no sorteio. Com -1, conta quantos obstaculos e inimigos o bloco tem.")]
+    [SerializeField] private int difficultyOverride = -1;
+
+    /// <summary>
+    /// Dificuldade do bloco: o valor definido no Inspector ou a quantidade de obstaculos.
+    /// </summary>
+    public int GetDifficulty()
+    {
+        return difficultyOverride >= 0 ? difficultyOverride : GetComponentsInChildren<Obstacle>(true).Length;
+    }
+
     /// <summary>
     /// Retorna as bordas horizontais locais em relacao ao centro (Pivot) do Chunk.
     /// </summary>

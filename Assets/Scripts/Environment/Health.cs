@@ -34,12 +34,34 @@ public class Health : MonoBehaviour
     [Tooltip("Deformação ao levar pisão/ground pound (X = estica horizontalmente, Y = esmaga).")]
     [SerializeField] private Vector3 stompSquashScale = new Vector3(1.8f, 0.3f, 1f);
 
+    [Header("Impacto (Game Feel)")]
+    [Tooltip("Velocidade com que o inimigo e lancado ao morrer com um soco (X e somado a corrida do jogador).")]
+    [SerializeField] private Vector2 launchBoost = new Vector2(8f, 9f);
+    [Tooltip("Duracao do voo apos a deformacao (segundos).")]
+    [SerializeField] private float launchDuration = 0.35f;
+    [Tooltip("Rotacao do corpo durante o voo (graus por segundo).")]
+    [SerializeField] private float launchSpin = -720f;
+    [Tooltip("Duracao do piscar branco quando o golpe nao mata.")]
+    [SerializeField] private float hitFlashDuration = 0.1f;
+    [Tooltip("Duracao do empurrao quando o golpe nao mata.")]
+    [SerializeField] private float knockbackDuration = 0.18f;
+    [Tooltip("Som ao ser atingido sem morrer (opcional).")]
+    [SerializeField] private AudioClip hitSFX;
+    [Tooltip("Som ao ser derrotado (opcional).")]
+    [SerializeField] private AudioClip deathSFX;
+
     private int currentHealth;
     private bool isDying = false;
+
+    public bool IsDying => isDying;
 
     // Cache de componentes originais
     private SpriteRenderer spriteRenderer;
     private Collider2D col2D;
+    private Rigidbody2D body;
+    private RunnerEnemy runner;
+    private Quaternion originalRotation;
+    private float attackerSpeed;
     private Vector3 originalScale;
     private Color originalColor;
     private Material originalMaterial;
@@ -50,6 +72,9 @@ public class Health : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         col2D = GetComponent<Collider2D>();
+        body = GetComponent<Rigidbody2D>();
+        runner = GetComponent<RunnerEnemy>();
+        originalRotation = transform.localRotation;
         originalScale = transform.localScale;
 
         if (spriteRenderer != null)
@@ -73,6 +98,12 @@ public class Health : MonoBehaviour
         currentHealth = maxHealth;
         isDying = false;
         transform.localScale = originalScale;
+        transform.localRotation = originalRotation;
+
+        if (body != null)
+        {
+            body.simulated = true;
+        }
 
         if (col2D != null)
         {
@@ -86,9 +117,11 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damageAmount, DeathType deathType = DeathType.Punch)
+    public void TakeDamage(int damageAmount, DeathType deathType = DeathType.Punch, float attackerRunSpeed = 0f)
     {
         if (isDying) return;
+
+        attackerSpeed = attackerRunSpeed;
 
         currentHealth -= damageAmount;
 
@@ -96,12 +129,53 @@ public class Health : MonoBehaviour
         {
             Die(deathType);
         }
+        else
+        {
+            PlaySound(hitSFX);
+            StopAllCoroutines();
+            StartCoroutine(HitFlashRoutine());
+        }
+    }
+
+    /// <summary>
+    /// Empurra o inimigo para frente quando o golpe nao o derrota.
+    /// </summary>
+    public void Knockback(float speed)
+    {
+        if (isDying || body == null) return;
+
+        if (runner != null) runner.ApplyKnockback(speed, knockbackDuration);
+        else body.linearVelocity = new Vector2(speed, body.linearVelocity.y);
+    }
+
+    private IEnumerator HitFlashRoutine()
+    {
+        SetWhite(true);
+        yield return new WaitForSeconds(hitFlashDuration);
+        SetWhite(false);
+    }
+
+    private void SetWhite(bool white)
+    {
+        if (spriteRenderer == null) return;
+
+        if (white && whiteFlashMaterial != null) spriteRenderer.material = whiteFlashMaterial;
+        else spriteRenderer.material = originalMaterial;
+
+        spriteRenderer.color = white ? Color.white : originalColor;
+    }
+
+    private static void PlaySound(AudioClip clip)
+    {
+        if (AudioManager.Instance != null && clip != null) AudioManager.Instance.PlaySFX(clip, Random.Range(0.93f, 1.07f));
     }
 
     public void Die(DeathType deathType = DeathType.Punch)
     {
         if (isDying) return;
         isDying = true;
+        StopAllCoroutines();
+        PlaySound(deathSFX);
 
         // 1. Desativa a colisão imediatamente
         if (col2D != null)
@@ -115,10 +189,16 @@ public class Health : MonoBehaviour
         // 3. Notifica o sistema de pontuação
         if (ScoreManager.Instance != null)
         {
-            ScoreManager.Instance.AddDefeatedEnemy(1);
+            ScoreManager.Instance.AddDefeatedEnemy(transform.position);
         }
 
-        // 4. Executa o efeito de Squash & Stretch
+        // 4. Derrotar inimigos faz o guarda perder terreno
+        if (PursuerGuard.Instance != null)
+        {
+            PursuerGuard.Instance.RegisterEnemyDefeated();
+        }
+
+        // 5. Executa o efeito de Squash & Stretch
         StartCoroutine(DeathFeedbackRoutine(deathType));
     }
 
@@ -132,14 +212,11 @@ public class Health : MonoBehaviour
 
     private IEnumerator DeathFeedbackRoutine(DeathType deathType)
     {
-        if (spriteRenderer != null)
-        {
-            if (whiteFlashMaterial != null)
-            {
-                spriteRenderer.material = whiteFlashMaterial;
-            }
-            spriteRenderer.color = Color.white;
-        }
+        SetWhite(true);
+
+        // Espera sair do callback de colisao para desligar a fisica do corpo
+        yield return null;
+        if (body != null) body.simulated = false;
 
         Vector3 targetScale;
         if (deathType == DeathType.Punch)
@@ -159,6 +236,8 @@ public class Health : MonoBehaviour
             );
         }
 
+        // Soco: ja sai voando durante a deformacao, para o jogador nao atravessar o corpo
+        Vector3 velocity = new Vector3(attackerSpeed + launchBoost.x, launchBoost.y, 0f);
         float elapsed = 0f;
         Vector3 initialScale = transform.localScale;
 
@@ -168,10 +247,18 @@ public class Health : MonoBehaviour
             float t = elapsed / deathDuration;
 
             transform.localScale = Vector3.Lerp(initialScale, targetScale, t);
+            if (deathType == DeathType.Punch) Fly(ref velocity);
             yield return null;
         }
 
+        // Soco: o corpo voa girando e some. Pisao: apenas fica esmagado
+        if (deathType == DeathType.Punch)
+        {
+            yield return LaunchRoutine(targetScale, velocity);
+        }
+
         transform.localScale = originalScale;
+        transform.localRotation = originalRotation;
         if (spriteRenderer != null)
         {
             spriteRenderer.material = originalMaterial;
@@ -179,5 +266,32 @@ public class Health : MonoBehaviour
         }
 
         gameObject.SetActive(false);
+    }
+
+    private void Fly(ref Vector3 velocity)
+    {
+        velocity.y -= 40f * Time.deltaTime;
+        transform.position += velocity * Time.deltaTime;
+    }
+
+    private IEnumerator LaunchRoutine(Vector3 fromScale, Vector3 velocity)
+    {
+        SetWhite(false);
+
+        float elapsed = 0f;
+
+        while (elapsed < launchDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / launchDuration);
+
+            Fly(ref velocity);
+            transform.Rotate(0f, 0f, launchSpin * Time.deltaTime);
+
+            // Volta da deformacao ao tamanho normal e encolhe no final
+            Vector3 scale = Vector3.Lerp(fromScale, originalScale, Mathf.Clamp01(t * 4f));
+            transform.localScale = scale * (1f - Mathf.InverseLerp(0.6f, 1f, t));
+            yield return null;
+        }
     }
 }

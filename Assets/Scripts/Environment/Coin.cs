@@ -13,6 +13,9 @@ public class Coin : MonoBehaviour
     [Tooltip("Efeito sonoro tocado ao coletar a moeda.")]
     [SerializeField] private AudioClip coinCollectSFX;
 
+    [Tooltip("Cor dos brilhos ao coletar.")]
+    [SerializeField] private Color sparkleColor = new Color(1f, 0.86f, 0.25f, 1f);
+
     [Header("Tag do Jogador")]
     [Tooltip("Tag atribuida ao jogador.")]
     [SerializeField] private string playerTag = "Player";
@@ -41,14 +44,16 @@ public class Coin : MonoBehaviour
         // 1. Notifica o gerenciador de pontuacao
         if (ScoreManager.Instance != null)
         {
-            ScoreManager.Instance.AddCoins(coinValue);
+            ScoreManager.Instance.CollectCoin(coinValue);
         }
 
         // 2. Dispara o efeito sonoro via AudioManager
         if (AudioManager.Instance != null && coinCollectSFX != null)
         {
-            AudioManager.Instance.PlaySFX(coinCollectSFX);
+            AudioManager.Instance.PlaySFX(coinCollectSFX, GameFeel.Instance.NextCoinPitch());
         }
+
+        GameFeel.Instance.Burst(transform.position, 6, 4f, sparkleColor, GetComponent<SpriteRenderer>());
 
         // 3. Desativa o objeto para reaproveitamento no pool
         gameObject.SetActive(false);

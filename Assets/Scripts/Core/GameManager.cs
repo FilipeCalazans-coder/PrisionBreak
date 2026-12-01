@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -47,6 +48,9 @@ public class GameManager : MonoBehaviour
     private bool isGameOver = false;
     private bool isPaused = false;
 
+    /// <summary>Quando verdadeiro, a proxima cena carregada inicia a partida direto, sem passar pelo menu inicial.</summary>
+    private static bool skipMenuOnNextLoad = false;
+
     public bool IsGameStarted => isGameStarted;
     public bool IsGameOver => isGameOver;
     public bool IsPaused => isPaused;
@@ -68,6 +72,21 @@ public class GameManager : MonoBehaviour
     {
         SetupStartMenu();
         SetupAudioSliders();
+        SetupShop();
+
+        if (skipMenuOnNextLoad)
+        {
+            skipMenuOnNextLoad = false;
+            if (startMenuPanel != null) startMenuPanel.SetActive(false);
+            StartCoroutine(StartGameNextFrame());
+        }
+    }
+
+    // Espera um frame para os demais scripts (spawner, score, upgrades) terminarem o Start antes de iniciar a partida.
+    private IEnumerator StartGameNextFrame()
+    {
+        yield return null;
+        StartGame();
     }
 
     private void SetupStartMenu()
@@ -84,6 +103,32 @@ public class GameManager : MonoBehaviour
         if (inGameHUD != null) inGameHUD.SetActive(false);
         if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
+    }
+
+    /// <summary>
+    /// Troca os dois botoes antigos da loja pela grade completa de upgrades.
+    /// </summary>
+    private void SetupShop()
+    {
+        if (UpgradeManager.Instance == null || healthUpgradeButtonText == null || damageUpgradeButtonText == null) return;
+
+        GameObject healthButton = healthUpgradeButtonText.transform.parent.gameObject;
+        GameObject damageButton = damageUpgradeButtonText.transform.parent.gameObject;
+        RectTransform window = healthButton.transform.parent as RectTransform;
+        if (window == null) return;
+
+        ShopUI.Create(window, healthButton, healthUpgradeButtonText,
+            FindMenuIcon("Moedas_Valor"), FindMenuIcon("Controles_Atacar"), UpdateStartMenuUI);
+
+        healthButton.SetActive(false);
+        damageButton.SetActive(false);
+    }
+
+    private Sprite FindMenuIcon(string boxName)
+    {
+        Transform icon = startMenuPanel != null ? startMenuPanel.transform.Find(boxName + "/Icon") : null;
+        Image image = icon != null ? icon.GetComponent<Image>() : null;
+        return image != null ? image.sprite : null;
     }
 
     /// <summary>
@@ -275,11 +320,40 @@ public class GameManager : MonoBehaviour
         if (finalEnemiesText != null) finalEnemiesText.text = $"{ScoreManager.Instance.DefeatedEnemies}";
     }
 
+    /// <summary>
+    /// Reinicia a partida direto, sem voltar ao menu inicial.
+    /// </summary>
     public void RestartGame()
     {
+        SaveRunIfInProgress();
+        skipMenuOnNextLoad = true;
+        ReloadScene();
+    }
+
+    /// <summary>
+    /// Volta ao menu inicial.
+    /// </summary>
+    public void GoToMenu()
+    {
+        SaveRunIfInProgress();
+        skipMenuOnNextLoad = false;
+        ReloadScene();
+    }
+
+    // Se a corrida ainda esta em andamento (ex.: saiu pela pausa), guarda moedas e recorde.
+    // No Game Over os dados ja foram salvos, entao nao salva de novo para nao duplicar moedas.
+    private void SaveRunIfInProgress()
+    {
+        if (isGameStarted && !isGameOver && ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.SaveSessionData();
+        }
+    }
+
+    private void ReloadScene()
+    {
         Time.timeScale = 1f;
-        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currentSceneIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     #endregion
