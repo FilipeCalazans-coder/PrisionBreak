@@ -98,6 +98,8 @@ public class PursuerGuard : MonoBehaviour
     private float lastPlayerPositionX;
     private float stuckTimer = 0f;
     private bool isPlayerStuckOnWall = false;
+    private float frameDeltaX;
+    private bool isFrozen;
     private PlayerController playerController;
 
     private bool isCatching = false;
@@ -224,6 +226,7 @@ public class PursuerGuard : MonoBehaviour
     {
         // Calcula a velocidade horizontal real do jogador em relacao ao ultimo frame
         float deltaX = playerTransform.position.x - lastPlayerPositionX;
+        frameDeltaX = deltaX;
         float horizontalSpeed = deltaX / Mathf.Max(0.0001f, Time.deltaTime);
         lastPlayerPositionX = playerTransform.position.x;
 
@@ -241,9 +244,9 @@ public class PursuerGuard : MonoBehaviour
                 isPlayerStuckOnWall = true;
 
                 // Se o guarda ainda nao estava em perseguicao, ele so entra em acao na ultima vida
-                // (e nao reconhece o jogador disfarcado)
-                bool disguised = PowerUpManager.Instance != null && PowerUpManager.Instance.IsDisguised;
-                if (!isPursuing && !disguised && stuckTimer >= stuckSummonTime && PlayerIsOnLastLife())
+                // (e nao reconhece o jogador disfarcado, nem reage com o tempo parado)
+                bool unaware = PowerUpManager.Instance != null && (PowerUpManager.Instance.IsDisguised || PowerUpManager.Instance.IsTimeStopped);
+                if (!isPursuing && !unaware && stuckTimer >= stuckSummonTime && PlayerIsOnLastLife())
                 {
                     BeginPursuit(followDistanceX);
                 }
@@ -262,6 +265,8 @@ public class PursuerGuard : MonoBehaviour
     /// </summary>
     private void UpdateDistanceAndApproach()
     {
+        if (UpdateFrozen()) return;
+
         if (isPursuing)
         {
             if (isPlayerStuckOnWall)
@@ -292,6 +297,27 @@ public class PursuerGuard : MonoBehaviour
                 if (spriteRenderer != null && spriteRenderer.enabled) spriteRenderer.enabled = false;
             }
         }
+    }
+
+    /// <summary>
+    /// Tempo parado: o guarda fica imovel no mundo e o jogador se afasta dele.
+    /// </summary>
+    private bool UpdateFrozen()
+    {
+        bool frozen = PowerUpManager.TimeIsStopped;
+        if (frozen != isFrozen)
+        {
+            isFrozen = frozen;
+            if (animator != null) animator.speed = frozen ? 0f : 1f;
+        }
+
+        if (!frozen || !rb.simulated) return false;
+
+        currentDistanceX = Mathf.Max(0f, currentDistanceX + frameDeltaX);
+        targetDistanceX = Mathf.Max(targetDistanceX, currentDistanceX);
+
+        if (currentDistanceX >= GetHideDistance()) StopPursuit();
+        return true;
     }
 
     /// <summary>
@@ -363,7 +389,7 @@ public class PursuerGuard : MonoBehaviour
     private void CheckCatchCondition()
     {
         // So da o bote se o jogador estiver travado; correndo, o guarda apenas o segue
-        if (!isPursuing || !isPlayerStuckOnWall) return;
+        if (!isPursuing || !isPlayerStuckOnWall || isFrozen) return;
 
         float distanceToPlayer = Vector2.Distance(transform.position, playerTransform.position);
 
@@ -529,6 +555,7 @@ public class PursuerGuard : MonoBehaviour
     /// </summary>
     public void StopPursuit()
     {
+        if (isPursuing) MissionManager.Report(MissionType.Escapes);
         isPursuing = false;
     }
 
@@ -565,6 +592,34 @@ public class PursuerGuard : MonoBehaviour
         }
 
         StartCoroutine(CatchRoutine());
+    }
+
+    /// <summary>
+    /// O jogador reviveu: o guarda some de cena e volta a esperar um erro.
+    /// </summary>
+    public void ResetAfterRevive()
+    {
+        CancelInvoke();
+        if (isCatching && spriteRenderer != null) spriteRenderer.sortingOrder -= 1;
+
+        isCatching = false;
+        isPursuing = false;
+        isPlayerStuckOnWall = false;
+        stuckTimer = 0f;
+        cleanTimer = 0f;
+        rb.simulated = false;
+        if (spriteRenderer != null) spriteRenderer.enabled = false;
+
+        if (animator != null)
+        {
+            animator.speed = 1f;
+            animator.Rebind();
+        }
+
+        currentDistanceX = targetDistanceX = GetHideDistance();
+        playerTrailHistory.Clear();
+        playerTrailHistory.Add(playerTransform.position);
+        lastPlayerPositionX = playerTransform.position.x;
     }
 
     private IEnumerator CatchRoutine()

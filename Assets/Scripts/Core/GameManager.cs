@@ -50,13 +50,16 @@ public class GameManager : MonoBehaviour
     private bool isGameStarted = false;
     private bool isGameOver = false;
     private bool isPaused = false;
+    private bool isReviving = false;
+    private RevivePrompt revivePrompt;
 
     /// <summary>Quando verdadeiro, a proxima cena carregada inicia a partida direto, sem passar pelo menu inicial.</summary>
     private static bool skipMenuOnNextLoad = false;
 
     public bool IsGameStarted => isGameStarted;
     public bool IsGameOver => isGameOver;
-    public bool IsPaused => isPaused;
+    /// <summary>Pausado ou decidindo se revive.</summary>
+    public bool IsPaused => isPaused || isReviving;
 
     private void Awake()
     {
@@ -77,7 +80,10 @@ public class GameManager : MonoBehaviour
         SetupAudioSliders();
         // Antes da loja: os cartoes dela tem sons proprios (compra e recusa)
         UISounds.Setup(uiSounds);
+        ItemArt.Coin = FindMenuIcon("Moedas_Valor");
         SetupShop();
+        revivePrompt = RevivePrompt.Create(pauseMenuPanel); // antes das missoes, que acrescentam a lista a pausa
+        SetupMissions();
 
         if (skipMenuOnNextLoad)
         {
@@ -127,6 +133,18 @@ public class GameManager : MonoBehaviour
 
         healthButton.SetActive(false);
         damageButton.SetActive(false);
+    }
+
+    private void SetupMissions()
+    {
+        MissionsUI.CreateMenu(startMenuPanel, FindMenuIcon("Moedas_Valor"));
+
+        // A pausa e o Game Over usam a mesma caixa do menu
+        Transform box = startMenuPanel != null ? startMenuPanel.transform.Find("Controles_Pular") : null;
+        if (box == null || startMenuTotalCoinsText == null) return;
+
+        MissionsUI.CreatePause(pauseMenuPanel, box.gameObject, startMenuTotalCoinsText);
+        MissionsUI.CreateGameOver(gameOverPanel, box.gameObject, startMenuTotalCoinsText);
     }
 
     private Sprite FindMenuIcon(string boxName)
@@ -196,7 +214,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void PauseGame()
     {
-        if (!isGameStarted || isGameOver || isPaused) return;
+        if (!isGameStarted || isGameOver || IsPaused) return;
 
         isPaused = true;
         Time.timeScale = 0f;
@@ -296,8 +314,66 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        if (isGameOver) return;
+        if (isGameOver || isReviving) return;
 
+        // Com o item Reviver, o jogador decide antes do fim
+        if (revivePrompt != null && ItemManager.Instance != null && ItemManager.Instance.CanUse(ItemType.Revive))
+        {
+            OfferRevive();
+            return;
+        }
+
+        FinishRun();
+    }
+
+    private void OfferRevive()
+    {
+        isReviving = true;
+        Time.timeScale = 0f;
+
+        PlayerController player = GetPlayer();
+        if (player != null) player.BeginCaptured();
+
+        revivePrompt.Open(ItemManager.Instance.GetStock(ItemType.Revive), ItemManager.Instance.Settings.revivePromptTime, AcceptRevive, () =>
+        {
+            isReviving = false;
+            FinishRun();
+        });
+    }
+
+    private void AcceptRevive()
+    {
+        isReviving = false;
+        Time.timeScale = 1f;
+
+        PlayerController player = GetPlayer();
+        if (player == null || !ItemManager.Instance.Use(ItemType.Revive))
+        {
+            FinishRun();
+            return;
+        }
+
+        ItemSettings settings = ItemManager.Instance.Settings;
+
+        // A tela pode ter passado a frente do jogador: volta a partir dela
+        float fromX = player.transform.position.x + 1f;
+        if (CameraFollowTarget.Instance != null) fromX = Mathf.Max(fromX, CameraFollowTarget.Instance.transform.position.x + 0.5f);
+
+        player.Revive(settings.reviveHealth, settings.reviveInvulnerability, fromX);
+        if (PursuerGuard.Instance != null) PursuerGuard.Instance.ResetAfterRevive();
+
+        SmokePuff.SpawnCloud(player.transform.position, player.GetComponent<SpriteRenderer>(), 16);
+        if (ScoreManager.Instance != null) ScoreManager.Instance.ShowBanner("DE VOLTA À FUGA!", new Color(0.45f, 0.95f, 0.5f), settings.reviveSFX);
+    }
+
+    private PlayerController GetPlayer()
+    {
+        if (playerController == null) playerController = FindFirstObjectByType<PlayerController>();
+        return playerController;
+    }
+
+    private void FinishRun()
+    {
         isGameOver = true;
         isPaused = false;
 

@@ -41,11 +41,27 @@ public class ShopUI : MonoBehaviour
     private Material fontMaterial;
     private Sprite coinSprite;
     private TextMeshProUGUI balance;
-    private TextMeshProUGUI title;
-    private TextMeshProUGUI tabLabel;
+    private class ItemCard
+    {
+        public ItemType type;
+        public RectTransform root;
+        public Image icon;
+        public TextMeshProUGUI stock;
+        public TextMeshProUGUI price;
+        public GameObject coinIcon;
+        public Coroutine shake;
+    }
+
+    private static readonly Color TabOff = new Color(0.62f, 0.62f, 0.66f);
+
+    private readonly List<ItemCard> itemCards = new List<ItemCard>();
+    private readonly List<RectTransform> pages = new List<RectTransform>();
+    private readonly List<Image> tabs = new List<Image>();
+    private TextMeshProUGUI arsenalTabLabel;
     private RectTransform upgradesPage;
     private RectTransform arsenalPage;
-    private bool showingArsenal;
+    private CosmeticsPage cosmeticsPage;
+    private int currentPage;
     private System.Action onPurchase;
 
     /// <param name="window">Janela da loja.</param>
@@ -90,6 +106,7 @@ public class ShopUI : MonoBehaviour
 
         upgradesPage = CreatePage("Pagina_Upgrades", window);
         arsenalPage = CreatePage("Pagina_Arsenal", window);
+        RectTransform arsenalList = CreateScroll(arsenalPage, 6);
 
         AddCard(upgradesPage, buttonTemplate, 0, UpgradeType.Health, "VIDA", heart, Color.white);
         AddCard(upgradesPage, buttonTemplate, 1, UpgradeType.Damage, "DANO", attackIcon, TextColor); // o icone e branco e sumiria no botao claro
@@ -98,16 +115,36 @@ public class ShopUI : MonoBehaviour
         AddCard(upgradesPage, buttonTemplate, 4, UpgradeType.Fury, "FÚRIA", PowerUpArt.GetIcon(PowerUpType.Fury, powers), Color.white);
         AddCard(upgradesPage, buttonTemplate, 5, UpgradeType.Combo, "COMBO", null, Color.white);
 
-        AddCard(arsenalPage, buttonTemplate, 0, UpgradeType.Disguise, "DISFARCE", PowerUpArt.GetIcon(PowerUpType.Disguise, powers), Color.white,
+        AddCard(arsenalList, buttonTemplate, 0, UpgradeType.Disguise, "DISFARCE", PowerUpArt.GetIcon(PowerUpType.Disguise, powers), Color.white,
             "Engane todos e despiste o guarda. Atacar revela!");
-        AddCard(arsenalPage, buttonTemplate, 1, UpgradeType.IronBall, "BOLA DE FERRO", PowerUpArt.GetIcon(PowerUpType.IronBall, powers), Color.white,
+        AddCard(arsenalList, buttonTemplate, 2, UpgradeType.IronBall, "BOLA DE FERRO", PowerUpArt.GetIcon(PowerUpType.IronBall, powers), Color.white,
             "Destrói tudo. Cada pouso solta onda de choque");
-        AddCard(arsenalPage, buttonTemplate, 2, UpgradeType.Cart, "CARRINHO DA LAVANDERIA", PowerUpArt.GetIcon(PowerUpType.Cart, powers), Color.white,
+        AddCard(arsenalList, buttonTemplate, 4, UpgradeType.Cart, "CARRINHO DA LAVANDERIA", PowerUpArt.GetIcon(PowerUpType.Cart, powers), Color.white,
             "Mais veloz, atropela inimigos e aguenta uma batida");
+        AddCard(arsenalList, buttonTemplate, 1, UpgradeType.Smoke, "FUMAÇA", PowerUpArt.GetIcon(PowerUpType.Smoke, powers), Color.white,
+            "Guarde e use no botão: o guarda perde você de vista");
+        AddCard(arsenalList, buttonTemplate, 3, UpgradeType.Clock, "RELÓGIO PARADO", PowerUpArt.GetIcon(PowerUpType.Clock, powers), Color.white,
+            "Inimigos, guarda e combo param. Você não!");
+        AddCard(arsenalList, buttonTemplate, 5, UpgradeType.Riot, "MOTIM", PowerUpArt.GetIcon(PowerUpType.Riot, powers), Color.white,
+            "Detentos abrem caminho e tomam golpes por você");
 
-        title = window.Find("Titulo") != null ? window.Find("Titulo").GetComponentInChildren<TextMeshProUGUI>(true) : null;
-        AddTabButton(window, buttonTemplate);
-        ShowPage(false);
+        RectTransform itemsPage = CreatePage("Pagina_Itens", window);
+        RectTransform itemsList = CreateScroll(itemsPage, 4);
+        AddItemCard(itemsList, buttonTemplate, 0, ItemType.ShieldStart);
+        AddItemCard(itemsList, buttonTemplate, 1, ItemType.FuryStart);
+        AddItemCard(itemsList, buttonTemplate, 2, ItemType.DoubleCoins);
+        AddItemCard(itemsList, buttonTemplate, 3, ItemType.Revive);
+
+        RectTransform looksPage = CreatePage("Pagina_Visuais", window);
+        cosmeticsPage = CosmeticsPage.Create(this, looksPage, buttonTemplate, coinSprite, () =>
+        {
+            onPurchase?.Invoke();
+            Refresh();
+        });
+
+        pages.AddRange(new[] { upgradesPage, arsenalPage, itemsPage, looksPage });
+        AddTabs(window.Find("Titulo") as RectTransform);
+        ShowPage(0);
 
         // Saldo, ao lado do botao Voltar
         if (coinSprite != null)
@@ -128,7 +165,36 @@ public class ShopUI : MonoBehaviour
         return page;
     }
 
-    private static Button CloneButton(GameObject template, RectTransform parent, string buttonName, UnityEngine.Events.UnityAction onClick)
+    // Lista rolavel (arrastando ou com a roda do mouse). Um pedaco do proximo cartao aparece para indicar que ha mais
+    internal static RectTransform CreateScroll(RectTransform page, int rows)
+    {
+        RectTransform viewport = CreateRect("Lista", page, Vector2.zero, Vector2.zero, Vector2.zero);
+        viewport.anchorMax = Vector2.one;
+        viewport.offsetMin = new Vector2(40f, 168f);
+        viewport.offsetMax = new Vector2(-40f, -62f);
+        viewport.gameObject.AddComponent<RectMask2D>();
+
+        // Superficie invisivel para arrastar tambem entre os cartoes
+        Image surface = viewport.gameObject.AddComponent<Image>();
+        surface.color = Color.clear;
+
+        RectTransform content = CreateRect("Conteudo", viewport, Vector2.zero, Vector2.zero, Vector2.zero);
+        content.anchorMin = new Vector2(0f, 1f);
+        content.anchorMax = Vector2.one;
+        content.pivot = new Vector2(0.5f, 1f);
+        content.sizeDelta = new Vector2(0f, rows * (CardSize.y + CardGap) + 16f);
+        content.anchoredPosition = Vector2.zero;
+
+        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewport;
+        scroll.content = content;
+        scroll.horizontal = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 40f;
+        return content;
+    }
+
+    internal static Button CloneButton(GameObject template, RectTransform parent, string buttonName, UnityEngine.Events.UnityAction onClick)
     {
         GameObject go = Instantiate(template, parent);
         go.name = buttonName;
@@ -143,36 +209,125 @@ public class ShopUI : MonoBehaviour
         return button;
     }
 
-    // Troca entre as duas paginas, ao lado do botao Voltar
-    private void AddTabButton(RectTransform window, GameObject template)
+    // O titulo da janela vira tres abas
+    private void AddTabs(RectTransform title)
     {
-        Button button = CloneButton(template, window, "Btn_Arsenal", () =>
+        if (title == null) return;
+
+        string[] names = { "UPGRADES", "ARSENAL", "ITENS", "VISUAIS" };
+        for (int i = 0; i < names.Length; i++)
         {
-            UISounds.PlayClick();
-            ShowPage(!showingArsenal);
-        });
+            int page = i;
+            RectTransform tab = (RectTransform)Instantiate(title.gameObject, title.parent).transform;
+            tab.name = "Aba_" + names[i];
+            tab.sizeDelta = new Vector2(346f, 92f);
+            tab.anchoredPosition = new Vector2((i - 1.5f) * 358f, 0f);
 
-        RectTransform rect = (RectTransform)button.transform;
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
-        rect.sizeDelta = new Vector2(440f, 110f);
-        rect.anchoredPosition = new Vector2(-50f, 40f);
+            TextMeshProUGUI label = tab.GetComponentInChildren<TextMeshProUGUI>(true);
+            label.text = names[i];
+            label.fontSizeMax = 28f;
+            label.rectTransform.offsetMin = new Vector2(16f, 0f);
+            label.rectTransform.offsetMax = new Vector2(-16f, 0f);
+            if (i == 1) arsenalTabLabel = label;
 
-        tabLabel = AddText("Texto", rect, new Vector2(0.5f, 0.5f), new Vector2(400f, 70f), new Vector2(0f, 4f), 24f, TextAlignmentOptions.Center);
+            Image image = tab.GetComponent<Image>();
+            image.raycastTarget = true;
+            tabs.Add(image);
+
+            Button button = tab.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.onClick.AddListener(() =>
+            {
+                UISounds.PlayClick();
+                ShowPage(page);
+            });
+        }
+
+        title.gameObject.SetActive(false);
     }
 
-    private void ShowPage(bool arsenal)
+    private void ShowPage(int page)
     {
-        showingArsenal = arsenal;
-        upgradesPage.gameObject.SetActive(!arsenal);
-        arsenalPage.gameObject.SetActive(arsenal);
-        if (title != null) title.text = arsenal ? "ARSENAL" : "LOJA";
+        currentPage = page;
+        for (int i = 0; i < pages.Count; i++) pages[i].gameObject.SetActive(i == page);
+        for (int i = 0; i < tabs.Count; i++) tabs[i].color = i == page ? Color.white : TabOff;
         RefreshTab();
+    }
+
+    private void AddItemCard(RectTransform page, GameObject template, int row, ItemType type)
+    {
+        Button button = CloneButton(template, page, "Item_" + type, () => BuyItem(type));
+        ItemCard card = new ItemCard { type = type, root = (RectTransform)button.transform };
+        card.root.anchorMin = card.root.anchorMax = new Vector2(0.5f, 1f);
+        card.root.pivot = new Vector2(0.5f, 0.5f);
+        card.root.sizeDelta = WideCardSize;
+        card.root.anchoredPosition = new Vector2(0f, -8f - CardSize.y * 0.5f - row * (CardSize.y + CardGap));
+
+        Vector2 left = new Vector2(0f, 0.5f);
+        Vector2 right = new Vector2(1f, 0.5f);
+        float textWidth = WideCardSize.x - 136f - PriceWidth - 70f;
+
+        card.icon = AddImage(CreateRect("Icone", card.root, left, new Vector2(84f, 84f), new Vector2(32f, 0f)), ItemArt.GetIcon(type), Color.white);
+        AddText("Nome", card.root, left, new Vector2(textWidth, 44f), new Vector2(136f, 42f), 30f, TextAlignmentOptions.Left).text = ItemArt.GetName(type);
+
+        TextMeshProUGUI description = AddText("Efeito", card.root, left, new Vector2(textWidth, 36f), new Vector2(136f, 0f), 20f, TextAlignmentOptions.Left);
+        description.text = ItemArt.GetDescription(type);
+        description.color = DimColor;
+
+        card.stock = AddText("Estoque", card.root, left, new Vector2(500f, 30f), new Vector2(136f, -40f), 20f, TextAlignmentOptions.Left);
+        card.price = AddText("Preco", card.root, right, new Vector2(PriceWidth - 50f, 50f), new Vector2(-28f, 4f), 32f, TextAlignmentOptions.Right);
+        if (coinSprite != null)
+        {
+            RectTransform coin = CreateRect("Moeda", card.root, right, new Vector2(36f, 46f), new Vector2(-28f - (PriceWidth - 50f) - 8f, 4f));
+            AddImage(coin, coinSprite, Color.white);
+            card.coinIcon = coin.gameObject;
+        }
+
+        itemCards.Add(card);
+    }
+
+    private void BuyItem(ItemType type)
+    {
+        ItemCard card = itemCards.Find(c => c.type == type);
+        if (ItemManager.Instance == null || ItemManager.Instance.IsFull(type)) return;
+
+        if (ItemManager.Instance.TryBuy(type))
+        {
+            GameFeel.Instance.Pulse(card.icon.transform, 0.3f, 0.25f);
+            GameFeel.Instance.Pulse(balance.transform, 0.25f, 0.25f);
+            onPurchase?.Invoke();
+            Refresh();
+        }
+        else
+        {
+            UISounds.PlayDenied();
+            if (card.shake != null) StopCoroutine(card.shake);
+            card.shake = StartCoroutine(DeniedRoutine(card.price.rectTransform));
+        }
+    }
+
+    private void RefreshItems(int coins)
+    {
+        if (ItemManager.Instance == null) return;
+
+        foreach (ItemCard card in itemCards)
+        {
+            bool full = ItemManager.Instance.IsFull(card.type);
+            int stock = ItemManager.Instance.GetStock(card.type);
+            int cost = ItemManager.Instance.GetCost(card.type);
+
+            card.stock.text = $"Você tem: {stock}";
+            card.stock.color = stock > 0 ? MaxColor : DimColor;
+            card.price.text = full ? "MÁX" : cost.ToString();
+            card.price.color = full ? MaxColor : coins >= cost ? TextColor : DeniedColor;
+            if (card.coinIcon != null) card.coinIcon.SetActive(!full);
+        }
     }
 
     // Avisa quando ja da para desbloquear algo do Arsenal
     private void RefreshTab()
     {
-        if (tabLabel == null || UpgradeManager.Instance == null || ScoreManager.Instance == null) return;
+        if (arsenalTabLabel == null || UpgradeManager.Instance == null || ScoreManager.Instance == null) return;
 
         bool available = false;
         foreach (Card card in cards)
@@ -180,8 +335,9 @@ public class ShopUI : MonoBehaviour
             if (!UpgradeManager.Instance.IsUnlocked(card.type) && UpgradeManager.Instance.GetCost(card.type) <= ScoreManager.Instance.TotalSavedCoins) available = true;
         }
 
-        tabLabel.text = showingArsenal ? "UPGRADES" : available ? "ARSENAL !" : "ARSENAL";
-        tabLabel.color = !showingArsenal && available ? MaxColor : TextColor;
+        bool alert = available && currentPage != 1;
+        arsenalTabLabel.text = alert ? "ARSENAL !" : "ARSENAL";
+        arsenalTabLabel.color = alert ? MaxColor : TextColor;
     }
 
     private void AddCard(RectTransform page, GameObject template, int index, UpgradeType type, string title, Sprite iconSprite, Color iconColor,
@@ -200,7 +356,7 @@ public class ShopUI : MonoBehaviour
         card.root.sizeDelta = size;
         card.root.anchoredPosition = new Vector2(
             wide ? 0f : (column == 0 ? -0.5f : 0.5f) * (CardSize.x + CardGap),
-            -70f - CardSize.y * 0.5f - row * (CardSize.y + CardGap));
+            (wide ? -8f : -70f) - CardSize.y * 0.5f - row * (CardSize.y + CardGap));
 
         Vector2 left = new Vector2(0f, 0.5f);
         if (iconSprite != null)
@@ -263,7 +419,7 @@ public class ShopUI : MonoBehaviour
         {
             UISounds.PlayDenied();
             if (card.shake != null) StopCoroutine(card.shake);
-            card.shake = StartCoroutine(DeniedRoutine(card));
+            card.shake = StartCoroutine(DeniedRoutine(card.price.rectTransform));
         }
     }
 
@@ -271,11 +427,9 @@ public class ShopUI : MonoBehaviour
     {
         if (card.icon != null) GameFeel.Instance.Pulse(card.icon.transform, 0.5f, 0.45f);
 
-        switch (card.type)
+        foreach (PowerUpType power in System.Enum.GetValues(typeof(PowerUpType)))
         {
-            case UpgradeType.Disguise: PowerUpSpawner.Feature(PowerUpType.Disguise); break;
-            case UpgradeType.IronBall: PowerUpSpawner.Feature(PowerUpType.IronBall); break;
-            case UpgradeType.Cart: PowerUpSpawner.Feature(PowerUpType.Cart); break;
+            if (PowerUpManager.GetUpgrade(power) == card.type) PowerUpSpawner.Feature(power);
         }
     }
 
@@ -297,7 +451,7 @@ public class ShopUI : MonoBehaviour
 
             string current = Describe(card.type, level);
             // "1 > 2 golpes" em vez de repetir a unidade
-            string from = card.type == UpgradeType.Shield ? level.ToString() : current;
+            string from = card.type == UpgradeType.Shield || card.type == UpgradeType.Smoke ? level.ToString() : current;
             string change = maxed ? current : $"{from} > {Describe(card.type, level + 1)}";
 
             if (card.stats != null)
@@ -316,6 +470,8 @@ public class ShopUI : MonoBehaviour
             card.price.color = maxed ? MaxColor : coins >= cost ? TextColor : DeniedColor;
         }
 
+        RefreshItems(coins);
+        if (cosmeticsPage != null) cosmeticsPage.Refresh();
         RefreshTab();
     }
 
@@ -330,7 +486,11 @@ public class ShopUI : MonoBehaviour
             case UpgradeType.Disguise:
             case UpgradeType.IronBall:
             case UpgradeType.Cart:
+            case UpgradeType.Clock:
+            case UpgradeType.Riot:
                 return $"{value:0.##}s";
+            case UpgradeType.Smoke:
+                return $"{value:0} carga{(value > 1f ? "s" : "")}";
             case UpgradeType.Shield:
                 return $"{value:0} golpe{(value > 1f ? "s" : "")}";
             default:
@@ -338,9 +498,8 @@ public class ShopUI : MonoBehaviour
         }
     }
 
-    private IEnumerator DeniedRoutine(Card card)
+    private IEnumerator DeniedRoutine(RectTransform rect)
     {
-        RectTransform rect = card.price.rectTransform;
         Vector2 home = new Vector2(-28f, 4f);
         float t = 0f;
         while (t < 1f)
@@ -355,7 +514,7 @@ public class ShopUI : MonoBehaviour
 
     #region CRIACAO DE ELEMENTOS
 
-    private static RectTransform CreateRect(string rectName, RectTransform parent, Vector2 anchor, Vector2 size, Vector2 position)
+    internal static RectTransform CreateRect(string rectName, RectTransform parent, Vector2 anchor, Vector2 size, Vector2 position)
     {
         GameObject go = new GameObject(rectName, typeof(RectTransform));
         RectTransform rect = (RectTransform)go.transform;
@@ -367,7 +526,7 @@ public class ShopUI : MonoBehaviour
         return rect;
     }
 
-    private static Image AddImage(RectTransform rect, Sprite sprite, Color color)
+    internal static Image AddImage(RectTransform rect, Sprite sprite, Color color)
     {
         Image image = rect.gameObject.AddComponent<Image>();
         image.sprite = sprite;
@@ -377,7 +536,7 @@ public class ShopUI : MonoBehaviour
         return image;
     }
 
-    private TextMeshProUGUI AddText(string textName, RectTransform parent, Vector2 anchor, Vector2 size, Vector2 position,
+    internal TextMeshProUGUI AddText(string textName, RectTransform parent, Vector2 anchor, Vector2 size, Vector2 position,
         float fontSize, TextAlignmentOptions alignment)
     {
         RectTransform rect = CreateRect(textName, parent, anchor, size, position);

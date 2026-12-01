@@ -106,6 +106,54 @@ public static class PowerUpArt
         "...KKK..KKK."
     };
 
+    private static readonly string[] SmokePixels =
+    {
+        "............",
+        "....KKKK....",
+        "...KWWWWKK..",
+        "..KWWWWLWWK.",
+        ".KKWWLWWWWK.",
+        "KWWWWWWWLWWK",
+        "KWLWWWWWWWWK",
+        "KLWWWLLWWWLK",
+        ".KLLWWWWLLK.",
+        "..KKLLLLKK..",
+        "....KKKK....",
+        "............"
+    };
+
+    private static readonly string[] ClockPixels =
+    {
+        "...KKKKKK...",
+        ".KKYYYYYYKK.",
+        ".KYWWKKWWYK.",
+        "KYWWWKWWWWYK",
+        "KYWWWKWWWWYK",
+        "KYKWWKWWWKYK",
+        "KYKWWKKKWKYK",
+        "KYWWWWWWWWYK",
+        "KYWWWWWWWWYK",
+        ".KYWWKKWWYK.",
+        ".KKYYYYYYKK.",
+        "...KKKKKK..."
+    };
+
+    private static readonly string[] RiotPixels =
+    {
+        "............",
+        "..KKKK......",
+        ".KKRRKK.KKK.",
+        ".KRRRRKKRRK.",
+        ".KRRRRRRRRK.",
+        ".KRRRRRRRRK.",
+        ".KRRRRRRRRK.",
+        ".KKRRRRRRK..",
+        "..KKRRRRK...",
+        "...KWWWWK...",
+        "...KWWWWK...",
+        "...KKKKKK..."
+    };
+
     // Desenhos vistos em jogo (16 pixels por unidade, como os sprites do projeto)
     private static readonly string[] CapWorldPixels =
     {
@@ -198,6 +246,9 @@ public static class PowerUpArt
                 case PowerUpType.Disguise: custom = settings.disguiseSprite; break;
                 case PowerUpType.IronBall: custom = settings.ironBallSprite; break;
                 case PowerUpType.Cart: custom = settings.cartSprite; break;
+                case PowerUpType.Smoke: custom = settings.smokeSprite; break;
+                case PowerUpType.Clock: custom = settings.clockSprite; break;
+                case PowerUpType.Riot: custom = settings.riotSprite; break;
             }
         }
 
@@ -221,6 +272,9 @@ public static class PowerUpArt
             case PowerUpType.Disguise: return DisguisePixels;
             case PowerUpType.IronBall: return IronBallPixels;
             case PowerUpType.Cart: return CartPixels;
+            case PowerUpType.Smoke: return SmokePixels;
+            case PowerUpType.Clock: return ClockPixels;
+            case PowerUpType.Riot: return RiotPixels;
             default: return FuryPixels;
         }
     }
@@ -234,6 +288,9 @@ public static class PowerUpArt
             case PowerUpType.Disguise: return new Color(0.45f, 0.58f, 1f);
             case PowerUpType.IronBall: return new Color(0.7f, 0.72f, 0.8f);
             case PowerUpType.Cart: return new Color(0.85f, 0.95f, 1f);
+            case PowerUpType.Smoke: return new Color(0.8f, 0.82f, 0.88f);
+            case PowerUpType.Clock: return new Color(0.4f, 0.75f, 1f);
+            case PowerUpType.Riot: return new Color(1f, 0.4f, 0.35f);
             default: return new Color(1f, 0.8f, 0.25f);
         }
     }
@@ -247,6 +304,9 @@ public static class PowerUpArt
             case PowerUpType.Disguise: return "DISFARCE!";
             case PowerUpType.IronBall: return "BOLA DE FERRO!";
             case PowerUpType.Cart: return "CARRINHO!";
+            case PowerUpType.Smoke: return "FUMAÇA!";
+            case PowerUpType.Clock: return "TEMPO PARADO!";
+            case PowerUpType.Riot: return "MOTIM!";
             default: return "FÚRIA!";
         }
     }

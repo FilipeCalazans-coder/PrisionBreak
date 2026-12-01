@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -13,6 +14,50 @@ public class Obstacle : MonoBehaviour
     [Header("Dano Causado ao Jogador")]
     [Tooltip("Dano aplicado ao jogador caso colida sem usar Ground Pound.")]
     [SerializeField] private int damageToPlayer = 1;
+
+    // Tempo parado: obstaculos ativos ficam congelados e azulados
+    private static readonly List<Obstacle> active = new List<Obstacle>();
+    private static readonly Color FrozenTint = new Color(0.55f, 0.75f, 1f);
+
+    private bool isFrozen;
+    private Animator frozenAnimator;
+    private float originalAnimatorSpeed;
+    private SpriteRenderer frozenSprite;
+    private Color originalColor;
+
+    public static void SetAllFrozen(bool frozen)
+    {
+        foreach (Obstacle obstacle in active) obstacle.SetFrozen(frozen);
+    }
+
+    private void OnEnable()
+    {
+        active.Add(this);
+        if (PowerUpManager.TimeIsStopped) SetFrozen(true);
+    }
+
+    private void OnDisable()
+    {
+        SetFrozen(false);
+        active.Remove(this);
+    }
+
+    private void SetFrozen(bool frozen)
+    {
+        if (isFrozen == frozen) return;
+        isFrozen = frozen;
+
+        if (frozen)
+        {
+            frozenAnimator = GetComponent<Animator>();
+            frozenSprite = GetComponent<SpriteRenderer>();
+            if (frozenAnimator != null) originalAnimatorSpeed = frozenAnimator.speed;
+            if (frozenSprite != null) originalColor = frozenSprite.color;
+        }
+
+        if (frozenAnimator != null) frozenAnimator.speed = frozen ? 0f : originalAnimatorSpeed;
+        if (frozenSprite != null) frozenSprite.color = frozen ? originalColor * FrozenTint : originalColor;
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -69,8 +114,8 @@ public class Obstacle : MonoBehaviour
                 return;
             }
 
-            // Disfarce: ninguem reconhece o jogador
-            if (powers.IsDisguised)
+            // Disfarce: ninguem reconhece o jogador. Tempo parado: ninguem reage
+            if (powers.IsDisguised || powers.IsTimeStopped)
             {
                 powers.PassThrough(GetComponent<Collider2D>());
                 return;
@@ -84,13 +129,14 @@ public class Obstacle : MonoBehaviour
     /// <summary>
     /// Derrota o inimigo (arremessado a frente) ou quebra o obstaculo, sem ferir o jogador.
     /// </summary>
-    public void Crush(float attackerSpeed)
+    /// <param name="byPlayer">False quando quem ataca e o motim (nao entrega o disfarce).</param>
+    public void Crush(float attackerSpeed, bool byPlayer = true)
     {
         Health enemyHealth = GetComponent<Health>();
         if (enemyHealth != null)
         {
             if (enemyHealth.IsDying) return;
-            enemyHealth.TakeDamage(999, DeathType.Punch, attackerSpeed);
+            enemyHealth.TakeDamage(999, DeathType.Punch, attackerSpeed, byPlayer);
         }
         else
         {

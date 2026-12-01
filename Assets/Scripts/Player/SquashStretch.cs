@@ -13,6 +13,9 @@ public class SquashStretch : MonoBehaviour
 
     private SpriteRenderer source;
     private SpriteRenderer visual;
+
+    /// <summary>Renderizador que realmente aparece (o original so anima).</summary>
+    public SpriteRenderer Visual => visual;
     private float feetLocalY;
 
     // Deformacao vertical atual: 0 = normal, positivo = esticado, negativo = achatado

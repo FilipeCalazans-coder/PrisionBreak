@@ -156,6 +156,7 @@ public class PlayerController : MonoBehaviour
     public int CurrentHealth => currentHealth;
     public bool IsCaptured => isCaptured;
     public bool IsWallJumping => isWallJumping;
+    public bool IsSliding => isSliding;
 
     private Vector2 originalColliderSize;
     private Vector2 originalColliderOffset;
@@ -186,6 +187,8 @@ public class PlayerController : MonoBehaviour
 
         squash = gameObject.AddComponent<SquashStretch>();
         squash.Setup(originalColliderOffset.y - originalColliderSize.y * 0.5f);
+
+        gameObject.AddComponent<PlayerCosmetics>().Setup(this, spriteRenderer, squash, originalColliderOffset.y - originalColliderSize.y * 0.5f);
 
         powerUpManager = gameObject.AddComponent<PowerUpManager>();
         powerUpManager.Setup(this, spriteRenderer, powerUps);
@@ -371,6 +374,7 @@ public class PlayerController : MonoBehaviour
 
         // 2. Aplica o dano normal a barra de vida
         currentHealth -= damageAmount;
+        MissionManager.ReportDamage();
         Debug.Log($"Jogador tomou dano! Vida restante: {currentHealth}");
 
         PlayDamageFeedback();
@@ -483,6 +487,79 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
+    /// Volta a corrida depois da captura (item Reviver), num ponto seguro a partir de fromX.
+    /// </summary>
+    public void Revive(int health, float invulnerability, float fromX)
+    {
+        StopAllCoroutines();
+        isCaptured = false;
+        isInvulnerable = false;
+        isWallJumping = false;
+        isGroundPounding = false;
+        isTouching = false;
+        jumpBufferTimer = 0f;
+        StopSlideImmediate();
+        ResetComboState();
+
+        Vector3 spot = FindSafeSpot(fromX);
+        transform.position = spot;
+        rb.simulated = true;
+        rb.position = spot;
+        rb.linearVelocity = Vector2.zero;
+
+        if (animator != null) animator.speed = 1f;
+        if (spriteRenderer != null) spriteRenderer.enabled = true;
+
+        currentHealth = Mathf.Clamp(health, 1, maxHealth);
+        if (HealthBarUI.Instance != null) HealthBarUI.Instance.UpdateHealth(currentHealth, maxHealth);
+        MissionManager.ReportDamage();
+
+        StartCoroutine(InvulnerabilityRoutine(invulnerability));
+    }
+
+    /// <summary>
+    /// Primeiro ponto a frente com piso, espaco para o corpo e caminho livre.
+    /// </summary>
+    private Vector3 FindSafeSpot(float fromX)
+    {
+        const float searchDistance = 70f;
+        const float clearAhead = 8f;
+        int solid = groundLayer.value | wallLayer.value;
+        float feetOffset = originalColliderSize.y * 0.5f - originalColliderOffset.y;
+        Vector3? fallback = null;
+
+        for (float x = fromX; x < fromX + searchDistance; x += 1f)
+        {
+            // De dentro do piso para cima: o primeiro contorno e o topo do chao, o seguinte e o teto
+            RaycastHit2D floor = Physics2D.Raycast(new Vector2(x, -1f), Vector2.up, 10f, solid);
+            if (floor.collider == null) continue;
+
+            float floorY = floor.point.y;
+            RaycastHit2D ceiling = Physics2D.Raycast(new Vector2(x, floorY + 0.1f), Vector2.up, 3.4f, solid);
+            if (ceiling.collider != null) continue;
+
+            Vector2 low = new Vector2(x - 1f, floorY + 0.4f);
+            Vector2 high = new Vector2(x - 1f, floorY + 1.6f);
+            if (Physics2D.Raycast(low, Vector2.right, clearAhead + 1f, solid).collider != null) continue;
+            if (Physics2D.Raycast(high, Vector2.right, clearAhead + 1f, solid).collider != null) continue;
+
+            Vector3 spot = new Vector3(x, floorY + feetOffset + 0.05f, transform.position.z);
+            if (fallback == null) fallback = spot;
+
+            bool blocked = false;
+            foreach (Collider2D hit in Physics2D.OverlapAreaAll(new Vector2(x - 1.5f, floorY + 0.1f), new Vector2(x + clearAhead, floorY + 3f)))
+            {
+                if (hit.GetComponent<Obstacle>() != null) blocked = true;
+            }
+
+            if (!blocked) return spot;
+        }
+
+        // Nenhum ponto sem inimigos: a invulnerabilidade protege
+        return fallback ?? transform.position;
+    }
+
+    /// <summary>
     /// Distancia dos pes ate o chao logo abaixo (0 se ja estiver no chao ou sobre um buraco).
     /// </summary>
     public float GetDistanceToGround()
@@ -515,13 +592,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private IEnumerator InvulnerabilityRoutine()
+    private IEnumerator InvulnerabilityRoutine(float duration = -1f)
     {
+        if (duration < 0f) duration = invulnerabilityDuration;
         isInvulnerable = true;
         float elapsed = 0f;
         float flashInterval = 0.1f;
 
-        while (elapsed < invulnerabilityDuration)
+        while (elapsed < duration)
         {
             if (spriteRenderer != null)
             {
@@ -567,6 +645,7 @@ public class PlayerController : MonoBehaviour
     {
         isWallJumping = true;
         isWallSliding = false;
+        MissionManager.Report(MissionType.WallJumps);
 
         if (animator != null && existingAnimatorParams.Contains(wallJumpTriggerHash))
         {

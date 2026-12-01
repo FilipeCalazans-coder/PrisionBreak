@@ -56,7 +56,8 @@ public class ComboManager : MonoBehaviour
 
     private void Update()
     {
-        if (points <= 0) return;
+        // Com o tempo parado, o combo nao expira
+        if (points <= 0 || PowerUpManager.TimeIsStopped) return;
 
         timer -= Time.deltaTime;
         if (timer > 0f) return;

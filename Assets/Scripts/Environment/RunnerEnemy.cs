@@ -42,6 +42,12 @@ public class RunnerEnemy : MonoBehaviour
             return;
         }
 
+        if (PowerUpManager.TimeIsStopped)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+
         // Move o inimigo continuamente para a esquerda (eixo X negativo)
         rb.linearVelocity = new Vector2(-moveSpeed, rb.linearVelocity.y);
     }

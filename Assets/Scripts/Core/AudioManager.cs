@@ -155,6 +155,14 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Muda o tom da musica aos poucos (1 = normal). Chamado a cada frame por quem controla o efeito.
+    /// </summary>
+    public void SetMusicPitch(float pitch)
+    {
+        if (musicSource != null) musicSource.pitch = Mathf.MoveTowards(musicSource.pitch, pitch, Time.unscaledDeltaTime * 2f);
+    }
+
+    /// <summary>
     /// Toca uma faixa musical continua.
     /// </summary>
     public void PlayMusic(AudioClip clip)

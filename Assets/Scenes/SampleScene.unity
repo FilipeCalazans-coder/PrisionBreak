@@ -11599,6 +11599,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c787e8e87f4882546b7e727ac41c9229, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  runEvents:
+    warningSFX: {fileID: 8300000, guid: 4e4ccaca441d34042b54f8088fdb544c, type: 3}
+    blackoutSFX: {fileID: 8300000, guid: 665f0b53713219749b4aa8c0361a7036, type: 3}
+    spottedSFX: {fileID: 8300000, guid: e8098de0e076c1c4baf599c6b5711227, type: 3}
+    rewardSFX: {fileID: 8300000, guid: 5f91b47dfb29e004ab9804385fdc05f6, type: 3}
+    throwSFX: {fileID: 8300000, guid: 18c84d1e940c9334da6dcc38cac60ae4, type: 3}
+    bossHitSFX: {fileID: 8300000, guid: f015bdc35c00e0746a6734e190440bdf, type: 3}
+  items:
+    reviveSFX: {fileID: 8300000, guid: 3e8c141095d3ac24a83b63b6aa62ccd5, type: 3}
+  missions:
+    completeSFX: {fileID: 8300000, guid: 3691cd847d199444e8eb7ecb9e70da1d, type: 3}
+    rankSFX: {fileID: 8300000, guid: 88e24b01fd8b45049ada4898997728bf, type: 3}
   atmosphere:
     sirenSFX: {fileID: 8300000, guid: 9357d85b09e6a0247a7083abc2a4c673, type: 3}
   milestoneSFX: {fileID: 8300000, guid: d0430be541a37dc48bfd987bd04fa81f, type: 3}
@@ -13233,6 +13245,9 @@ MonoBehaviour:
     furyLoopSFX: {fileID: 8300000, guid: 0c49d473b1d0913498ab77a95a2d3411, type: 3}
     disguiseRevealSFX: {fileID: 8300000, guid: 6bb8d14c8dbc1c943843f5f60d1712bd, type: 3}
     cartCrashSFX: {fileID: 8300000, guid: 01687f519205f2e4a84e9d0c87a935b4, type: 3}
+    smokeSFX: {fileID: 8300000, guid: fe4bd8ce737f2fa4794c7cdd54dc9218, type: 3}
+    riotHitSFX: {fileID: 8300000, guid: f337290fd8f4f3f469f11cfd93205b4e, type: 3}
+    clockLoopSFX: {fileID: 8300000, guid: de297d99984c18d4fbeef92897d4985f, type: 3}
   initialRunSpeed: 10
   maxRunSpeed: 100
   speedIncreaseRate: 0.05

@@ -39,6 +39,8 @@ public class AttackHitbox : MonoBehaviour
             // Passa o dano informando que a origem e um Soco (DeathType.Punch)
             enemyHealth.TakeDamage(finalDamage, DeathType.Punch, runSpeed);
 
+            if (enemyHealth.IsDying) MissionManager.Report(MissionType.PunchKills);
+
             // Quem sobreviveu e empurrado para frente, mais rapido que o jogador
             if (!enemyHealth.IsDying) enemyHealth.Knockback(runSpeed + knockbackSpeed);
 

@@ -84,8 +84,9 @@ public class PowerUpSpawner : MonoBehaviour
         options.Clear();
         foreach (PowerUpType type in System.Enum.GetValues(typeof(PowerUpType)))
         {
-            // Nao oferece escudo a quem ja tem um, nem poderes ainda bloqueados
+            // Nao oferece escudo a quem ja tem um, fumaca a quem ja esta com o maximo, nem poderes ainda bloqueados
             if (type == PowerUpType.Shield && PowerUpManager.Instance.HasShield) continue;
+            if (type == PowerUpType.Smoke && PowerUpManager.Instance.SmokeCharges >= PowerUpManager.Instance.MaxSmokeCharges) continue;
             if (PowerUpManager.IsAvailable(type)) options.Add(type);
         }
 

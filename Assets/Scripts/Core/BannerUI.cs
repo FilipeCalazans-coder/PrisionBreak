@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -14,15 +15,16 @@ public class BannerUI : MonoBehaviour
     private TextMeshProUGUI label;
     private CanvasGroup group;
     private Coroutine routine;
+    private readonly Queue<(string text, Color color, float scale)> queue = new Queue<(string, Color, float)>();
 
-    public static BannerUI Create(RectTransform hud, TextMeshProUGUI style)
+    public static BannerUI Create(RectTransform hud, TextMeshProUGUI style, float y = -230f, float maxFontSize = 64f)
     {
         GameObject go = new GameObject("Aviso", typeof(RectTransform), typeof(CanvasGroup));
         RectTransform rect = (RectTransform)go.transform;
         rect.SetParent(hud, false);
         rect.SetAsFirstSibling(); // atras do menu de pausa
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
-        rect.anchoredPosition = new Vector2(0f, -230f);
+        rect.anchoredPosition = new Vector2(0f, y);
         rect.sizeDelta = new Vector2(1100f, 110f);
 
         BannerUI banner = go.AddComponent<BannerUI>();
@@ -34,13 +36,21 @@ public class BannerUI : MonoBehaviour
         banner.label = go.AddComponent<TextMeshProUGUI>();
         banner.label.font = style.font;
         banner.label.fontSharedMaterial = style.fontSharedMaterial;
+        banner.label.fontSize = maxFontSize;
         banner.label.enableAutoSizing = true;
-        banner.label.fontSizeMin = 24f;
-        banner.label.fontSizeMax = 64f;
+        banner.label.fontSizeMin = 20f;
+        banner.label.fontSizeMax = maxFontSize;
         banner.label.alignment = TextAlignmentOptions.Center;
         banner.label.textWrappingMode = TextWrappingModes.NoWrap;
         banner.label.raycastTarget = false;
         return banner;
+    }
+
+    /// <summary>Mostra depois dos avisos que ja estao na fila.</summary>
+    public void Enqueue(string text, Color color, float scale)
+    {
+        if (routine == null) Show(text, color, scale);
+        else queue.Enqueue((text, color, scale));
     }
 
     public void Show(string text, Color color, float scale)
@@ -81,5 +91,18 @@ public class BannerUI : MonoBehaviour
         }
 
         routine = null;
+        if (queue.Count > 0)
+        {
+            var next = queue.Dequeue();
+            Show(next.text, next.color, next.scale);
+        }
+    }
+
+    private void OnDisable()
+    {
+        // A HUD some no Game Over e interrompe a animacao
+        routine = null;
+        queue.Clear();
+        if (group != null) group.alpha = 0f;
     }
 }

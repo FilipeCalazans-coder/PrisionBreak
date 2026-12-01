@@ -56,7 +56,7 @@ public class PowerUpUI : MonoBehaviour
 
     private void BuildSlots()
     {
-        foreach (PowerUpType type in new[] { PowerUpType.Shield, PowerUpType.Magnet, PowerUpType.Fury, PowerUpType.Disguise, PowerUpType.IronBall, PowerUpType.Cart })
+        foreach (PowerUpType type in new[] { PowerUpType.Shield, PowerUpType.Magnet, PowerUpType.Fury, PowerUpType.Disguise, PowerUpType.IronBall, PowerUpType.Cart, PowerUpType.Clock, PowerUpType.Riot })
         {
             Slot slot = new Slot { type = type };
             slot.root = CreateRect("Slot_" + type, (RectTransform)transform, new Vector2(IconSize, 76f), Vector2.zero);

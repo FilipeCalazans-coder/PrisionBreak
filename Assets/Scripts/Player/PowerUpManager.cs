@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum PowerUpType
 {
@@ -9,7 +10,10 @@ public enum PowerUpType
     Fury,   // Furia: corre mais rapido e atravessa inimigos
     Disguise, // Disfarce: inimigos ignoram o jogador e o guarda o perde de vista
     IronBall, // Bola de ferro: destroi o que tocar e solta ondas de choque ao pousar
-    Cart      // Carrinho: corre mais, atropela inimigos e aguenta uma batida
+    Cart,     // Carrinho: corre mais, atropela inimigos e aguenta uma batida
+    Smoke,    // Fumaca: fica guardada; ao usar, o guarda perde o jogador de vista
+    Clock,    // Relogio parado: inimigos, guarda e combo param no tempo
+    Riot      // Motim: detentos derrubam o que encontram e tomam golpes pelo jogador
 }
 
 /// <summary>
@@ -55,6 +59,22 @@ public class PowerUpSettings
     [Tooltip("Tempo sem tomar dano depois de bater o carrinho.")]
     public float cartCrashGrace = 1.2f;
 
+    [Header("Fumaca (Arsenal)")]
+    [Tooltip("Tempo sem tomar dano depois de usar a fumaca.")]
+    public float smokeGrace = 1.5f;
+
+    [Header("Relogio parado (Arsenal)")]
+    public float clockDuration = 5f;
+    [Tooltip("Tom da musica com o tempo parado (1 = normal).")]
+    [Range(0.3f, 1f)]
+    public float clockMusicPitch = 0.6f;
+
+    [Header("Motim (Arsenal)")]
+    public float riotDuration = 8f;
+    [Tooltip("Detentos que acompanham o jogador (maximo 5).")]
+    [Range(1, 5)]
+    public int riotMembers = 3;
+
     [Header("Sprites (opcionais; sem eles, usa o desenho padrao)")]
     public Sprite magnetSprite;
     public Sprite shieldSprite;
@@ -62,6 +82,9 @@ public class PowerUpSettings
     public Sprite disguiseSprite;
     public Sprite ironBallSprite;
     public Sprite cartSprite;
+    public Sprite smokeSprite;
+    public Sprite clockSprite;
+    public Sprite riotSprite;
     [Tooltip("Quepe sobre a cabeca, bola presa ao pe e carrinho (vistos em jogo).")]
     public Sprite disguiseWorldSprite;
     public Sprite ironBallWorldSprite;
@@ -82,6 +105,13 @@ public class PowerUpSettings
     public AudioClip disguiseRevealSFX;
     [Tooltip("Carrinho quebrando.")]
     public AudioClip cartCrashSFX;
+    public AudioClip smokeSFX;
+    [Tooltip("Detento tomando o golpe pelo jogador.")]
+    public AudioClip riotHitSFX;
+    [Tooltip("Som continuo do relogio parado.")]
+    public AudioClip clockLoopSFX;
+    [Range(0f, 1f)]
+    public float clockLoopVolume = 0.45f;
 }
 
 /// <summary>
@@ -114,12 +144,24 @@ public class PowerUpManager : MonoBehaviour
     private Color originalColor = Color.white;
     private LoopingSFX magnetSound;
     private LoopingSFX furySound;
+    private LoopingSFX clockSound;
+    private RiotCrew riotCrew;
+    private float clockTimer;
+    private float riotTimer;
+    private int smokeCharges;
 
     public PowerUpSettings Settings { get; private set; } = new PowerUpSettings();
     public bool IsFurious => IsForm(PowerUpType.Fury);
     public bool IsDisguised => IsForm(PowerUpType.Disguise);
     public bool IsIronBall => IsForm(PowerUpType.IronBall);
     public bool IsInCart => IsForm(PowerUpType.Cart);
+    public bool IsTimeStopped => clockTimer > 0f;
+    /// <summary>Versao segura para quem pode existir antes do jogador.</summary>
+    public static bool TimeIsStopped => Instance != null && Instance.IsTimeStopped;
+    public int SmokeCharges => smokeCharges;
+    public int MaxSmokeCharges => 1 + Mathf.RoundToInt(GetBonus(UpgradeType.Smoke));
+    private float ClockDuration => Settings.clockDuration + GetBonus(UpgradeType.Clock);
+    private float RiotDuration => Settings.riotDuration + GetBonus(UpgradeType.Riot);
     public bool HasShield => shieldCharges > 0;
 
     // Valores ja com os upgrades da loja
@@ -140,7 +182,7 @@ public class PowerUpManager : MonoBehaviour
 
     private static bool IsFormType(PowerUpType type)
     {
-        return type != PowerUpType.Magnet && type != PowerUpType.Shield;
+        return type == PowerUpType.Fury || type == PowerUpType.Disguise || type == PowerUpType.IronBall || type == PowerUpType.Cart;
     }
 
     private float GetFormDuration(PowerUpType type)
@@ -157,14 +199,24 @@ public class PowerUpManager : MonoBehaviour
     /// <summary>Se o poder ja pode aparecer nas fases (os do Arsenal precisam ser desbloqueados).</summary>
     public static bool IsAvailable(PowerUpType type)
     {
-        if (UpgradeManager.Instance == null) return !IsFormType(type) || type == PowerUpType.Fury;
+        UpgradeType upgrade = GetUpgrade(type);
+        return UpgradeManager.Instance != null ? UpgradeManager.Instance.IsUnlocked(upgrade) : upgrade <= UpgradeType.Combo;
+    }
 
+    /// <summary>Upgrade da loja que corresponde ao poder.</summary>
+    public static UpgradeType GetUpgrade(PowerUpType type)
+    {
         switch (type)
         {
-            case PowerUpType.Disguise: return UpgradeManager.Instance.IsUnlocked(UpgradeType.Disguise);
-            case PowerUpType.IronBall: return UpgradeManager.Instance.IsUnlocked(UpgradeType.IronBall);
-            case PowerUpType.Cart: return UpgradeManager.Instance.IsUnlocked(UpgradeType.Cart);
-            default: return true;
+            case PowerUpType.Magnet: return UpgradeType.Magnet;
+            case PowerUpType.Shield: return UpgradeType.Shield;
+            case PowerUpType.Disguise: return UpgradeType.Disguise;
+            case PowerUpType.IronBall: return UpgradeType.IronBall;
+            case PowerUpType.Cart: return UpgradeType.Cart;
+            case PowerUpType.Smoke: return UpgradeType.Smoke;
+            case PowerUpType.Clock: return UpgradeType.Clock;
+            case PowerUpType.Riot: return UpgradeType.Riot;
+            default: return UpgradeType.Fury;
         }
     }
 
@@ -185,6 +237,8 @@ public class PowerUpManager : MonoBehaviour
         if (settings != null) Settings = settings;
         if (sprite != null) originalColor = sprite.color;
         playerCollider = owner.GetComponent<Collider2D>();
+        riotCrew = gameObject.AddComponent<RiotCrew>();
+        riotCrew.Setup(owner, sprite);
         formVisuals = gameObject.AddComponent<PowerUpFormVisuals>();
         formVisuals.Setup(this, sprite, Settings);
 
@@ -193,6 +247,8 @@ public class PowerUpManager : MonoBehaviour
 
         magnetSound = LoopingSFX.Create(gameObject, Settings.magnetLoopSFX, Settings.magnetLoopVolume);
         furySound = LoopingSFX.Create(gameObject, Settings.furyLoopSFX, Settings.furyLoopVolume);
+
+        clockSound = LoopingSFX.Create(gameObject, Settings.clockLoopSFX, Settings.clockLoopVolume);
 
         gameObject.AddComponent<PowerUpSpawner>();
     }
@@ -204,6 +260,9 @@ public class PowerUpManager : MonoBehaviour
         {
             case PowerUpType.Magnet: return Mathf.Clamp01(magnetTimer / Mathf.Max(0.01f, MagnetDuration));
             case PowerUpType.Shield: return Mathf.Clamp01((float)shieldCharges / Mathf.Max(1, MaxShieldCharges));
+            case PowerUpType.Smoke: return Mathf.Clamp01((float)smokeCharges / Mathf.Max(1, MaxSmokeCharges));
+            case PowerUpType.Clock: return Mathf.Clamp01(clockTimer / Mathf.Max(0.01f, ClockDuration));
+            case PowerUpType.Riot: return Mathf.Clamp01(riotTimer / Mathf.Max(0.01f, RiotDuration));
             default: return IsForm(type) ? Mathf.Clamp01(formTimer / Mathf.Max(0.01f, GetFormDuration(type))) : 0f;
         }
     }
@@ -212,6 +271,8 @@ public class PowerUpManager : MonoBehaviour
     {
         if (player == null || player.IsCaptured) return;
 
+        MissionManager.Report(MissionType.PowerUps);
+
         switch (type)
         {
             case PowerUpType.Magnet:
@@ -219,6 +280,17 @@ public class PowerUpManager : MonoBehaviour
                 break;
             case PowerUpType.Shield:
                 shieldCharges = MaxShieldCharges;
+                break;
+            case PowerUpType.Smoke:
+                smokeCharges = Mathf.Min(smokeCharges + 1, MaxSmokeCharges);
+                break;
+            case PowerUpType.Clock:
+                clockTimer = ClockDuration;
+                Obstacle.SetAllFrozen(true);
+                break;
+            case PowerUpType.Riot:
+                riotTimer = RiotDuration;
+                riotCrew.Begin(Settings.riotMembers);
                 break;
             default:
                 EndForm(0f);
@@ -240,10 +312,27 @@ public class PowerUpManager : MonoBehaviour
         }
     }
 
+    /// <summary>Furia com duracao propria (largada furiosa).</summary>
+    public void ActivateFury(float duration)
+    {
+        Activate(PowerUpType.Fury);
+        if (IsFurious) formTimer = Mathf.Max(formTimer, duration);
+    }
+
     /// <summary>Gasta uma carga do escudo para absorver um golpe.</summary>
     /// <returns>True se o golpe foi absorvido.</returns>
     public bool TryAbsorbHit()
     {
+        // No motim, um detento toma o golpe
+        if (riotTimer > 0f && riotCrew.Sacrifice())
+        {
+            if (riotCrew.Count == 0) riotTimer = 0f;
+            PlaySound(Settings.riotHitSFX);
+            GameFeel.Instance.HitStop(0.05f);
+            if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.15f, 0.2f);
+            return true;
+        }
+
         if (shieldCharges <= 0) return false;
 
         shieldCharges--;
@@ -259,7 +348,12 @@ public class PowerUpManager : MonoBehaviour
         formTimer = 0f;
         graceTimer = Mathf.Max(graceTimer, grace);
 
-        // Inimigos que o disfarce fez o jogador atravessar voltam a colidir
+        RestoreCollisions();
+    }
+
+    // Inimigos que o jogador estava atravessando (disfarce ou tempo parado) voltam a colidir
+    private void RestoreCollisions()
+    {
         foreach (Collider2D enemy in ignoredEnemies)
         {
             if (enemy != null && playerCollider != null) Physics2D.IgnoreCollision(playerCollider, enemy, false);
@@ -302,11 +396,42 @@ public class PowerUpManager : MonoBehaviour
         if (ScreenDamageFX.Instance != null) ScreenDamageFX.Instance.TriggerShake(0.25f, 0.3f);
     }
 
+    /// <summary>Solta a fumaca guardada: o guarda perde o jogador de vista.</summary>
+    public void UseSmoke()
+    {
+        if (smokeCharges <= 0 || player == null || player.IsCaptured || Time.timeScale <= 0f) return;
+        if (GameManager.Instance != null && (!GameManager.Instance.IsGameStarted || GameManager.Instance.IsGameOver)) return;
+
+        smokeCharges--;
+        graceTimer = Mathf.Max(graceTimer, Settings.smokeGrace);
+        if (PursuerGuard.Instance != null) PursuerGuard.Instance.StopPursuit();
+
+        PlaySound(Settings.smokeSFX);
+        SmokePuff.SpawnCloud(transform.position, playerSprite, 16);
+        GameFeel.Instance.HitStop(0.04f);
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.ShowWorldText(transform.position, "SUMIU!", PowerUpArt.GetColor(PowerUpType.Smoke));
+        }
+    }
+
+    private void EndClock(float grace)
+    {
+        clockTimer = 0f;
+        graceTimer = Mathf.Max(graceTimer, grace);
+        Obstacle.SetAllFrozen(false);
+        RestoreCollisions();
+    }
+
     /// <summary>Encerra todos os poderes (captura).</summary>
     public void EndAll()
     {
         magnetTimer = 0f;
         EndForm(0f);
+        EndClock(0f);
+        riotTimer = 0f;
+        riotCrew.Clear(true);
+        smokeCharges = 0;
         graceTimer = 0f;
         shieldCharges = 0;
         attractedCoins.Clear();
@@ -318,6 +443,21 @@ public class PowerUpManager : MonoBehaviour
         if (player == null || Time.deltaTime <= 0f) return;
 
         magnetTimer = Mathf.Max(0f, magnetTimer - Time.deltaTime);
+
+        if (clockTimer > 0f)
+        {
+            clockTimer -= Time.deltaTime;
+            if (clockTimer <= 0f) EndClock(Settings.furyGraceTime);
+        }
+
+        if (riotTimer > 0f)
+        {
+            riotTimer -= Time.deltaTime;
+            if (riotTimer <= 0f) riotCrew.Clear(true);
+        }
+
+        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame) UseSmoke();
+        if (AudioManager.Instance != null) AudioManager.Instance.SetMusicPitch(IsTimeStopped ? Settings.clockMusicPitch : 1f);
 
         if (formTimer > 0f)
         {
@@ -373,6 +513,7 @@ public class PowerUpManager : MonoBehaviour
 
     private void UpdateVisuals()
     {
+        if (clockSound != null) clockSound.Level = IsTimeStopped ? 1f : 0f;
         if (magnetSound != null) magnetSound.Level = magnetTimer > 0f ? 1f : 0f;
         if (furySound != null) furySound.Level = IsFurious ? 1f : IsInCart ? 0.6f : 0f;
 

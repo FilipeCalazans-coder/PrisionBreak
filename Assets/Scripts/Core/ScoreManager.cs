@@ -36,6 +36,21 @@ public class ScoreManager : MonoBehaviour
     [Header("Clima da Tela")]
     [SerializeField] private AtmosphereSettings atmosphere = new AtmosphereSettings();
 
+    [Header("Missoes e Patentes")]
+    [SerializeField] private MissionSettings missions = new MissionSettings();
+
+    [Header("Itens de Partida")]
+    [SerializeField] private ItemSettings items = new ItemSettings();
+
+    [Header("Eventos de Corrida")]
+    [SerializeField] private RunEventSettings runEvents = new RunEventSettings();
+
+    /// <summary>Multiplicador de moedas do evento em andamento (apagao).</summary>
+    public int EventCoinFactor { get; set; } = 1;
+
+    private int coinFactor = 1;
+    private MissionManager missionManager;
+    private BannerUI missionBanner;
     private BannerUI banner;
     private bool recordAnnounced;
     private ComboManager comboManager;
@@ -72,6 +87,15 @@ public class ScoreManager : MonoBehaviour
 
         comboManager = gameObject.AddComponent<ComboManager>();
         comboManager.Setup(combo);
+        comboManager.MultiplierChanged += (previous, current) => MissionManager.ReportBest(MissionType.Combo, current);
+
+        gameObject.AddComponent<ItemManager>().Setup(items);
+        gameObject.AddComponent<RunEvents>().Setup(runEvents);
+
+        missionManager = gameObject.AddComponent<MissionManager>();
+        missionManager.Setup(missions);
+        missionManager.MissionCompleted += OnMissionCompleted;
+        missionManager.RankReached += OnRankReached;
     }
 
     private void Start()
@@ -98,7 +122,10 @@ public class ScoreManager : MonoBehaviour
         comboManager.MultiplierChanged += comboUI.OnMultiplierChanged;
 
         PowerUpUI.Create(hud);
+        SmokeButton.Create(hud, coinsText);
+        RunItemsUI.Create(hud, coinsText);
         banner = BannerUI.Create(hud, coinsText);
+        missionBanner = BannerUI.Create(hud, coinsText, -320f, 34f);
         ScreenAtmosphere.Create(hud, atmosphere);
     }
 
@@ -115,6 +142,7 @@ public class ScoreManager : MonoBehaviour
             currentDistance = calculatedScore;
             UpdateDistanceUI();
             CheckMilestones(previousDistance);
+            MissionManager.ReportDistance(previousDistance, currentDistance);
         }
     }
 
@@ -139,6 +167,16 @@ public class ScoreManager : MonoBehaviour
         // A cada cinco marcos, o aviso e maior
         bool isBig = milestone % 5 == 0;
         Announce($"{milestone * milestoneInterval} m", isBig ? new Color(1f, 0.6f, 0.2f) : Color.white, isBig ? 1.15f : 0.85f, milestoneSFX);
+    }
+
+    private void OnMissionCompleted(Mission mission)
+    {
+        if (missionBanner != null) missionBanner.Enqueue($"MISSÃO CUMPRIDA! +{mission.reward}", new Color(0.45f, 0.95f, 0.5f), 1f);
+    }
+
+    private void OnRankReached(string rankName, int bonus)
+    {
+        if (missionBanner != null) missionBanner.Enqueue($"NOVA PATENTE: {rankName}! +{bonus}", new Color(1f, 0.82f, 0.3f), 1.1f);
     }
 
     private void Announce(string text, Color color, float scale, AudioClip sound)
@@ -166,6 +204,16 @@ public class ScoreManager : MonoBehaviour
         }
 
         PlayerPrefs.Save();
+        missionManager.Save();
+    }
+
+    /// <summary>
+    /// Soma moedas direto ao saldo permanente (recompensas de missoes).
+    /// </summary>
+    public void AddSavedCoins(int amount)
+    {
+        totalSavedCoins += amount;
+        PlayerPrefs.SetInt(TOTAL_COINS_KEY, totalSavedCoins);
     }
 
     /// <summary>
@@ -181,9 +229,33 @@ public class ScoreManager : MonoBehaviour
     #region METODOS DE MOEDAS
     public void AddCoins(int amount = 1)
     {
+        amount *= coinFactor * EventCoinFactor;
         currentCoins += amount;
+        MissionManager.Report(MissionType.Coins, amount);
+        MissionManager.ReportBest(MissionType.CoinsInRun, currentCoins);
         UpdateCoinsUI();
         if (coinsText != null) GameFeel.Instance.Pulse(coinsText.transform, 0.3f, 0.2f);
+    }
+
+    /// <summary>
+    /// Item de partida: dobra as moedas desta corrida.
+    /// </summary>
+    public void DoubleCoins()
+    {
+        coinFactor = 2;
+        if (coinsText != null)
+        {
+            coinsText.color = new Color(1f, 0.82f, 0.25f);
+            GameFeel.Instance.Pulse(coinsText.transform, 0.5f, 0.4f);
+        }
+
+        Announce("MOEDAS EM DOBRO!", new Color(1f, 0.82f, 0.25f), 0.8f, milestoneSFX);
+    }
+
+    /// <summary>Aviso grande no topo da tela.</summary>
+    public void ShowBanner(string text, Color color, AudioClip sound)
+    {
+        Announce(text, color, 0.9f, sound);
     }
 
     /// <summary>
@@ -231,6 +303,8 @@ public class ScoreManager : MonoBehaviour
     public void AddDefeatedEnemy(Vector3 position)
     {
         defeatedEnemies++;
+        MissionManager.Report(MissionType.Kills);
+        MissionManager.ReportBest(MissionType.KillsInRun, defeatedEnemies);
 
         // Inimigos tambem contam para o combo e rendem moedas multiplicadas
         int gain = comboManager.RegisterEnemy();

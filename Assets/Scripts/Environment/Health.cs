@@ -54,6 +54,19 @@ public class Health : MonoBehaviour
     private bool isDying = false;
 
     public bool IsDying => isDying;
+    public int CurrentHealth => currentHealth;
+
+    // Chefe: perde no maximo 1 de vida por golpe, com um intervalo entre eles
+    private const float BossHitCooldown = 0.5f;
+    private bool isBoss;
+    private float nextBossHit;
+
+    public void SetupBoss(int bossHealth)
+    {
+        isBoss = true;
+        maxHealth = bossHealth;
+        currentHealth = bossHealth;
+    }
 
     // Cache de componentes originais
     private SpriteRenderer spriteRenderer;
@@ -117,11 +130,19 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damageAmount, DeathType deathType = DeathType.Punch, float attackerRunSpeed = 0f)
+    public void TakeDamage(int damageAmount, DeathType deathType = DeathType.Punch, float attackerRunSpeed = 0f, bool byPlayer = true)
     {
         if (isDying) return;
 
-        if (PowerUpManager.Instance != null) PowerUpManager.Instance.RegisterAttackHit();
+        if (isBoss)
+        {
+            if (Time.time < nextBossHit) return;
+
+            nextBossHit = Time.time + BossHitCooldown;
+            damageAmount = 1;
+        }
+
+        if (byPlayer && PowerUpManager.Instance != null) PowerUpManager.Instance.RegisterAttackHit();
 
         attackerSpeed = attackerRunSpeed;
 
@@ -192,6 +213,7 @@ public class Health : MonoBehaviour
         if (ScoreManager.Instance != null)
         {
             ScoreManager.Instance.AddDefeatedEnemy(transform.position);
+            if (deathType == DeathType.Stomp) MissionManager.Report(MissionType.PoundKills);
         }
 
         // 4. Derrotar inimigos faz o guarda perder terreno

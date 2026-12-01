@@ -25,3 +25,15 @@ siren_loop.wav, wind_loop.wav e magnet_loop.wav: sintetizados para este projeto,
 arsenal_unlock.wav = sfx_sounds_powerup2.wav
 disguise_reveal.wav = sfx_sounds_error13.wav
 cart_crash.wav = sfx_sounds_impact11.wav
+smoke_bomb.wav = sfx_exp_shortest_soft6.wav
+riot_hit.wav = sfx_deathscream_human5.wav
+clock_loop.wav: sintetizado para este projeto.
+mission_complete.wav = sfx_sounds_fanfare3.wav
+rank_up.wav = sfx_sounds_powerup18.wav
+revive.wav = sfx_sounds_powerup16.wav
+event_warning.wav = sfx_alarm_loop2.wav
+blackout.wav = sfx_sound_shutdown1.wav
+spotted.wav = sfx_alarm_loop8.wav
+event_reward.wav = sfx_sounds_powerup12.wav
+boss_throw.wav = sfx_wpn_sword3.wav
+boss_hit.wav = sfx_sounds_impact8.wav

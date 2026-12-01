@@ -21,6 +21,9 @@ public class AtmosphereSettings
     [Tooltip("Opacidade das linhas de velocidade na furia (0 desliga).")]
     [Range(0f, 1f)]
     public float speedLinesIntensity = 0.5f;
+    [Tooltip("Opacidade do tom azul com o tempo parado (0 desliga).")]
+    [Range(0f, 1f)]
+    public float timeStopIntensity = 0.08f;
 }
 
 /// <summary>
@@ -51,6 +54,8 @@ public class ScreenAtmosphere : MonoBehaviour
     private float sirenPhase;
     private Line[] lines;
     private float linesLevel;
+    private Image frost;
+    private float frostLevel;
 
     public static ScreenAtmosphere Create(RectTransform hud, AtmosphereSettings settings)
     {
@@ -71,6 +76,12 @@ public class ScreenAtmosphere : MonoBehaviour
 
     private void Build()
     {
+        frost = CreateImage("TempoParado");
+        frost.rectTransform.anchorMin = Vector2.zero;
+        frost.rectTransform.anchorMax = Vector2.one;
+        frost.rectTransform.offsetMin = frost.rectTransform.offsetMax = Vector2.zero;
+        frost.enabled = false;
+
         siren = CreateImage("Sirene");
         siren.sprite = GetGradient();
         siren.rectTransform.anchorMin = Vector2.zero;
@@ -104,6 +115,10 @@ public class ScreenAtmosphere : MonoBehaviour
     {
         UpdateSiren();
         UpdateLines();
+
+        frostLevel = Mathf.MoveTowards(frostLevel, PowerUpManager.TimeIsStopped ? 1f : 0f, Time.deltaTime * 5f);
+        frost.enabled = frostLevel > 0f;
+        frost.color = new Color(0.3f, 0.6f, 1f, frostLevel * settings.timeStopIntensity);
     }
 
     private void UpdateSiren()
