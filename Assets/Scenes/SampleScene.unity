@@ -6220,7 +6220,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BiomeManager
   playerTransform: {fileID: 1955529636}
   biomes:
-  - biomeName: Test1
+  - biomeName: "Celas"
     targetDistance: 0
     groundHeightY: 0
     groundChunkTags:
@@ -6233,6 +6233,7 @@ MonoBehaviour:
     - Chunk7
     - Chunk8
     - Chunk9
+    - Chunk10
     upperHeightY: 14
     upperChunkTags:
     - Chunk2
@@ -6240,6 +6241,39 @@ MonoBehaviour:
     - ChunkRoof
     - Chunk5
     - Chunk1
+  - biomeName: "Dep\xF3sito"
+    targetDistance: 400
+    groundHeightY: 0
+    groundChunkTags:
+    - Deposito1
+    - Deposito2
+    - Deposito3
+    - Deposito4
+    - Deposito5
+    - Deposito6
+    - Deposito7
+    - Deposito8
+    - Deposito9
+    - Deposito10
+    upperHeightY: 14
+    upperChunkTags: []
+  - biomeName: "P\xE1tio"
+    targetDistance: 900
+    groundHeightY: 0
+    groundChunkTags:
+    - Patio1
+    - Patio2
+    - Patio3
+    - Patio4
+    - Patio5
+    - Patio6
+    - Patio7
+    - Patio8
+    - Patio9
+    - Patio10
+    upperHeightY: 14
+    upperChunkTags: []
+  loopDistance: 1400
 --- !u!4 &860260876
 Transform:
   m_ObjectHideFlags: 0
@@ -7771,37 +7805,100 @@ MonoBehaviour:
     size: 30
   - tag: Chunk1
     prefab: {fileID: 6417478247238773241, guid: c95dde254abdd5b489c3470161c13a7e, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk2
     prefab: {fileID: 3167385166420718688, guid: 37c0d33cf48c7e941929998b6a9a6d58, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk3
     prefab: {fileID: 5082151898274859424, guid: d2e3b038d6c64194c8ed5fe0249e9292, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk_Start
     prefab: {fileID: 3047675746307751991, guid: 5148484a33a540248a20a58ccaacbd69, type: 3}
     size: 1
   - tag: Chunk4
     prefab: {fileID: 6263334180854721147, guid: 82508e71d5c9ba443b13646595c86218, type: 3}
-    size: 10
+    size: 4
   - tag: ChunkRoof
     prefab: {fileID: 8984117384393978647, guid: 10c017629f6c90a4aa6196462928735d, type: 3}
     size: 10
   - tag: Chunk5
     prefab: {fileID: 4705891875895207695, guid: 6cfb59840f1753b499256d0c14604216, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk6
     prefab: {fileID: 2694100112963570436, guid: 4c1052980de7c8f4682573f1aaea1e71, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk7
     prefab: {fileID: 4846664983647332757, guid: 317884293a623784d80c0dc8a78ae0c8, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk8
     prefab: {fileID: 3590040968235851659, guid: 2001c1ec817654a41b9e5e034ce4c863, type: 3}
-    size: 10
+    size: 4
   - tag: Chunk9
     prefab: {fileID: 4264641196025382817, guid: 1948a2b733a7b1348a21f174afac9555, type: 3}
-    size: 10
+    size: 4
+  - tag: Chunk10
+    prefab: {fileID: 3824454323055612891, guid: 22a3f3b9ab1baf642a842a456f0ab150, type: 3}
+    size: 4
+  - tag: Deposito1
+    prefab: {fileID: 284847325023264945, guid: 123b806e979db8e4899cefdb57808548, type: 3}
+    size: 4
+  - tag: Deposito2
+    prefab: {fileID: 5295728692073767387, guid: e6b2094f35051e640bd2f6a5ab0c51d6, type: 3}
+    size: 4
+  - tag: Deposito3
+    prefab: {fileID: 691426010993021239, guid: 93bab443dd715ab4ca65f184b284e8a7, type: 3}
+    size: 4
+  - tag: Deposito4
+    prefab: {fileID: 5352522479638525707, guid: accd42c3d8e74bb4ebd5feadcf5935e0, type: 3}
+    size: 4
+  - tag: Deposito5
+    prefab: {fileID: 2468301774295158311, guid: 219fb24cbd5e2254498f74504bf8a5da, type: 3}
+    size: 4
+  - tag: Deposito6
+    prefab: {fileID: 6807933876565782057, guid: 7a967f2ac76fbdf43bf4059e9850db79, type: 3}
+    size: 4
+  - tag: Deposito7
+    prefab: {fileID: 2081129835107760875, guid: f7aa31868b822c745b7e16d6f8008e92, type: 3}
+    size: 4
+  - tag: Deposito8
+    prefab: {fileID: 6827324296315224400, guid: 9208a103103edf448affca776b8032e7, type: 3}
+    size: 4
+  - tag: Deposito9
+    prefab: {fileID: 6088961665866183881, guid: 5e5f2b264be30a14d8107129f8f43822, type: 3}
+    size: 4
+  - tag: Deposito10
+    prefab: {fileID: 9019650171371655746, guid: 4b2fd24561890a74b807a8329ea139d8, type: 3}
+    size: 4
+  - tag: Patio1
+    prefab: {fileID: 8407563112320338557, guid: be91a1e96c6993149969e8f9cf668bd5, type: 3}
+    size: 4
+  - tag: Patio2
+    prefab: {fileID: 3519665730547258925, guid: 947fca94c8cf68740939ec94e604055a, type: 3}
+    size: 4
+  - tag: Patio3
+    prefab: {fileID: 5886717691299404209, guid: c5bfb3ccdda5ee445a1098828f1ac57e, type: 3}
+    size: 4
+  - tag: Patio4
+    prefab: {fileID: 2460748745137673531, guid: 31980128bbc0c3e4eb9e96b4b018f0fe, type: 3}
+    size: 4
+  - tag: Patio5
+    prefab: {fileID: 1703857540860606489, guid: c611750c40fefd74a8ba380fc1c28566, type: 3}
+    size: 4
+  - tag: Patio6
+    prefab: {fileID: 7581339232356376026, guid: 1d765edea18c30c4b8bd5bf8c142b138, type: 3}
+    size: 4
+  - tag: Patio7
+    prefab: {fileID: 7903441946269085719, guid: 0cd882bba93912949896e2d17837a026, type: 3}
+    size: 4
+  - tag: Patio8
+    prefab: {fileID: 987539917435391624, guid: 216f4055cc012764d8686f2f39211b26, type: 3}
+    size: 4
+  - tag: Patio9
+    prefab: {fileID: 2972501069403826410, guid: 14547ac5561b78d40b0e3e1a325d4de7, type: 3}
+    size: 4
+  - tag: Patio10
+    prefab: {fileID: 8685218652626159321, guid: 64eeb4a6a27fc3a4d875e1862ab5889c, type: 3}
+    size: 4
 --- !u!4 &1026794181
 Transform:
   m_ObjectHideFlags: 0
@@ -9864,6 +9961,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b2a502234e829c48bc7a2e877061cb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  props:
+    breakSFX: {fileID: 8300000, guid: 1805043d2e6d116498b75ed03995533e, type: 3}
+    crashSFX: {fileID: 8300000, guid: 01687f519205f2e4a84e9d0c87a935b4, type: 3}
   uiSounds:
     clickSFX: {fileID: 8300000, guid: 72f03aacb8d360d4ebee95b8d61a7e2d, type: 3}
     deniedSFX: {fileID: 8300000, guid: 4ea0d3d0c94b6dd49af6b54ed55c93cc, type: 3}

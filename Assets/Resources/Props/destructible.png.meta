@@ -1,0 +1,2756 @@
+fileFormatVersion: 2
+guid: e00d6692d0cb89146b74090e35b950dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 780170147013620080
+    second: destructible_0
+  - first:
+      213: 8105059605239076981
+    second: destructible_1
+  - first:
+      213: 5010174849897564008
+    second: destructible_2
+  - first:
+      213: 416729502231949676
+    second: destructible_3
+  - first:
+      213: -1145134119027134529
+    second: destructible_4
+  - first:
+      213: -3337744742520577129
+    second: destructible_5
+  - first:
+      213: -2049207371209665028
+    second: destructible_6
+  - first:
+      213: -3876292232279456452
+    second: destructible_7
+  - first:
+      213: 10725369263605743
+    second: destructible_8
+  - first:
+      213: -2568358885914285781
+    second: destructible_9
+  - first:
+      213: 5952641508924760382
+    second: destructible_10
+  - first:
+      213: 4690438344573902106
+    second: destructible_11
+  - first:
+      213: -3632046507720140624
+    second: destructible_12
+  - first:
+      213: 1816520798905288294
+    second: destructible_13
+  - first:
+      213: -597755571190440094
+    second: destructible_14
+  - first:
+      213: -5971867113724534149
+    second: destructible_15
+  - first:
+      213: -5522226315581031625
+    second: destructible_16
+  - first:
+      213: 6125461344103374109
+    second: destructible_17
+  - first:
+      213: 7632388253008636144
+    second: destructible_18
+  - first:
+      213: -7484217408028084494
+    second: destructible_19
+  - first:
+      213: -1903358808945637000
+    second: destructible_20
+  - first:
+      213: 7635609596673127067
+    second: destructible_21
+  - first:
+      213: -2698860504970727479
+    second: destructible_22
+  - first:
+      213: -257852065427516046
+    second: destructible_23
+  - first:
+      213: -4777841540141176398
+    second: destructible_24
+  - first:
+      213: 3508846310709480529
+    second: destructible_25
+  - first:
+      213: -1245371307541172916
+    second: destructible_26
+  - first:
+      213: 8331907804611216236
+    second: destructible_27
+  - first:
+      213: 4912941938611033698
+    second: destructible_28
+  - first:
+      213: -593736143491047501
+    second: destructible_29
+  - first:
+      213: -3100082869721137807
+    second: destructible_30
+  - first:
+      213: -790538483107028060
+    second: destructible_31
+  - first:
+      213: 5269433175060070298
+    second: destructible_32
+  - first:
+      213: 204471804231943928
+    second: destructible_33
+  - first:
+      213: 243487754150722209
+    second: destructible_34
+  - first:
+      213: -5855008568217770729
+    second: destructible_35
+  - first:
+      213: 6872177346995153650
+    second: destructible_36
+  - first:
+      213: 5168746238027840235
+    second: destructible_37
+  - first:
+      213: 4827573824065527064
+    second: destructible_38
+  - first:
+      213: 2840116945247717710
+    second: destructible_39
+  - first:
+      213: -1797348786935863181
+    second: destructible_40
+  - first:
+      213: -8610824798489165730
+    second: destructible_41
+  - first:
+      213: 3945729970233019372
+    second: destructible_42
+  - first:
+      213: 1583717781763024468
+    second: destructible_43
+  - first:
+      213: -3808910874539994058
+    second: destructible_44
+  - first:
+      213: 5208705539546342832
+    second: destructible_45
+  - first:
+      213: -5333283780603800435
+    second: destructible_46
+  - first:
+      213: 356236656306444013
+    second: destructible_47
+  - first:
+      213: -5081813569311643010
+    second: destructible_48
+  - first:
+      213: 6120479118953219465
+    second: destructible_49
+  - first:
+      213: 2096360275874469004
+    second: destructible_50
+  - first:
+      213: 3880217167951384629
+    second: destructible_51
+  - first:
+      213: -3889533351742541179
+    second: destructible_52
+  - first:
+      213: 3173974498942212221
+    second: destructible_53
+  - first:
+      213: 6682592915933654174
+    second: destructible_54
+  - first:
+      213: 1207080622246177970
+    second: destructible_55
+  - first:
+      213: 6833289792800779356
+    second: destructible_56
+  - first:
+      213: -1910690324712949283
+    second: destructible_57
+  - first:
+      213: 6175995302316484895
+    second: destructible_58
+  - first:
+      213: 3769435488223879035
+    second: destructible_59
+  - first:
+      213: -8434269376117443751
+    second: destructible_60
+  - first:
+      213: -8195804445846550053
+    second: destructible_61
+  - first:
+      213: 4954659733780203139
+    second: destructible_62
+  - first:
+      213: -4182210982963277634
+    second: destructible_63
+  - first:
+      213: 7056242024372473107
+    second: destructible_64
+  - first:
+      213: 5229494671330082938
+    second: destructible_65
+  - first:
+      213: -762607027923337754
+    second: destructible_66
+  - first:
+      213: 3667777773169764776
+    second: destructible_67
+  - first:
+      213: -2658968997153389529
+    second: destructible_68
+  - first:
+      213: -5141868917221451302
+    second: destructible_69
+  - first:
+      213: -6369683961061547932
+    second: destructible_70
+  - first:
+      213: 3313276930555386413
+    second: destructible_71
+  - first:
+      213: 6599479205233259017
+    second: destructible_72
+  - first:
+      213: -5081242244370259852
+    second: destructible_73
+  - first:
+      213: 7014521090034751446
+    second: destructible_74
+  - first:
+      213: 1025795110278515310
+    second: destructible_75
+  - first:
+      213: -5454470543559923839
+    second: destructible_76
+  - first:
+      213: -8075723503401104603
+    second: destructible_77
+  - first:
+      213: -1794239327025730427
+    second: destructible_78
+  - first:
+      213: 7699392029228010440
+    second: destructible_79
+  - first:
+      213: -336179147636397870
+    second: destructible_80
+  - first:
+      213: -8287970952491653804
+    second: destructible_81
+  - first:
+      213: 1907754924643872093
+    second: destructible_82
+  - first:
+      213: -8199543025140696242
+    second: destructible_83
+  - first:
+      213: 1907076871784099832
+    second: destructible_84
+  - first:
+      213: -2568570263107762314
+    second: destructible_85
+  - first:
+      213: -7546047458259870721
+    second: destructible_86
+  - first:
+      213: 1694436721565209923
+    second: destructible_87
+  - first:
+      213: 4607305105421943425
+    second: destructible_88
+  - first:
+      213: 7729712107394124329
+    second: destructible_89
+  - first:
+      213: -541051818238626005
+    second: destructible_90
+  - first:
+      213: -8734866242088900563
+    second: destructible_91
+  - first:
+      213: -8904429898434828929
+    second: destructible_92
+  - first:
+      213: -4627427657139180049
+    second: destructible_93
+  - first:
+      213: -9146989139772618807
+    second: destructible_94
+  - first:
+      213: -6995488177925118430
+    second: destructible_95
+  - first:
+      213: -1118651815563998613
+    second: destructible_96
+  - first:
+      213: 451001267058436203
+    second: destructible_97
+  - first:
+      213: 1775366842682601553
+    second: destructible_98
+  - first:
+      213: 1283950368077696111
+    second: destructible_99
+  - first:
+      213: 956466705357007886
+    second: destructible_100
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: destructible_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 703
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0717c1d7d98b3da00800000000000000
+      internalID: 780170147013620080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 720
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57894adb4c4fa7070800000000000000
+      internalID: 8105059605239076981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_2
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 703
+        width: 67
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8678dbe1b77b78540800000000000000
+      internalID: 5010174849897564008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 656
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61f5fb364588c500800000000000000
+      internalID: 416729502231949676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_4
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 639
+        width: 67
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbf253ff59aab10f0800000000000000
+      internalID: -1145134119027134529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_5
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 656
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793222f37d2fda1d0800000000000000
+      internalID: -3337744742520577129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_6
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 639
+        width: 50
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf59fe7c0c0cf83e0800000000000000
+      internalID: -2049207371209665028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_7
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 678
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35806190c4a43ac0800000000000000
+      internalID: -3876292232279456452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_8
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 676
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7ca01aaaa162000800000000000000
+      internalID: 10725369263605743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_9
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 664
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b296c55733b5b5cd0800000000000000
+      internalID: -2568358885914285781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_10
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 639
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31a4b6f9e70c9250800000000000000
+      internalID: 5952641508924760382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_11
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 661
+        width: 49
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1dd239c2d8c71140800000000000000
+      internalID: 4690438344573902106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_12
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 672
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b894a3d1f0689dc0800000000000000
+      internalID: -3632046507720140624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_13
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 665
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666cbd1da04953910800000000000000
+      internalID: 1816520798905288294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_14
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 654
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26fdeac997854b7f0800000000000000
+      internalID: -597755571190440094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_15
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 639
+        width: 67
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b72ac98108aaf1da0800000000000000
+      internalID: -5971867113724534149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_16
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 650
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b7a7a8c6c1d53b0800000000000000
+      internalID: -5522226315581031625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_17
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 654
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d1bac63a2020550800000000000000
+      internalID: 6125461344103374109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_18
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 656
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8a1709da0bbe960800000000000000
+      internalID: 7632388253008636144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_19
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 665
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6f0b4abe7b22890800000000000000
+      internalID: -7484217408028084494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_20
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 639
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8794fa86f39e595e0800000000000000
+      internalID: -1903358808945637000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_21
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 593
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92f345197227f960800000000000000
+      internalID: 7635609596673127067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_22
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 575
+        width: 67
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf63ee7ba8bb8ad0800000000000000
+      internalID: -2698860504970727479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_23
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 575
+        width: 39
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2759793a9eceb6cf0800000000000000
+      internalID: -257852065427516046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_24
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 529
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9a7ceee62b1bdb0800000000000000
+      internalID: -4777841540141176398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_25
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 511
+        width: 67
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c4741012de1b030800000000000000
+      internalID: 3508846310709480529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_26
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 529
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d6b80e46d87bee0800000000000000
+      internalID: -1245371307541172916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_27
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 511
+        width: 53
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6308230102e0a370800000000000000
+      internalID: 8331907804611216236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_28
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 540
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266970dc9a64e2440800000000000000
+      internalID: 4912941938611033698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_29
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 543
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bfd7ec8f10a2c7f0800000000000000
+      internalID: -593736143491047501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_30
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 511
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d7fff0e0b4af4d0800000000000000
+      internalID: -3100082869721137807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_31
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 511
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3212520717705f0800000000000000
+      internalID: -790538483107028060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_32
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 511
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f3d17dd89c02940800000000000000
+      internalID: 5269433175060070298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_33
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 524
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f604d9c50e66d200800000000000000
+      internalID: 204471804231943928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_34
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 527
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aabf4582da016300800000000000000
+      internalID: 243487754150722209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_35
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 534
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715e2867ab4debea0800000000000000
+      internalID: -5855008568217770729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_36
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 524
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fae12103e0ee5f50800000000000000
+      internalID: 6872177346995153650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_37
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 526
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea39cb71531bb740800000000000000
+      internalID: 5168746238027840235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_38
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 526
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d566eb0dcfef240800000000000000
+      internalID: 4827573824065527064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_39
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 511
+        width: 37
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49ce0a605f1a6720800000000000000
+      internalID: 2840116945247717710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_40
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 447
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37865311dc88e07e0800000000000000
+      internalID: -1797348786935863181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_41
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 470
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50cde6c774308880800000000000000
+      internalID: -8610824798489165730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_42
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 447
+        width: 67
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb0a57a08c02c630800000000000000
+      internalID: 3945729970233019372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_43
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 419
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456647e7eee7af510800000000000000
+      internalID: 1583717781763024468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_44
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 424
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634dbe57db7042bc0800000000000000
+      internalID: -3808910874539994058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_45
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 427
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5e440671a094840800000000000000
+      internalID: 5208705539546342832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_46
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 383
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8412c298ae5cf5b0800000000000000
+      internalID: -5333283780603800435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_47
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 406
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de65e1bf95b91f400800000000000000
+      internalID: 356236656306444013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_48
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 406
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a6b6abb75c979b0800000000000000
+      internalID: -5081813569311643010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_49
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 412
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985076cb45f40f450800000000000000
+      internalID: 6120479118953219465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_50
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 406
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c84dcbc5094c71d10800000000000000
+      internalID: 2096360275874469004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_51
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 414
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5305d1bb4fc49d530800000000000000
+      internalID: 3880217167951384629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_52
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 383
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582f953360a950ac0800000000000000
+      internalID: -3889533351742541179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_53
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 406
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7859978df83c0c20800000000000000
+      internalID: 3173974498942212221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_54
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 383
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c64c4e9d65dbc50800000000000000
+      internalID: 6682592915933654174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_55
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 406
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bcad383e6960c010800000000000000
+      internalID: 1207080622246177970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_56
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 406
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c613bbcd8b4de50800000000000000
+      internalID: 6833289792800779356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_57
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 407
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd975bfd54ddb75e0800000000000000
+      internalID: -1910690324712949283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_58
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 383
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f192e01710b85b550800000000000000
+      internalID: 6175995302316484895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_59
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 407
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fd55fea99bf4430800000000000000
+      internalID: 3769435488223879035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_60
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 383
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953709860b473fa80800000000000000
+      internalID: -8434269376117443751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_61
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 319
+        width: 42
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9cfbc9747a24e80800000000000000
+      internalID: -8195804445846550053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_62
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 341
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38686e6e6cc72c440800000000000000
+      internalID: 4954659733780203139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_63
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 319
+        width: 67
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb09cb0f44dc5f5c0800000000000000
+      internalID: -4182210982963277634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_64
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 277
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d87ef4cbecce160800000000000000
+      internalID: 7056242024372473107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_65
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 255
+        width: 67
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a708d6f42b5e29840800000000000000
+      internalID: 5229494671330082938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_66
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 277
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edb965d2fcaa65f0800000000000000
+      internalID: -762607027923337754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_67
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 255
+        width: 33
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a96bd4b37096e230800000000000000
+      internalID: 3667777773169764776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_68
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 277
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72445efe8c1791bd0800000000000000
+      internalID: -2658968997153389529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_69
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 285
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad9946b667964a8b0800000000000000
+      internalID: -5141868917221451302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_70
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 255
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4606c697f265a97a0800000000000000
+      internalID: -6369683961061547932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_71
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 277
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a104850df1bfd20800000000000000
+      internalID: 3313276930555386413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_72
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 281
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90271822f5f069b50800000000000000
+      internalID: 6599479205233259017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_73
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 277
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4702a9ea91dcb79b0800000000000000
+      internalID: -5081242244370259852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_74
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 276
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7d10154c5985160800000000000000
+      internalID: 7014521090034751446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_75
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 255
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6acb78c73b5c3e00800000000000000
+      internalID: 1025795110278515310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_76
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 274
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187674d80f3dd44b0800000000000000
+      internalID: -5454470543559923839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_77
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 255
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52b018bb2444def80800000000000000
+      internalID: -8075723503401104603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_78
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 191
+        width: 43
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c689e96d49917e0800000000000000
+      internalID: -1794239327025730427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_79
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 212
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cb0c98e14cb9da60800000000000000
+      internalID: 7699392029228010440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_80
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 191
+        width: 67
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d82d3ca8d6a55bf0800000000000000
+      internalID: -336179147636397870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_81
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 148
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455aafb84563bfc80800000000000000
+      internalID: -8287970952491653804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_82
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 127
+        width: 67
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d66e90ff4b97a10800000000000000
+      internalID: 1907754924643872093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_83
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 148
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4bf4f9cf0f553e80800000000000000
+      internalID: -8199543025140696242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_84
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 127
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ffed0e8f4c477a10800000000000000
+      internalID: 1907076871784099832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_85
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 148
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67784de54fa9a5cd0800000000000000
+      internalID: -2568570263107762314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_86
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 149
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb5e2041dd074790800000000000000
+      internalID: -7546047458259870721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_87
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 127
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34595438839d38710800000000000000
+      internalID: 1694436721565209923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_88
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 148
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182c484359f60ff30800000000000000
+      internalID: 4607305105421943425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_89
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 127
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a43493534754b60800000000000000
+      internalID: 7729712107394124329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_90
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 146
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27bec8ec3ccd78f0800000000000000
+      internalID: -541051818238626005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_91
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 148
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d286dbf9e6587c680800000000000000
+      internalID: -8734866242088900563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_92
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 127
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75ac606f2c1d6480800000000000000
+      internalID: -8904429898434828929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_93
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 63
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feda660201318cfb0800000000000000
+      internalID: -4627427657139180049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_94
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 88
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c74f7717dd5f0180800000000000000
+      internalID: -9146989139772618807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_95
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 88
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226245cd0980bee90800000000000000
+      internalID: -6995488177925118430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_96
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 0
+        width: 42
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a46f1c910c970f0800000000000000
+      internalID: -1118651815563998613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_97
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 24
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68e44c4347424600800000000000000
+      internalID: 451001267058436203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_98
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 0
+        width: 67
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1507a14bcbe53a810800000000000000
+      internalID: 1775366842682601553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_99
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 24
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cc08e9e0281d110800000000000000
+      internalID: 1283950368077696111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destructible_100
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 0
+        width: 67
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0cea44a66d064d00800000000000000
+      internalID: 956466705357007886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      destructible_0: 780170147013620080
+      destructible_1: 8105059605239076981
+      destructible_10: 5952641508924760382
+      destructible_100: 956466705357007886
+      destructible_11: 4690438344573902106
+      destructible_12: -3632046507720140624
+      destructible_13: 1816520798905288294
+      destructible_14: -597755571190440094
+      destructible_15: -5971867113724534149
+      destructible_16: -5522226315581031625
+      destructible_17: 6125461344103374109
+      destructible_18: 7632388253008636144
+      destructible_19: -7484217408028084494
+      destructible_2: 5010174849897564008
+      destructible_20: -1903358808945637000
+      destructible_21: 7635609596673127067
+      destructible_22: -2698860504970727479
+      destructible_23: -257852065427516046
+      destructible_24: -4777841540141176398
+      destructible_25: 3508846310709480529
+      destructible_26: -1245371307541172916
+      destructible_27: 8331907804611216236
+      destructible_28: 4912941938611033698
+      destructible_29: -593736143491047501
+      destructible_3: 416729502231949676
+      destructible_30: -3100082869721137807
+      destructible_31: -790538483107028060
+      destructible_32: 5269433175060070298
+      destructible_33: 204471804231943928
+      destructible_34: 243487754150722209
+      destructible_35: -5855008568217770729
+      destructible_36: 6872177346995153650
+      destructible_37: 5168746238027840235
+      destructible_38: 4827573824065527064
+      destructible_39: 2840116945247717710
+      destructible_4: -1145134119027134529
+      destructible_40: -1797348786935863181
+      destructible_41: -8610824798489165730
+      destructible_42: 3945729970233019372
+      destructible_43: 1583717781763024468
+      destructible_44: -3808910874539994058
+      destructible_45: 5208705539546342832
+      destructible_46: -5333283780603800435
+      destructible_47: 356236656306444013
+      destructible_48: -5081813569311643010
+      destructible_49: 6120479118953219465
+      destructible_5: -3337744742520577129
+      destructible_50: 2096360275874469004
+      destructible_51: 3880217167951384629
+      destructible_52: -3889533351742541179
+      destructible_53: 3173974498942212221
+      destructible_54: 6682592915933654174
+      destructible_55: 1207080622246177970
+      destructible_56: 6833289792800779356
+      destructible_57: -1910690324712949283
+      destructible_58: 6175995302316484895
+      destructible_59: 3769435488223879035
+      destructible_6: -2049207371209665028
+      destructible_60: -8434269376117443751
+      destructible_61: -8195804445846550053
+      destructible_62: 4954659733780203139
+      destructible_63: -4182210982963277634
+      destructible_64: 7056242024372473107
+      destructible_65: 5229494671330082938
+      destructible_66: -762607027923337754
+      destructible_67: 3667777773169764776
+      destructible_68: -2658968997153389529
+      destructible_69: -5141868917221451302
+      destructible_7: -3876292232279456452
+      destructible_70: -6369683961061547932
+      destructible_71: 3313276930555386413
+      destructible_72: 6599479205233259017
+      destructible_73: -5081242244370259852
+      destructible_74: 7014521090034751446
+      destructible_75: 1025795110278515310
+      destructible_76: -5454470543559923839
+      destructible_77: -8075723503401104603
+      destructible_78: -1794239327025730427
+      destructible_79: 7699392029228010440
+      destructible_8: 10725369263605743
+      destructible_80: -336179147636397870
+      destructible_81: -8287970952491653804
+      destructible_82: 1907754924643872093
+      destructible_83: -8199543025140696242
+      destructible_84: 1907076871784099832
+      destructible_85: -2568570263107762314
+      destructible_86: -7546047458259870721
+      destructible_87: 1694436721565209923
+      destructible_88: 4607305105421943425
+      destructible_89: 7729712107394124329
+      destructible_9: -2568358885914285781
+      destructible_90: -541051818238626005
+      destructible_91: -8734866242088900563
+      destructible_92: -8904429898434828929
+      destructible_93: -4627427657139180049
+      destructible_94: -9146989139772618807
+      destructible_95: -6995488177925118430
+      destructible_96: -1118651815563998613
+      destructible_97: 451001267058436203
+      destructible_98: 1775366842682601553
+      destructible_99: 1283950368077696111
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

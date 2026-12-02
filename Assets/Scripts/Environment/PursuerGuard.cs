@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// Controla o guarda perseguidor.
-/// Reproduz o rastro historico do jogador: ganha terreno quando ele erra (dano ou travamento)
+/// Corre atras do jogador pelo chao, pulando e escalando o que encontra: ganha terreno quando ele erra (dano ou travamento)
 /// e perde terreno quando ele corre limpo ou derrota inimigos, ate sair da tela e ser despistado.
 /// Na ultima vida, errar com o guarda na cola resulta em captura.
 /// </summary>
@@ -78,14 +78,37 @@ public class PursuerGuard : MonoBehaviour
     [Tooltip("Cada volta do guarda multiplica as perdas acima por este valor: fica mais dificil despista-lo.")]
     [Range(0.3f, 1f)]
     [SerializeField] private float persistenceFactor = 0.8f;
+    [Header("Algemas (risco enquanto ele persegue)")]
+    [Tooltip("Segundos ate o guarda alcancar o jogador colado nele.")]
+    [SerializeField] private float gripTimeClose = 7f;
+    [Tooltip("Segundos ate alcancar com o guarda na borda da tela.")]
+    [SerializeField] private float gripTimeFar = 16f;
+    [Tooltip("Aviso antes do bote (segundos).")]
+    [SerializeField] private float strikeWarning = 0.9f;
+    [Tooltip("Distancia de onde ele parte para a investida.")]
+    [SerializeField] private float strikeDistance = 5.5f;
+    [Tooltip("Velocidade da investida alem da corrida do jogador.")]
+    [SerializeField] private float dashSpeedBonus = 12f;
+    [Tooltip("Alcance maximo da investida.")]
+    [SerializeField] private float dashMaxDistance = 12f;
+    [Tooltip("Tempo atordoado depois de errar a investida (segundos).")]
+    [SerializeField] private float missStun = 1.2f;
+    [Tooltip("Tempo parado depois de acertar (segundos).")]
+    [SerializeField] private float hitStun = 0.5f;
+    [Tooltip("Quanto da barra cada inimigo derrotado esvazia.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float enemyGripRelief = 0.25f;
+    [Tooltip("Moedas por despistar o guarda logo (cai ate o minimo com o tempo).")]
+    [SerializeField] private Vector2Int escapeReward = new Vector2Int(10, 50);
+    [Tooltip("Perseguicao a partir da qual a recompensa e a minima (segundos).")]
+    [SerializeField] private float escapeRewardTime = 25f;
+
     [Tooltip("Na ultima vida, um erro com o guarda despistado traz ele de volta em vez de encerrar a partida.")]
     [SerializeField] private bool allowSecondChance = false;
 
     // Componentes internos
     private Rigidbody2D rb;
 
-    // Historico do caminho percorrido pelo jogador
-    private readonly List<Vector3> playerTrailHistory = new List<Vector3>();
 
     // Variaveis de controle e estado
     private bool isPursuing = false;
@@ -103,8 +126,23 @@ public class PursuerGuard : MonoBehaviour
     private PlayerController playerController;
 
     private bool isCatching = false;
+    private float grip;
+    private bool striking;
+    private float pursuitTime;
+    private VfxInstance warning;
+    private VfxInstance stars;
 
     public bool IsPursuing => isPursuing;
+
+    /// <summary>De 0 a 1: cheia, o guarda da o bote e tira uma vida.</summary>
+    public float Grip => grip;
+
+    /// <summary>O bote foi anunciado e vai acontecer.</summary>
+    public bool IsStriking => striking;
+
+    /// <summary>Investidas que acertaram e que o jogador desviou nesta partida.</summary>
+    public int StrikeHits { get; private set; }
+    public int StrikeMisses { get; private set; }
 
     /// <summary>
     /// Perigo de 0 (fora da tela) a 1 (colado no jogador ou capturando).
@@ -146,10 +184,11 @@ public class PursuerGuard : MonoBehaviour
         }
 
         rb = GetComponent<Rigidbody2D>();
+        MeasureBody();
         currentDistanceX = hiddenDistanceX;
         targetDistanceX = hiddenDistanceX;
 
-        // O guarda segue o rastro por posicao: nao precisa de fisica nem deve empurrar o jogador/objetos
+        // O guarda se move por codigo: nao precisa de fisica nem deve empurrar o jogador/objetos
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.linearVelocity = Vector2.zero;
         GetComponent<Collider2D>().isTrigger = true;
@@ -179,7 +218,7 @@ public class PursuerGuard : MonoBehaviour
             playerController = playerTransform.GetComponent<PlayerController>();
             lastPlayerPositionX = playerTransform.position.x;
             transform.position = new Vector3(playerTransform.position.x - hiddenDistanceX, playerTransform.position.y, transform.position.z);
-            playerTrailHistory.Add(playerTransform.position);
+            PlaceOnGround();
         }
     }
 
@@ -199,9 +238,6 @@ public class PursuerGuard : MonoBehaviour
 
         if (Time.deltaTime <= 0f) return;
 
-        // 1. Grava a movimentacao do jogador
-        RecordPlayerPosition();
-
         // 2. Verifica se o jogador parou de se mover no eixo X (bateu na parede)
         CheckIfPlayerIsStuck();
 
@@ -209,12 +245,13 @@ public class PursuerGuard : MonoBehaviour
         UpdateLostGround();
 
         // 4. Atualiza a distancia horizontal
-        UpdateDistanceAndApproach();
+        if (!striking) UpdateDistanceAndApproach();
+        UpdateGrip();
 
-        // 5. Move o guarda pelo rastro e checa captura
-        if (rb.simulated)
+        // 5. Corre atras do jogador e checa captura
+        if (rb.simulated && !striking)
         {
-            FollowRecordedTrail();
+            Run(Time.deltaTime);
             CheckCatchCondition();
         }
     }
@@ -320,68 +357,250 @@ public class PursuerGuard : MonoBehaviour
         return true;
     }
 
-    /// <summary>
-    /// Grava a posicao do jogador no rastro e descarta pontos antigos.
-    /// </summary>
-    private void RecordPlayerPosition()
+    #region CORRIDA
+
+    private const float Gravity = 45f;
+    private const float ClimbSpeed = 9f;
+    private const float MaxObstacle = 7f;
+
+    private float velocityY;
+    private bool grounded;
+    private float feetOffset = 1.3f;
+    private Vector3 baseScale = Vector3.one;
+    private float halfWidth = 0.7f;
+    private float bodyHeight = 2.2f;
+
+    private static int SolidMask => LayerMask.GetMask("Ground", "Wall");
+    private static int GroundMask => LayerMask.GetMask("Ground");
+
+    private float Feet => transform.position.y - feetOffset;
+
+    private void MeasureBody()
     {
-        Vector3 currentPos = playerTransform.position;
+        baseScale = transform.localScale;
+        CapsuleCollider2D capsule = GetComponent<CapsuleCollider2D>();
+        if (capsule == null) return;
 
-        if (playerTrailHistory.Count == 0 || Vector3.Distance(playerTrailHistory[playerTrailHistory.Count - 1], currentPos) > 0.05f)
-        {
-            playerTrailHistory.Add(currentPos);
-        }
+        Vector3 scale = transform.lossyScale;
+        feetOffset = -(capsule.offset.y - capsule.size.y * 0.5f) * scale.y;
 
-        // Relativo ao jogador: o guarda fica parado enquanto escondido e o rastro cresceria sem limite
-        float purgeBoundaryX = currentPos.x - GetHideDistance() - 5f;
-        while (playerTrailHistory.Count > 0 && playerTrailHistory[0].x < purgeBoundaryX)
-        {
-            playerTrailHistory.RemoveAt(0);
-        }
+        // Apoia pelos pes desenhados: a base do colisor fica abaixo deles e o guarda pareceria flutuar
+        Sprite drawing = spriteRenderer != null ? spriteRenderer.sprite : null;
+        if (drawing != null) feetOffset = -drawing.bounds.min.y * scale.y;
+        bodyHeight = capsule.size.y * scale.y * 0.9f;
+        // O desenho correndo e largo: para bater em paredes vale o tronco
+        halfWidth = capsule.size.x * scale.x * 0.25f;
     }
 
     /// <summary>
-    /// Move o guarda interpolando pelos pontos historicos gravados.
+    /// Poe o guarda de pe no chao, na distancia atual do jogador.
     /// </summary>
-    private void FollowRecordedTrail()
+    private void PlaceOnGround()
     {
-        if (playerTrailHistory.Count == 0) return;
+        if (playerTransform == null) return;
 
-        float desiredX = playerTransform.position.x - currentDistanceX;
+        crouching = false;
+        float x = playerTransform.position.x - currentDistanceX;
+        float feet = FindFloor(x, playerTransform.position.y + 4f);
+        if (float.IsNaN(feet)) feet = playerTransform.position.y - 1f;
 
-        Vector3 targetPosition = Vector3.zero;
-        bool foundSegment = false;
+        transform.position = new Vector3(x, feet + feetOffset, transform.position.z);
+        velocityY = 0f;
+        grounded = true;
+    }
 
-        for (int i = 0; i < playerTrailHistory.Count - 1; i++)
+    private const float Skin = 0.03f;
+
+    // Abaixado ele passa por vaos de 2 de altura, como o jogador
+    private const float CrouchHeight = 1.6f;
+    private const float StuckTeleport = 1.2f;
+
+    private bool crouching;
+    private float stuckTime;
+
+    private float Height => crouching ? CrouchHeight : bodyHeight;
+
+    private Vector2 BodySize => new Vector2(halfWidth * 2f, Height - 0.1f);
+
+    private Vector2 BodyCenter(float x, float feet) => new Vector2(x, feet + 0.05f + Height * 0.5f);
+
+    // Varre o corpo inteiro numa direcao: devolve a distancia livre (ou a pedida, se nada bloquear)
+    private float Sweep(float x, float feet, Vector2 direction, float distance, int mask)
+    {
+        float nearest = NearestHit(Physics2D.BoxCastAll(BodyCenter(x, feet), BodySize, 0f, direction, distance + Skin, mask), -direction, out _);
+        return float.IsNaN(nearest) ? distance : Mathf.Max(0f, nearest - Skin);
+    }
+
+    // Primeiro contato de verdade: ignora o que ja estava encostado no inicio e superficies viradas para o outro lado
+    private static float NearestHit(RaycastHit2D[] hits, Vector2 facing, out float pointY)
+    {
+        float best = float.NaN;
+        pointY = float.NaN;
+        foreach (RaycastHit2D hit in hits)
         {
-            Vector3 pointA = playerTrailHistory[i];
-            Vector3 pointB = playerTrailHistory[i + 1];
-
-            if (pointA.x <= desiredX && pointB.x >= desiredX)
+            if (hit.distance <= 0f || Vector2.Dot(hit.normal, facing) < 0.5f) continue;
+            if (float.IsNaN(best) || hit.distance < best)
             {
-                float segmentLength = pointB.x - pointA.x;
-                float t = segmentLength > 0.001f ? (desiredX - pointA.x) / segmentLength : 0f;
-
-                targetPosition = Vector3.Lerp(pointA, pointB, t);
-                foundSegment = true;
-                break;
+                best = hit.distance;
+                pointY = hit.point.y;
             }
         }
+        return best;
+    }
 
-        if (!foundSegment)
+    // Chao sob os pes, procurando de um pouco acima deles (NaN se nao houver)
+    private float GroundUnder(float x, float feet, float depth)
+    {
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(new Vector2(x, feet + 0.35f), new Vector2(halfWidth * 1.6f, 0.1f), 0f, Vector2.down, depth + 0.35f, GroundMask);
+        NearestHit(hits, Vector2.up, out float top);
+        return top;
+    }
+
+    /// <summary>
+    /// Corre pelo chao ate a distancia desejada: pula obstaculos, escala paredes e cai em buracos.
+    /// </summary>
+    private void Run(float dt)
+    {
+        if (dt <= 0f || playerTransform == null) return;
+
+        float x = transform.position.x;
+        float feet = Feet;
+        float targetX = playerTransform.position.x - currentDistanceX;
+        float runSpeed = playerController != null ? playerController.CurrentMoveSpeed : 10f;
+
+        // Atras do ponto desejado corre mais que o jogador para recuperar; a frente, freia
+        float dx = targetX - x;
+        float maxStep = (runSpeed + (Mathf.Abs(dx) > 4f ? 30f : 12f)) * dt;
+        float step = Mathf.Clamp(dx, -maxStep, maxStep);
+
+        // Parede a frente: encosta nela. Se o que bloqueia e um teto baixo, passa abaixado
+        bool blocked = false;
+        bool wasCrouching = crouching;
+        crouching = false;
+        if (step > 0f)
         {
-            if (desiredX < playerTrailHistory[0].x)
+            float free = Sweep(x, feet, Vector2.right, step, SolidMask);
+            if (free < step - 0.001f && grounded)
             {
-                targetPosition = new Vector3(desiredX, playerTrailHistory[0].y, transform.position.z);
+                crouching = true;
+                float low = Sweep(x, feet, Vector2.right, step, SolidMask);
+                if (low > free) free = low;
+                else crouching = false;
+            }
+            blocked = free < step - 0.001f;
+            step = free;
+        }
+
+        // Continua abaixado enquanto houver teto baixo em cima
+        if (!crouching && wasCrouching && grounded && Sweep(x + step, feet, Vector2.up, bodyHeight - CrouchHeight, GroundMask) < bodyHeight - CrouchHeight) crouching = true;
+        x += step;
+
+        // Preso longe da vista: reaparece no chao atras do jogador
+        stuckTime = dx > 1f && step < dx * 0.05f ? stuckTime + dt : 0f;
+        if (stuckTime > StuckTeleport && !IsOnScreen(x))
+        {
+            stuckTime = 0f;
+            PlaceOnGround();
+            return;
+        }
+
+        if (grounded)
+        {
+            // Obstaculo logo a frente: pula na altura certa para passar
+            float look = halfWidth + Mathf.Max(1.2f, runSpeed * 0.2f);
+            float obstacle = ObstacleHeight(x, feet, look);
+            if ((obstacle > 0.35f || blocked) && !crouching && CanClear(x, feet, Mathf.Max(obstacle, 1f)))
+            {
+                velocityY = Mathf.Sqrt(2f * Gravity * (Mathf.Max(obstacle, 1f) + 0.6f));
+                grounded = false;
             }
             else
             {
-                targetPosition = playerTrailHistory[playerTrailHistory.Count - 1];
+                float ground = GroundUnder(x, feet, 1.2f);
+                if (float.IsNaN(ground)) grounded = false;
+                else feet = ground;
             }
         }
 
-        transform.position = new Vector3(targetPosition.x, targetPosition.y, transform.position.z);
+        if (!grounded)
+        {
+            // Encostado numa parede no ar: escala, se houver espaco para passar por cima dela
+            if (blocked && velocityY < ClimbSpeed && CanClear(x, feet, ObstacleHeight(x, feet, halfWidth + 0.3f))) velocityY = ClimbSpeed;
+
+            velocityY -= Gravity * dt;
+            float move = velocityY * dt;
+
+            if (move > 0f)
+            {
+                float free = Sweep(x, feet, Vector2.up, move, GroundMask);
+                if (free < move) velocityY = 0f;
+                feet += free;
+            }
+            else
+            {
+                float ground = GroundUnder(x, feet, -move);
+                if (!float.IsNaN(ground) && ground <= feet + 0.05f)
+                {
+                    feet = ground;
+                    velocityY = 0f;
+                    grounded = true;
+                }
+                else feet += move;
+            }
+
+            // Caiu fora do mapa: volta para o chao perto do jogador
+            if (feet < playerTransform.position.y - 20f)
+            {
+                PlaceOnGround();
+                return;
+            }
+        }
+
+        transform.position = new Vector3(x, feet + feetOffset, transform.position.z);
+        if (!striking) transform.localScale = new Vector3(baseScale.x, baseScale.y * (crouching ? 0.78f : 1f), baseScale.z);
     }
+
+    private bool IsOnScreen(float x)
+    {
+        if (mainCamera == null) mainCamera = Camera.main;
+        if (mainCamera == null) return true;
+        float half = mainCamera.orthographicSize * mainCamera.aspect;
+        return Mathf.Abs(x - mainCamera.transform.position.x) < half + halfWidth * 2f;
+    }
+
+    // Ha espaco sob o teto para subir ate o topo do obstaculo com o corpo inteiro?
+    private bool CanClear(float x, float feet, float height)
+    {
+        if (height >= MaxObstacle) return false;
+        float room = Sweep(x, feet, Vector2.up, height + 0.3f, GroundMask);
+        return room >= height + 0.25f;
+    }
+
+    // Piso numa coluna. Se a busca comeca dentro do terreno, o raio acha a borda de baixo (virada para baixo):
+    // entao recomeca mais acima. Fica abaixo do teto das fases (que vai de 12 a 16)
+    private static float FindFloor(float x, float fromY)
+    {
+        for (float start = Mathf.Min(fromY, 11.5f); start <= 11.5f; start += 2.5f)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, start), Vector2.down, 40f, GroundMask);
+            if (hit.collider != null && hit.distance > 0f && hit.normal.y > 0.5f) return hit.point.y;
+        }
+        return float.NaN;
+    }
+
+    // Altura do que esta logo a frente (0 se o caminho esta livre)
+    private float ObstacleHeight(float x, float feet, float reach)
+    {
+        if (Physics2D.Raycast(new Vector2(x, feet + 0.3f), Vector2.right, reach, SolidMask).collider == null) return 0f;
+
+        for (float h = 0.8f; h <= MaxObstacle; h += 0.5f)
+        {
+            if (Physics2D.Raycast(new Vector2(x, feet + h), Vector2.right, reach, SolidMask).collider == null) return h;
+        }
+        return MaxObstacle;
+    }
+
+    #endregion
 
     /// <summary>
     /// Checa se o guarda alcancou o jogador para disparar a captura.
@@ -434,6 +653,7 @@ public class PursuerGuard : MonoBehaviour
         if (isPursuing && !isCatching)
         {
             targetDistanceX += enemyDefeatedLoss * lossMultiplier;
+            if (!striking) grip = Mathf.Max(0f, grip - enemyGripRelief);
         }
     }
 
@@ -461,6 +681,7 @@ public class PursuerGuard : MonoBehaviour
         Invoke(nameof(PlayAlert), AlertDelay);
 
         isPursuing = true;
+        pursuitTime = 0f;
         targetDistanceX = distance;
         lossMultiplier = Mathf.Pow(persistenceFactor, pursuitCount);
         pursuitCount++;
@@ -469,7 +690,7 @@ public class PursuerGuard : MonoBehaviour
         currentDistanceX = Mathf.Min(currentDistanceX, GetEntryDistance());
 
         rb.simulated = true;
-        FollowRecordedTrail();
+        PlaceOnGround();
 
         if (spriteRenderer != null)
         {
@@ -560,8 +781,10 @@ public class PursuerGuard : MonoBehaviour
         {
             MissionManager.Report(MissionType.Escapes);
             Vfx.Attach("question-mark", transform, new Vector3(0.6f, 1.5f, 0f), 1.1f, false, 8);
+            RewardEscape();
         }
         isPursuing = false;
+        CancelStrike();
     }
 
     /// <summary>
@@ -572,6 +795,7 @@ public class PursuerGuard : MonoBehaviour
         if (isCatching || playerTransform == null) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
+        CancelStrike();
         isCatching = true;
         isPursuing = false;
         if (ComboManager.Instance != null) ComboManager.Instance.Break();
@@ -607,6 +831,7 @@ public class PursuerGuard : MonoBehaviour
         CancelInvoke();
         if (isCatching && spriteRenderer != null) spriteRenderer.sortingOrder -= 1;
 
+        CancelStrike();
         isCatching = false;
         isPursuing = false;
         isPlayerStuckOnWall = false;
@@ -622,24 +847,23 @@ public class PursuerGuard : MonoBehaviour
         }
 
         currentDistanceX = targetDistanceX = GetHideDistance();
-        playerTrailHistory.Clear();
-        playerTrailHistory.Add(playerTransform.position);
+        PlaceOnGround();
         lastPlayerPositionX = playerTransform.position.x;
     }
 
     private IEnumerator CatchRoutine()
     {
-        Vector3 baseScale = transform.localScale;
+        Vector3 baseScale = this.baseScale;
 
         // Se o jogador foi pego no ar, cai ate o chao enquanto o guarda chega
         float dropRemaining = playerController != null ? playerController.GetDistanceToGround() : 0f;
         float fallSpeed = 0f;
 
-        // 1. De longe, corre pelo rastro do jogador ate a distancia do bote
+        // 1. De longe, corre ate a distancia do bote
         while (currentDistanceX > lungeTriggerDistance)
         {
             currentDistanceX = Mathf.MoveTowards(currentDistanceX, lungeTriggerDistance, Mathf.Max(1f, captureRunSpeed) * Time.deltaTime);
-            FollowRecordedTrail();
+            Run(Time.deltaTime);
             DropPlayer(ref dropRemaining, ref fallSpeed);
             yield return null;
         }
@@ -699,6 +923,152 @@ public class PursuerGuard : MonoBehaviour
             GameManager.Instance.GameOver();
         }
     }
+
+    #region ALGEMAS
+
+    // Perto do jogador a barra enche: cheia, o guarda avisa e da o bote
+    private void UpdateGrip()
+    {
+        if (!isPursuing || isCatching || striking) return;
+
+        pursuitTime += Time.deltaTime;
+
+        // Disfarce e tempo parado: ele nao reconhece nem reage
+        PowerUpManager powers = PowerUpManager.Instance;
+        if (isFrozen || (powers != null && (powers.IsDisguised || powers.IsTimeStopped))) return;
+
+        float time = Mathf.Lerp(gripTimeFar, gripTimeClose, ThreatLevel);
+        grip = Mathf.Min(1f, grip + Time.deltaTime / Mathf.Max(0.5f, time));
+        if (grip >= 1f) StartCoroutine(StrikeRoutine());
+    }
+
+    private IEnumerator StrikeRoutine()
+    {
+        striking = true;
+        warning = Vfx.Attach("danger-exclamation", transform, new Vector3(0.6f, 1.6f, 0f), 1.3f, false, 8);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(alertSFX, 1.25f);
+        if (playerController == null) playerController = playerTransform.GetComponent<PlayerController>();
+        Vector3 baseScale = this.baseScale;
+
+        // 1. Aviso: chega perto e se prepara, agachando
+        float elapsed = 0f;
+        while (elapsed < strikeWarning)
+        {
+            elapsed += Time.deltaTime;
+            currentDistanceX = Mathf.MoveTowards(currentDistanceX, strikeDistance, 8f * Time.deltaTime);
+            Run(Time.deltaTime);
+
+            float crouch = Mathf.Min(1f, elapsed / (strikeWarning * 0.6f)) * 0.14f;
+            transform.localScale = Vector3.Scale(baseScale, new Vector3(1f + crouch, 1f - crouch, 1f));
+            if (spriteRenderer != null) spriteRenderer.color = Color.Lerp(Color.white, new Color(1f, 0.45f, 0.4f), Mathf.PingPong(elapsed * 8f, 1f));
+            yield return null;
+        }
+
+        if (spriteRenderer != null) spriteRenderer.color = Color.white;
+        if (!isPursuing || isCatching) yield break;
+
+        // 2. Investida em linha reta, na altura em que ele esta: pulando, o jogador passa por cima
+        float line = Feet;
+        float speed = (playerController != null ? playerController.CurrentMoveSpeed : 10f) + dashSpeedBonus;
+        float traveled = 0f;
+        bool hit = false;
+        Collider2D target = playerTransform.GetComponent<Collider2D>();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(grabSFX, 0.85f);
+
+        while (traveled < dashMaxDistance && transform.position.x < playerTransform.position.x + 1.5f)
+        {
+            float step = speed * Time.deltaTime;
+            float free = Sweep(transform.position.x, line, Vector2.right, step, SolidMask);
+            if (free < step - 0.001f) break;
+
+            traveled += step;
+            transform.position = new Vector3(transform.position.x + step, line + feetOffset, transform.position.z);
+            transform.localScale = Vector3.Scale(baseScale, new Vector3(1.2f, 0.8f, 1f));
+
+            // A investida e baixa, como um carrinho: pulando, o jogador passa por cima
+            Bounds body = new Bounds(new Vector3(transform.position.x, line + 0.7f, 0f), new Vector3(halfWidth * 1.4f, 1.2f, 1f));
+            if (target != null && body.Intersects(target.bounds))
+            {
+                hit = true;
+                break;
+            }
+            yield return null;
+        }
+
+        transform.localScale = baseScale;
+        warning = null;
+
+        // 3. Acertou: perde uma vida (o escudo segura). Na ultima vida, o dano chama a captura
+        if (hit)
+        {
+            StrikeHits++;
+            GameFeel.Instance.HitStop(0.05f);
+            if (playerController != null) playerController.TakeDamage(1);
+            if (isCatching) yield break;
+        }
+        else
+        {
+            // Errou: tropeca e fica atordoado enquanto o jogador se afasta
+            StrikeMisses++;
+            StopStars();
+            stars = Vfx.Attach("stun-stars", transform, new Vector3(0.4f, 1.4f, 0f), 1f, false, 8);
+            if (ScoreManager.Instance != null) ScoreManager.Instance.ShowWorldText(playerTransform.position + Vector3.up * 1.2f, "DESVIOU!", new Color(0.45f, 0.95f, 0.5f));
+        }
+
+        // Parado no mundo (caindo, se estiver no ar) durante o atordoamento
+        float stun = hit ? hitStun : missStun;
+        velocityY = 0f;
+        grounded = false;
+        elapsed = 0f;
+        while (elapsed < stun)
+        {
+            elapsed += Time.deltaTime;
+            currentDistanceX = playerTransform.position.x - transform.position.x;
+            Run(Time.deltaTime);
+            yield return null;
+        }
+
+        StopStars();
+        striking = false;
+        grip = 0f;
+        targetDistanceX = Mathf.Max(currentDistanceX, closestDistanceX + 2f);
+    }
+
+    // As estrelas repetem ate serem desligadas
+    private void StopStars()
+    {
+        if (stars != null && stars.IsAttachedTo(transform)) stars.Stop();
+        stars = null;
+    }
+
+    private void CancelStrike()
+    {
+        StopStars();
+        if (striking)
+        {
+            StopAllCoroutines();
+            if (spriteRenderer != null) spriteRenderer.color = Color.white;
+        }
+        striking = false;
+        grip = 0f;
+        if (warning != null && warning.IsAttachedTo(transform)) warning.Stop();
+        warning = null;
+    }
+
+    // Despistar rende moedas: mais quanto mais rapido
+    private void RewardEscape()
+    {
+        if (ScoreManager.Instance == null || GameManager.Instance == null || GameManager.Instance.IsGameOver) return;
+
+        float t = Mathf.Clamp01(pursuitTime / Mathf.Max(1f, escapeRewardTime));
+        int coins = Mathf.RoundToInt(Mathf.Lerp(escapeReward.y, escapeReward.x, t));
+        if (coins <= 0) return;
+
+        ScoreManager.Instance.AddCoins(coins);
+        ScoreManager.Instance.ShowWorldText(playerTransform.position + Vector3.up * 1.5f, "DESPISTADO! +" + coins, new Color(0.45f, 0.95f, 0.5f));
+    }
+
+    #endregion
 
     private void DropPlayer(ref float dropRemaining, ref float fallSpeed)
     {

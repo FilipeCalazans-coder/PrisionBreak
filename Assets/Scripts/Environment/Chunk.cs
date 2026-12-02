@@ -23,7 +23,8 @@ public class Chunk : MonoBehaviour
     /// </summary>
     public int GetDifficulty()
     {
-        return difficultyOverride >= 0 ? difficultyOverride : GetComponentsInChildren<Obstacle>(true).Length;
+        if (difficultyOverride >= 0) return difficultyOverride;
+        return GetComponentsInChildren<Obstacle>(true).Length + GetComponentsInChildren<PropSlot>(true).Length;
     }
 
     /// <summary>

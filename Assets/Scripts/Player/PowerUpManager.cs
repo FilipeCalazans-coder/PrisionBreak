@@ -28,6 +28,13 @@ public class PowerUpSettings
     [Tooltip("Distancia minima e maxima entre um poder e o proximo.")]
     public Vector2 spawnInterval = new Vector2(110f, 170f);
 
+    [Header("Coracoes")]
+    [Tooltip("Distancia ate o primeiro coracao (so aparece com vida faltando).")]
+    public float heartFirstDistance = 120f;
+    [Tooltip("Distancia entre coracoes: o primeiro valor com quase nenhuma vida, o segundo faltando so uma.")]
+    public Vector2 heartInterval = new Vector2(110f, 260f);
+    public AudioClip heartSFX;
+
     [Header("Ima")]
     public float magnetDuration = 8f;
     [Tooltip("Alcance da atracao de moedas.")]
@@ -531,7 +538,7 @@ public class PowerUpManager : MonoBehaviour
         if (ghostTimer > 0f) return;
 
         ghostTimer = GhostInterval;
-        FadingGhost.Spawn(playerSprite, IsFurious ? new Color(1f, 0.55f, 0.15f, 0.55f) : new Color(1f, 1f, 1f, 0.3f), 0.25f);
+        FadingGhost.Spawn(playerSprite, IsFurious ? new Color(1f, 0.6f, 0.2f, 0.35f) : new Color(1f, 1f, 1f, 0.3f), 0.25f);
     }
 
     private void UpdateVisuals()
@@ -572,7 +579,8 @@ public class PowerUpManager : MonoBehaviour
     {
         switch (form)
         {
-            case PowerUpType.Fury: return Color.Lerp(new Color(1f, 0.75f, 0.3f), new Color(1f, 0.4f, 0.25f), Mathf.PingPong(Time.time * 8f, 1f));
+            // Um calor leve: o personagem continua reconhecivel, quem mostra a furia e a aura
+            case PowerUpType.Fury: return Color.Lerp(new Color(1f, 0.9f, 0.75f), new Color(1f, 0.72f, 0.5f), Mathf.PingPong(Time.time * 6f, 1f));
             case PowerUpType.Disguise: return new Color(0.45f, 0.58f, 1f);
             case PowerUpType.IronBall: return new Color(0.62f, 0.64f, 0.72f);
             default: return originalColor;

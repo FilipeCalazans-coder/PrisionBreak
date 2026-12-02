@@ -43,7 +43,7 @@ public class BossGuard : MonoBehaviour
     {
         if (prefab != null) return prefab;
 
-        foreach (string tag in BiomeManager.Instance != null ? BiomeManager.Instance.GetCurrentGroundChunkTags() : new List<string>())
+        foreach (string tag in BiomeManager.Instance != null ? BiomeManager.Instance.AllChunkTags() : new List<string>())
         {
             GameObject chunk = ObjectPooler.Instance.GetPrefab(tag);
             RunnerEnemy runner = chunk != null ? chunk.GetComponentInChildren<RunnerEnemy>(true) : null;
@@ -219,7 +219,8 @@ public class BossGuard : MonoBehaviour
         position.x = player.transform.position.x + offset;
 
         // Pes no chao, mesmo com degraus
-        float feet = body != null ? (transform.position.y - body.bounds.min.y) : 1.7f;
+        // Pes desenhados no chao: a base do colisor fica abaixo deles e ele pareceria flutuar
+        float feet = sprite != null && sprite.sprite != null ? (transform.position.y - sprite.bounds.min.y) : 1.7f;
         float target = player.transform.position.y;
         if (RunEvents.TryGetFloor(position.x, out float floor)) target = floor + feet;
         position.y = dt > 0f ? Mathf.MoveTowards(position.y, target, 18f * dt) : target;

@@ -34,3 +34,4 @@ arcane/time-stop
 wind/sonic-boom
 ambient/broken-wire-sparks
 ambient/dust-motes
+status/haste (como fury-streaks, recolorido em laranja)

@@ -47,6 +47,12 @@ public class GameManager : MonoBehaviour
     [Header("Ambientacao da Prisao")]
     [SerializeField] private AmbienceSettings ambience = new AmbienceSettings();
 
+    [Header("Objetos de Cenario")]
+    [SerializeField] private PropSettings props = new PropSettings();
+
+    [Header("Biomas")]
+    [SerializeField] private BiomeVisualSettings biomeVisuals = new BiomeVisualSettings();
+
     [Header("Sons da Interface")]
     [SerializeField] private UISoundSettings uiSounds = new UISoundSettings();
 
@@ -81,6 +87,8 @@ public class GameManager : MonoBehaviour
     {
         gameObject.AddComponent<PrisonLighting>().Setup(ambience);
         gameObject.AddComponent<PrisonPostFX>().Setup(ambience);
+        gameObject.AddComponent<BiomeVisuals>().Setup(biomeVisuals);
+        gameObject.AddComponent<PropSpawner>().Setup(props);
 
         SetupStartMenu();
         SetupAudioSliders();

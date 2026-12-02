@@ -27,6 +27,13 @@ public class AttackHitbox : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Objetos do cenario nao sao inimigos, mas quebram com o soco
+        if (other.TryGetComponent(out SceneProp prop))
+        {
+            prop.Break((player != null) ? player.CurrentMoveSpeed : 0f, true);
+            return;
+        }
+
         if (!other.CompareTag(enemyTag)) return;
 
         Health enemyHealth = other.GetComponent<Health>();

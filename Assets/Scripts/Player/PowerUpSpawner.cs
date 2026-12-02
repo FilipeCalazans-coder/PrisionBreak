@@ -21,6 +21,8 @@ public class PowerUpSpawner : MonoBehaviour
     private static readonly List<PowerUpType> options = new List<PowerUpType>();
 
     private float nextSpawnX;
+    private float nextHeartX;
+    private PlayerController player;
     private float searchTimer;
     private bool started;
 
@@ -33,20 +35,45 @@ public class PowerUpSpawner : MonoBehaviour
         {
             started = true;
             nextSpawnX = transform.position.x + PowerUpManager.Instance.Settings.firstSpawnDistance;
+            nextHeartX = transform.position.x + PowerUpManager.Instance.Settings.heartFirstDistance;
+            player = GetComponent<PlayerController>();
         }
 
         searchTimer -= Time.deltaTime;
-        if (transform.position.x < nextSpawnX || searchTimer > 0f) return;
-
+        if (searchTimer > 0f) return;
         searchTimer = SearchInterval;
-        if (!TrySpawn()) return;
+
+        UpdateHearts();
+        if (transform.position.x < nextSpawnX || !TryTakeCoin(out Vector3 position)) return;
+
+        PowerUpPickup.Spawn(ChooseType(), position, GetComponent<SpriteRenderer>());
 
         Vector2 interval = PowerUpManager.Instance.Settings.spawnInterval;
         nextSpawnX = transform.position.x + Random.Range(interval.x, interval.y);
     }
 
-    private bool TrySpawn()
+    // Com vida faltando, um coracao aparece de tempos em tempos: mais cedo quanto menos vida
+    private void UpdateHearts()
     {
+        if (player == null || player.CurrentHealth >= player.MaxHealth)
+        {
+            // Vida cheia: o proximo so conta a partir do primeiro golpe
+            nextHeartX = Mathf.Max(nextHeartX, transform.position.x + PowerUpManager.Instance.Settings.heartInterval.x);
+            return;
+        }
+
+        if (transform.position.x < nextHeartX || HeartPickup.Active > 0 || !TryTakeCoin(out Vector3 position)) return;
+
+        HeartPickup.Spawn(position, GetComponent<SpriteRenderer>());
+        float missing = 1f - (float)player.CurrentHealth / player.MaxHealth;
+        Vector2 interval = PowerUpManager.Instance.Settings.heartInterval;
+        nextHeartX = transform.position.x + Mathf.Lerp(interval.y, interval.x, Mathf.InverseLerp(1f / player.MaxHealth, 1f, missing));
+    }
+
+    // Troca uma moeda que ainda vai entrar na tela: assim o item sempre fica num ponto alcancavel
+    private bool TryTakeCoin(out Vector3 position)
+    {
+        position = Vector3.zero;
         if (mainCamera == null) mainCamera = Camera.main;
         if (mainCamera == null) return false;
 
@@ -66,10 +93,8 @@ public class PowerUpSpawner : MonoBehaviour
         if (candidates.Count == 0) return false;
 
         Coin chosen = candidates[Random.Range(0, candidates.Count)];
-        Vector3 position = chosen.transform.position;
+        position = chosen.transform.position;
         chosen.gameObject.SetActive(false);
-
-        PowerUpPickup.Spawn(ChooseType(), position, GetComponent<SpriteRenderer>());
         return true;
     }
 

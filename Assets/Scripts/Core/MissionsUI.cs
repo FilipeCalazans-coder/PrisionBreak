@@ -31,13 +31,17 @@ public class MissionsUI : MonoBehaviour
     private readonly List<Row> rows = new List<Row>();
     private readonly List<GameObject> controlObjects = new List<GameObject>();
     private readonly List<GameObject> missionObjects = new List<GameObject>();
-    private Image controlsTab;
-    private Image missionsTab;
+    private const int ControlsPage = 0;
+    private const int MissionsPage = 1;
+    private const int CreditsTab = 2;
+
+    private readonly List<Image> tabs = new List<Image>();
+    private GameObject credits;
     private TextMeshProUGUI summary;
 
     #region CRIACAO
 
-    /// <summary>Aba MISSOES ao lado de CONTROLES, ocupando as mesmas linhas.</summary>
+    /// <summary>Abas MISSOES e CREDITOS ao lado de CONTROLES, ocupando as mesmas linhas.</summary>
     public static void CreateMenu(GameObject menuPanel, Sprite coin)
     {
         Transform panel = menuPanel != null ? menuPanel.transform : null;
@@ -48,14 +52,12 @@ public class MissionsUI : MonoBehaviour
         ui.kind = Kind.Menu;
         ui.style = title.GetComponentInChildren<TextMeshProUGUI>(true);
 
-        // Aba nova, copia do titulo dos controles
-        RectTransform tab = (RectTransform)Instantiate(title.gameObject, panel).transform;
-        tab.name = "Missoes_Titulo";
-        tab.SetSiblingIndex(title.GetSiblingIndex() + 1);
-        tab.anchoredPosition = title.anchoredPosition + new Vector2(title.sizeDelta.x + 12f, 0f);
-        tab.GetComponentInChildren<TextMeshProUGUI>(true).text = "MISSÕES";
-        ui.controlsTab = ui.MakeTab(title, false);
-        ui.missionsTab = ui.MakeTab(tab, true);
+        // Abas novas, copias do titulo dos controles
+        RectTransform missions = CloneTab(title, "Missoes_Titulo", "MISSÕES", 1);
+        RectTransform credits = CloneTab(title, "Creditos_Titulo", "CRÉDITOS", 2);
+        ui.MakeTab(title, ControlsPage);
+        ui.MakeTab(missions, MissionsPage);
+        ui.MakeTab(credits, CreditsTab);
 
         for (int i = 0; i < ControlRows.Length; i++)
         {
@@ -73,7 +75,15 @@ public class MissionsUI : MonoBehaviour
             ui.rows.Add(ui.BuildRow(box, coin, i < 3));
         }
 
-        ui.ShowTab(ScoreManager.Instance != null && ScoreManager.Instance.HighScoreDistance > 0);
+        // Ocupa a altura das quatro linhas
+        RectTransform first = panel.Find(ControlRows[0]) as RectTransform;
+        RectTransform last = panel.Find(ControlRows[ControlRows.Length - 1]) as RectTransform;
+        if (first != null && last != null)
+        {
+            ui.credits = CreditsPage.Create((RectTransform)panel, first.gameObject, ui.style, last.anchorMin.y, first.anchorMax.y);
+        }
+
+        ui.ShowTab(ScoreManager.Instance != null && ScoreManager.Instance.HighScoreDistance > 0 ? MissionsPage : ControlsPage);
         ui.Refresh();
     }
 
@@ -127,7 +137,17 @@ public class MissionsUI : MonoBehaviour
         return box;
     }
 
-    private Image MakeTab(RectTransform tab, bool missions)
+    private static RectTransform CloneTab(RectTransform title, string tabName, string text, int position)
+    {
+        RectTransform tab = (RectTransform)Instantiate(title.gameObject, title.parent).transform;
+        tab.name = tabName;
+        tab.SetSiblingIndex(title.GetSiblingIndex() + position);
+        tab.anchoredPosition = title.anchoredPosition + new Vector2((title.sizeDelta.x + 12f) * position, 0f);
+        tab.GetComponentInChildren<TextMeshProUGUI>(true).text = text;
+        return tab;
+    }
+
+    private void MakeTab(RectTransform tab, int page)
     {
         Image image = tab.GetComponent<Image>();
         image.raycastTarget = true;
@@ -136,9 +156,9 @@ public class MissionsUI : MonoBehaviour
         button.onClick.AddListener(() =>
         {
             UISounds.PlayClick();
-            ShowTab(missions);
+            ShowTab(page);
         });
-        return image;
+        tabs.Add(image);
     }
 
     private Row BuildRow(RectTransform box, Sprite coin, bool isMission)
@@ -188,12 +208,12 @@ public class MissionsUI : MonoBehaviour
         Refresh();
     }
 
-    private void ShowTab(bool missions)
+    private void ShowTab(int page)
     {
-        foreach (GameObject control in controlObjects) control.SetActive(!missions);
-        foreach (GameObject mission in missionObjects) mission.SetActive(missions);
-        controlsTab.color = missions ? TabOff : Color.white;
-        missionsTab.color = missions ? Color.white : TabOff;
+        foreach (GameObject control in controlObjects) control.SetActive(page == ControlsPage);
+        foreach (GameObject mission in missionObjects) mission.SetActive(page == MissionsPage);
+        if (credits != null) credits.SetActive(page == CreditsTab);
+        for (int i = 0; i < tabs.Count; i++) tabs[i].color = i == page ? Color.white : TabOff;
     }
 
     private void Refresh()

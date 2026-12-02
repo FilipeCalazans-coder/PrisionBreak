@@ -1,0 +1,15 @@
+Objetos de cenario - origem e licenca
+
+Os autores tambem aparecem no jogo, na aba CREDITOS do menu (CreditsPage.cs).
+
+warehouse.png     Warehouse / Factory, de ACTG - CC0
+                  https://actg.itch.io/warehouse-factory
+rough.png         Rough Industrial Combat Props, de Reactorcore - CC0
+                  https://opengameart.org/content/rough-industrial-combat-props
+destructible.png  Destructible Objects, de Elthen - uso comercial permitido, proibido em projetos de cripto/NFT
+                  https://elthen.itch.io/pixel-art-destructible-objects
+rat-run.png       Free Rat Pack, de Phewcumber - uso comercial permitido;
+                  nao revender nem redistribuir os arquivos, nao usar para treinar IA
+                  https://phewcumber.itch.io/rat-pack
+Assets/Resources/City     Night City, de stext25 - uso comercial permitido, nao revender
+                  https://stext25.itch.io/night-city

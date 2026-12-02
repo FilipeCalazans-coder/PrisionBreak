@@ -60,7 +60,7 @@ public class PrisonLighting : MonoBehaviour
     private const string CellSpriteName = "EnemiesCell_0";
     private const float SpawnMargin = 7f;
     private const float RecycleMargin = 14f;
-    private const float MaxCeiling = 12f;
+    private const float PoleHeight = 7f;
 
     private enum LampKind { Normal, Flicker, Broken, Window }
 
@@ -69,6 +69,7 @@ public class PrisonLighting : MonoBehaviour
         public GameObject root;
         public SpriteRenderer sprite;
         public SpriteRenderer bulb;
+        public SpriteRenderer pole;
         public Light2D cone;
         public Light2D glow;
         public LampKind kind;
@@ -98,9 +99,16 @@ public class PrisonLighting : MonoBehaviour
     /// <summary>Energia da prisao: 0 no apagao, 1 normal.</summary>
     public float Power { get; set; } = 1f;
 
+    /// <summary>Cor das luminarias (muda com o bioma).</summary>
+    public Color LampColor { get; set; }
+
+    /// <summary>0 dentro da prisao, 1 a ceu aberto (sem janelas na parede do fundo).</summary>
+    public float OutdoorAmount { get; set; }
+
     public void Setup(AmbienceSettings newSettings)
     {
         settings = newSettings ?? new AmbienceSettings();
+        LampColor = settings.lampColor;
         Instance = this;
         mainCamera = Camera.main;
 
@@ -239,7 +247,8 @@ public class PrisonLighting : MonoBehaviour
         if (!RunEvents.TryGetFloor(x, out float floor)) return;
 
         RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, floor + 0.1f), Vector2.up, 20f, LayerMask.GetMask("Ground"));
-        float ceiling = hit.collider != null ? hit.point.y : MaxCeiling;
+        bool open = hit.collider == null;
+        float ceiling = open ? floor + PoleHeight : hit.point.y;
         float height = ceiling - floor;
         if (height < 3f || NearWall(x, ceiling)) return;
 
@@ -252,7 +261,7 @@ public class PrisonLighting : MonoBehaviour
 
         LampKind kind = LampKind.Normal;
         bool tall = height > 8f;
-        if (tall && roll < settings.windowChance) kind = LampKind.Window;
+        if (tall && !open && OutdoorAmount <= 0f && roll < settings.windowChance) kind = LampKind.Window;
         else if (roll > 1f - settings.brokenChance) kind = LampKind.Broken;
         else if (roll > 1f - settings.brokenChance - settings.flickerChance) kind = LampKind.Flicker;
 
@@ -263,11 +272,31 @@ public class PrisonLighting : MonoBehaviour
         lamp.nextChange = 0f;
         lamp.root.SetActive(true);
         Configure(lamp, x, floor, ceiling);
+        SetPole(lamp, open ? PoleHeight : 0f);
 
         // Poeira no feixe do luar e fio partido soltando faiscas
         if (kind == LampKind.Window) lamp.effect = Vfx.Attach("dust-motes", lamp.root.transform, new Vector3(1.9f, -3.6f, 0f), 1.5f, false, -6);
         else if (kind == LampKind.Broken) lamp.effect = Vfx.Attach("broken-wire-sparks", lamp.root.transform, new Vector3(0.35f, -0.4f, 0f), 1f, false, 3);
         active.Add(lamp);
+    }
+
+    // Sem teto, a luminaria fica num poste
+    private static void SetPole(Lamp lamp, float height)
+    {
+        if (lamp.pole == null)
+        {
+            if (height <= 0f) return;
+
+            lamp.pole = new GameObject("Poste").AddComponent<SpriteRenderer>();
+            lamp.pole.transform.SetParent(lamp.root.transform, false);
+            lamp.pole.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 1f), 4f);
+            lamp.pole.color = new Color(0.2f, 0.21f, 0.3f);
+            lamp.pole.sortingLayerName = "Cenario";
+            lamp.pole.sortingOrder = 5;
+        }
+
+        lamp.pole.enabled = height > 0f;
+        lamp.pole.transform.localScale = new Vector3(0.25f, height, 1f);
     }
 
     // Encostada numa parede, a luz vazaria por dentro dela
@@ -338,10 +367,10 @@ public class PrisonLighting : MonoBehaviour
         lamp.sprite.transform.localPosition = Vector3.zero;
         lamp.sprite.transform.localRotation = Quaternion.Euler(0f, 0f, lamp.kind == LampKind.Broken ? 16f : 0f);
 
-        SetCone(lamp.cone, settings.lampColor, height * 1.15f + 4f, 40f, Mathf.Lerp(125f, 92f, Mathf.InverseLerp(3f, 11f, height)), 0f);
+        SetCone(lamp.cone, LampColor, height * 1.15f + 4f, 40f, Mathf.Lerp(125f, 92f, Mathf.InverseLerp(3f, 11f, height)), 0f);
         lamp.cone.transform.localPosition = new Vector3(0f, -0.35f, 0f);
         lamp.glow.transform.localPosition = new Vector3(0f, -0.45f, 0f);
-        lamp.glow.color = settings.lampColor;
+        lamp.glow.color = LampColor;
         lamp.glow.pointLightOuterRadius = 2.2f;
 
         // Teto baixo: a mesma luz ficaria forte demais
@@ -410,11 +439,11 @@ public class PrisonLighting : MonoBehaviour
         float level = lamp.level * power;
 
         // Alarme: as luminarias pulsam em vermelho
-        Color baseColor = lamp.kind == LampKind.Window ? lamp.cone.color : settings.lampColor;
+        Color baseColor = lamp.kind == LampKind.Window ? lamp.cone.color : LampColor;
         if (lamp.kind != LampKind.Window)
         {
             float pulse = alarm * (0.35f + 0.35f * Mathf.Sin(Time.time * 5f + lamp.seed));
-            baseColor = Color.Lerp(settings.lampColor, new Color(1f, 0.16f, 0.14f), pulse);
+            baseColor = Color.Lerp(LampColor, new Color(1f, 0.16f, 0.14f), pulse);
             lamp.cone.color = baseColor;
             lamp.glow.color = baseColor;
         }
@@ -429,6 +458,26 @@ public class PrisonLighting : MonoBehaviour
 
         float tint = Mathf.Lerp(0.45f, 1f, level);
         lamp.sprite.color = new Color(tint, tint, tint);
+        if (lamp.kind == LampKind.Window && OutdoorAmount > 0f) HideWindow(lamp);
+    }
+
+    // A ceu aberto nao ha parede para a janela
+    private void HideWindow(Lamp lamp)
+    {
+        float visible = 1f - OutdoorAmount;
+        Color color = lamp.sprite.color;
+        color.a = visible;
+        lamp.sprite.color = color;
+        color = lamp.bulb.color;
+        color.a *= visible;
+        lamp.bulb.color = color;
+        lamp.cone.intensity *= visible;
+        lamp.cone.volumeIntensity *= visible;
+        lamp.glow.intensity *= visible;
+
+        if (visible > 0f || lamp.effect == null) return;
+        if (lamp.effect.IsAttachedTo(lamp.root.transform)) lamp.effect.Stop();
+        lamp.effect = null;
     }
 
     private void Sparks(Lamp lamp)

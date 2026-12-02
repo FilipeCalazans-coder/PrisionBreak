@@ -84,6 +84,10 @@ public class Obstacle : MonoBehaviour
         PlayerController player = playerObj.GetComponent<PlayerController>();
         if (player == null) return;
 
+        // Caixas, baldes, barris e carrinhos tem reacao propria
+        SceneProp prop = GetComponent<SceneProp>();
+        if (prop != null && prop.HandlePlayer(player)) return;
+
         // 1. Caso exclusivo de derrota por cima: Ground Pound ativo
         if (player.IsGroundPounding)
         {
@@ -132,6 +136,13 @@ public class Obstacle : MonoBehaviour
     /// <param name="byPlayer">False quando quem ataca e o motim (nao entrega o disfarce).</param>
     public void Crush(float attackerSpeed, bool byPlayer = true)
     {
+        SceneProp prop = GetComponent<SceneProp>();
+        if (prop != null)
+        {
+            prop.Break(attackerSpeed, byPlayer);
+            return;
+        }
+
         Health enemyHealth = GetComponent<Health>();
         if (enemyHealth != null)
         {
@@ -156,6 +167,13 @@ public class Obstacle : MonoBehaviour
     {
         // Impulsiona o jogador para cima apos o acerto
         player.Bounce();
+
+        SceneProp prop = GetComponent<SceneProp>();
+        if (prop != null)
+        {
+            prop.Break(player.CurrentMoveSpeed, true);
+            return;
+        }
 
         Health health = GetComponent<Health>();
         if (health != null)

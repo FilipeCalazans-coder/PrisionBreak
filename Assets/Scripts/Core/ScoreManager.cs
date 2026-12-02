@@ -85,6 +85,10 @@ public class ScoreManager : MonoBehaviour
 
         LoadSavedData();
 
+        // Numeros grandes encolhem em vez de quebrar a linha
+        if (coinsText != null) coinsText.textWrappingMode = TextWrappingModes.NoWrap;
+        if (distanceText != null) distanceText.textWrappingMode = TextWrappingModes.NoWrap;
+
         comboManager = gameObject.AddComponent<ComboManager>();
         comboManager.Setup(combo);
         comboManager.MultiplierChanged += (previous, current) => MissionManager.ReportBest(MissionType.Combo, current);
@@ -122,6 +126,7 @@ public class ScoreManager : MonoBehaviour
         comboManager.MultiplierChanged += comboUI.OnMultiplierChanged;
 
         PowerUpUI.Create(hud);
+        ChaseMeterUI.Create(hud, coinsText);
         SmokeButton.Create(hud, coinsText);
         RunItemsUI.Create(hud, coinsText);
         banner = BannerUI.Create(hud, coinsText);

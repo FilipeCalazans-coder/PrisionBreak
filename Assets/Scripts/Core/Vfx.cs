@@ -275,7 +275,7 @@ public class PlayerVfx : MonoBehaviour
     private float stepTimer;
     private VfxInstance slide;
     private VfxInstance wall;
-    private VfxInstance fire;
+    private VfxInstance streaks;
 
     public void Setup(PlayerController owner, float feetOffset)
     {
@@ -301,7 +301,9 @@ public class PlayerVfx : MonoBehaviour
 
         slide = Toggle(slide, grounded && player.IsSliding, "ground-slide-trail", new Vector3(-0.95f, feet - 0.1f, 0f), 0.9f, -1);
         wall = Toggle(wall, active && player.IsWallSliding, "wall-slide-sparks", new Vector3(0.55f, -0.4f, 0f), 1f, 3);
-        fire = Toggle(fire, active && PowerUpManager.Instance != null && PowerUpManager.Instance.IsFurious, "burning-aura", new Vector3(0f, feet, 0f), 0.95f, -1);
+        // Furia: rajadas de velocidade atras do corpo
+        bool furious = active && PowerUpManager.Instance != null && PowerUpManager.Instance.IsFurious;
+        streaks = Toggle(streaks, furious, "fury-streaks", new Vector3(-0.25f, feet, 0f), 0.9f, -2);
     }
 
     private VfxInstance Toggle(VfxInstance current, bool on, string id, Vector3 offset, float scale, int order)

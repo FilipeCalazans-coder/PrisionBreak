@@ -120,6 +120,8 @@ public class PlayerController : MonoBehaviour
     private float calculatedInitialJumpVelocity;
     private float calculatedBounceVelocity;
     private float jumpBufferTimer = 0f;
+    private float stumbleTimer = 0f;
+    private float stumbleFactor = 1f;
 
     // Cache do Animator
     private HashSet<int> existingAnimatorParams = new HashSet<int>();
@@ -154,6 +156,7 @@ public class PlayerController : MonoBehaviour
     /// <summary>Velocidade de corrida somada ao bonus da furia.</summary>
     public float CurrentMoveSpeed => currentRunSpeed + powerUpManager.SpeedBonus;
     public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
     public bool IsCaptured => isCaptured;
     public bool IsWallJumping => isWallJumping;
     public bool IsSliding => isSliding;
@@ -290,6 +293,11 @@ public class PlayerController : MonoBehaviour
             {
                 activeSpeed += dashBonusSpeed;
             }
+            if (stumbleTimer > 0f)
+            {
+                stumbleTimer -= Time.fixedDeltaTime;
+                activeSpeed *= stumbleFactor;
+            }
             rb.linearVelocity = new Vector2(activeSpeed, rb.linearVelocity.y);
         }
 
@@ -398,6 +406,28 @@ public class PlayerController : MonoBehaviour
 
             StartCoroutine(InvulnerabilityRoutine());
         }
+    }
+
+    /// <summary>
+    /// Tropeco: perde velocidade por um instante, sem tirar vida.
+    /// </summary>
+    public void Stumble(float duration, float speedFactor)
+    {
+        stumbleTimer = duration;
+        stumbleFactor = speedFactor;
+        squash.Punch(-landSquash);
+    }
+
+    /// <summary>
+    /// Recupera vida, sem passar do maximo.
+    /// </summary>
+    public void Heal(int amount)
+    {
+        if (isCaptured || currentHealth >= maxHealth) return;
+
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        if (HealthBarUI.Instance != null) HealthBarUI.Instance.UpdateHealth(currentHealth, maxHealth);
+        squash.Punch(jumpStretch);
     }
 
     private void PlayDamageFeedback()

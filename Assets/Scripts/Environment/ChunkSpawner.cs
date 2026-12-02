@@ -32,7 +32,18 @@ public class ChunkSpawner : MonoBehaviour
     [Range(0.02f, 1f)]
     [SerializeField] private float minChunkWeight = 0.15f;
 
-    private string lastChunkTag;
+    // Os ultimos blocos nao se repetem (e assim nenhum bloco do pool e reusado na tela)
+    private const int RecentCount = 3;
+    private readonly List<string> recentTags = new List<string>();
+
+    private struct BiomeStart
+    {
+        public float x;
+        public int index;
+    }
+
+    private readonly List<BiomeStart> biomeStarts = new List<BiomeStart>();
+    private float startX;
     private readonly Dictionary<string, int> difficultyCache = new Dictionary<string, int>();
     private readonly List<string> candidateTags = new List<string>();
 
@@ -104,6 +115,7 @@ public class ChunkSpawner : MonoBehaviour
 
         // Formula correta do centro horizontal: posicao X do objeto somada a media dos limites locais
         float middleX = chunkObj.transform.position.x + ((minX + maxX) / 2f);
+        startX = middleX;
 
         // Reposiciona o jogador no eixo X mantendo a sua altura Y original da cena
         Vector3 newPlayerPosition = new Vector3(middleX, playerTransform.position.y, playerTransform.position.z);
@@ -140,6 +152,29 @@ public class ChunkSpawner : MonoBehaviour
             SpawnNextChunkInActiveRoute();
             RecycleOldestChunk();
         }
+    }
+
+    /// <summary>
+    /// Bioma do bloco que esta numa coordenada.
+    /// </summary>
+    public int BiomeAt(float x)
+    {
+        int index = 0;
+        foreach (BiomeStart start in biomeStarts)
+        {
+            if (x >= start.x) index = start.index;
+        }
+        return index;
+    }
+
+    private int EnterBiome(float x)
+    {
+        int index = BiomeManager.Instance.GetBiomeIndex(x - startX);
+        if (biomeStarts.Count == 0 || biomeStarts[biomeStarts.Count - 1].index != index)
+        {
+            biomeStarts.Add(new BiomeStart { x = x, index = index });
+        }
+        return index;
     }
 
     public void SwitchRouteAndSpawnImmediate(RouteLayer newRoute, float transitionX)
@@ -192,7 +227,9 @@ public class ChunkSpawner : MonoBehaviour
         List<string> currentTags = null;
         if (BiomeManager.Instance != null)
         {
-            currentTags = BiomeManager.Instance.GetCurrentGroundChunkTags();
+            currentTags = route == RouteLayer.Default
+                ? BiomeManager.Instance.GetGroundChunkTags(EnterBiome(endXReference))
+                : BiomeManager.Instance.GetCurrentGroundChunkTags();
         }
 
         if (currentTags == null || currentTags.Count == 0) return;
@@ -203,7 +240,7 @@ public class ChunkSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Sorteia o proximo bloco: nunca repete o anterior e favorece os dificeis conforme a distancia.
+    /// Sorteia o proximo bloco: nunca repete os ultimos e favorece os dificeis conforme a distancia.
     /// </summary>
     private string ChooseChunkTag(List<string> tags, float distance)
     {
@@ -213,7 +250,7 @@ public class ChunkSpawner : MonoBehaviour
 
         foreach (string tag in tags)
         {
-            if (tag == lastChunkTag) continue;
+            if (recentTags.Contains(tag)) continue;
 
             int difficulty = GetDifficulty(tag);
             easiest = Mathf.Min(easiest, difficulty);
@@ -221,8 +258,8 @@ public class ChunkSpawner : MonoBehaviour
             candidateTags.Add(tag);
         }
 
-        // So existe um tipo de bloco: nao ha como evitar a repeticao
-        if (candidateTags.Count == 0) return tags[0];
+        // Poucos tipos de bloco: nao ha como evitar a repeticao
+        if (candidateTags.Count == 0) return Remember(tags[Random.Range(0, tags.Count)]);
 
         float progress = Mathf.Clamp01(distance / Mathf.Max(1f, fullDifficultyDistance));
         float total = 0f;
@@ -240,8 +277,14 @@ public class ChunkSpawner : MonoBehaviour
             }
         }
 
-        lastChunkTag = chosen;
-        return chosen;
+        return Remember(chosen);
+    }
+
+    private string Remember(string tag)
+    {
+        recentTags.Add(tag);
+        if (recentTags.Count > RecentCount) recentTags.RemoveAt(0);
+        return tag;
     }
 
     private float GetWeight(string tag, int easiest, int hardest, float progress)

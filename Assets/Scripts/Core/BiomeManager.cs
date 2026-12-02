@@ -52,6 +52,9 @@ public class BiomeManager : MonoBehaviour
     [Tooltip("Lista de biomas configurados por ordem de distância.")]
     [SerializeField] private List<BiomeData> biomes;
 
+    [Tooltip("Depois desta distância os biomas recomeçam do primeiro (0 = nunca).")]
+    [SerializeField] private float loopDistance = 1400f;
+
     // Estado ativo
     private int currentBiomeIndex = 0;
     private RouteLayer currentRoute = RouteLayer.Default;
@@ -73,18 +76,51 @@ public class BiomeManager : MonoBehaviour
 
     private void Update()
     {
-        if (playerTransform == null || biomes == null || biomes.Count == 0) return;
+        if (playerTransform == null || biomes == null || biomes.Count == 0 || ChunkSpawner.Instance == null) return;
 
-        // Verifica se atingiu a distância para o próximo bioma principal
-        int nextIndex = currentBiomeIndex + 1;
-        if (nextIndex < biomes.Count)
+        // O bioma muda quando o jogador pisa no primeiro bloco dele
+        int index = ChunkSpawner.Instance.BiomeAt(playerTransform.position.x);
+        if (index != currentBiomeIndex && index < biomes.Count) SetBiome(index);
+    }
+
+    /// <summary>
+    /// Bioma de uma distância percorrida, contando as voltas.
+    /// </summary>
+    public int GetBiomeIndex(float distance)
+    {
+        if (biomes == null) return 0;
+        if (loopDistance > 0f) distance = Mathf.Repeat(Mathf.Max(0f, distance), loopDistance);
+
+        int index = 0;
+        for (int i = 1; i < biomes.Count; i++)
         {
-            if (playerTransform.position.x >= biomes[nextIndex].targetDistance)
-            {
-                SetBiome(nextIndex);
-            }
+            if (distance >= biomes[i].targetDistance) index = i;
+        }
+        return index;
+    }
+
+    /// <summary>
+    /// Blocos da rota térrea de um bioma.
+    /// </summary>
+    public List<string> GetGroundChunkTags(int index)
+    {
+        return biomes != null && index >= 0 && index < biomes.Count ? biomes[index].groundChunkTags : null;
+    }
+
+    /// <summary>
+    /// Blocos de todos os biomas.
+    /// </summary>
+    public IEnumerable<string> AllChunkTags()
+    {
+        if (biomes == null) yield break;
+        foreach (BiomeData biome in biomes)
+        {
+            foreach (string tag in biome.groundChunkTags) yield return tag;
         }
     }
+
+    /// <summary>Índice do bioma em que o jogador está.</summary>
+    public int CurrentIndex => currentBiomeIndex;
 
     /// <summary>
     /// Altera o bioma principal com base na distância percorrida.
